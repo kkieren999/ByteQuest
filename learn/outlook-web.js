@@ -407,7 +407,7 @@ const outlookWeb = (() => {
     }
     if (w.mailOpen || (w.mailOpen == null && draft())) write(false);
   }
-  return { shell, tab, bind };
+  return { shell, tab, bind, badge, glyph, button, folders };
 })();
 
 // The final brief uses the same Outlook inbox, ribbon, contacts and editor

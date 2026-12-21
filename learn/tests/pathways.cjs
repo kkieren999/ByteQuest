@@ -53,7 +53,7 @@ const { chromium } = require("playwright"),
           ")",
       );
       await click(`.acModule[data-skill="${i}"]`);
-      if ([4,5,9,10,11,12,17,18,19,22].includes(i)) return;
+      if ([4,5,9,10,11,12,13,14,15,16,17,18,19,22].includes(i)) return;
       await wait("main");
       assert.equal(await p.locator("dialog[open]").count(), 0);
       await p.waitForFunction((i) => activity?.i === i, i);
@@ -88,14 +88,6 @@ const { chromium } = require("playwright"),
       await p.selectOption("#ws-prompt", "2");
       await p.selectOption("#ws-disclose", "1");
       await doIt("safe");
-    };
-    const email = async (subject, name) => {
-      await click("#outlookNew");
-      await field("to", "year7@school.example");
-      await field("subject", subject);
-      await field("body", "Good morning, attached is my report for feedback.");
-      await browse("#mailAttach", "cloud", name);
-      await doIt("send");
     };
     const connect = async () => {
       await click("#tray");
@@ -178,38 +170,11 @@ const { chromium } = require("playwright"),
     await launch(12);
     await require("./ppt-studio.cjs").core(p);
     await passed(12);
-    await launch(13);
-    await field("query", "coral");
-    await doIt("search");
-    await doIt("institute");
-    await field("cite", "Reef Institute (2025)");
-    await doIt("cite");
-    await passed(13);
-    await launch(14);
-    await p.selectOption("#ws-recipient", "Year 7 team");
-    await p.selectOption("#ws-permission", "Can edit");
-    await doIt("share");
-    await step(0);
-    await p.selectOption("#ws-permission", "Can view");
-    await doIt("share");
-    await email("Project update", "Report.docx");
-    await passed(14);
-    await launch(15);
-    await doIt("report");
-    await ai();
-    await passed(15);
-    await launch(16);
-    await doIt("network");
-    await connect();
-    await click('#browser [title="Refresh"]');
-    for (const [id, index] of [
-      ["problem", 2],
-      ["tried", 1],
-      ["ask", 2],
-    ])
-      await p.selectOption("#ws-" + id, { index });
-    await doIt("clear");
-    await passed(16);
+    for (const id of [13,14,15,16]) {
+      await launch(id);
+      await require("./proficiency.cjs").core(p,id);
+      await passed(id);
+    }
     await launch(17);
     await require("./challenges.cjs").core(p, 17);
     await passed(17);

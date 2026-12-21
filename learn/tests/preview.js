@@ -28,10 +28,9 @@ const previewStorage = {
     <select id="previewSheet" style="${style}"></select></div>
     <div id="previewSlides"><label for="previewSlide">PowerPoint task</label>
     <select id="previewSlide" style="${style}"></select></div>
-    <div id="previewOutlook" hidden><label for="previewMail">Outlook starting point</label>
-    <select id="previewMail" style="${style}">
-      <option value="share">Choose sharing permissions first</option>
-      <option value="inbox">Jump to the inbox and write an email</option>
+    <div id="previewVariants" hidden><label for="previewVariant">Example</label>
+    <select id="previewVariant" style="${style}">
+      <option value="0">First example</option><option value="1">Changed example</option>
     </select></div>
     <button class="primary" id="previewSample">Open sample mission →</button>
     <hr style="border:0;border-top:1px solid var(--border);margin:20px 0">
@@ -61,21 +60,23 @@ const previewStorage = {
     add(menu,"Optional extensions", [9,10,11,12,13,14], i => (i-8) + ". " + tasks[i]);
     menu.value = "0";
   }
-  picker.value = "18";
+  picker.value = "13";
   const cases=pane.querySelector("#previewCase");
   picker.onchange = () => {
     const selected=Number(picker.value);
-    const names=[9,18,22].includes(selected) ? projectStudio.cases(selected) : ChallengeModel.variations[selected];
+    const names=projectStudio.handles(selected) ? projectStudio.cases(selected) : ChallengeModel.variations[selected];
     pane.querySelector("#previewCases").hidden=!names;
     if (names) {
       cases.replaceChildren(...names.map((name,i)=>new Option(
-        (selected===9 ? (i<9 ? "Skill "+(i+1) : "Extra "+(i-8)) : i ? "Extra " + i : "Main case") + " · " + name,String(i))));
+        (projectStudio.sequence(selected) ? (i<9 ? "Skill "+(i+1) : "Extra "+(i-8)) : i ? "Extra " + i : "Main case") + " · " + name,String(i))));
       cases.value="0";
     }
     pane.querySelector("#previewSlides").hidden = picker.value !== "12";
     pane.querySelector("#previewExcel").hidden = picker.value !== "11";
     pane.querySelector("#previewWord").hidden = picker.value !== "10";
-    pane.querySelector("#previewOutlook").hidden = picker.value !== "14";
+    pane.querySelector("#previewVariants").hidden=![13,14,15,16].includes(selected);
+    pane.querySelector("#previewVariant").value="0";
+    pane.querySelector("#previewCases label").textContent=projectStudio.sequence(selected) ? "Skill" : "Case";
   };
   picker.onchange();
   function enter(sample) {
@@ -86,9 +87,13 @@ const previewStorage = {
     if (!sample) return;
     const id = Number(picker.value);
     const b = progressBook();
-    if ([9,18,22].includes(id)) {
+    if (projectStudio.handles(id)) {
       const choice=Number(cases.value||0);
       const item=(b.projects??={})[id]={active:choice,credit:{}};
+      if ([13,14,15,16].includes(id)) {
+        item.seeds={[choice]:Number(pane.querySelector("#previewVariant").value||0)};
+        if (choice<9) for (let t=0;t<choice;t++) item.credit[t]={retries:0};
+      }
       if (id===9) {
         const prefix=choice>=9 ? 2 : choice;
         for (let t=0;t<Math.min(2,prefix);t++) (b.bridge??={})[["focus","access"][t]]={passed:true};
@@ -109,10 +114,6 @@ const previewStorage = {
         const completed = b.passed[mission] ? 9 : n < 9 ? n : 0;
         b[key] = { completed, extensions: Array(6).fill(false) };
       }
-    }
-    if (id === 14 && pane.querySelector("#previewMail").value === "inbox") {
-      const step = courseSteps(id,"test").findIndex(s => s.app === "email");
-      b.runs["14test"] = { ...coursePC(id), i:id, mode:"test", step };
     }
     b.started = true;
     save();

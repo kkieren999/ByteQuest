@@ -26,6 +26,8 @@
   function due(i) {
     const b = progressBook();
     // Existing saves can finish a mission in progress without losing work.
+    // The earlier source check remains available via Skill practice.
+    if (i === 13) return null;
     if (!unlocked(i) || (passedSkill(i) && i !== 9) || b.runs[i + "learn"] || b.runs[i + "test"]) return null;
     return pending(i) || null;
   }

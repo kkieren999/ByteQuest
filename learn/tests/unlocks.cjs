@@ -109,7 +109,7 @@ const notes = [659, 831, 988, 1319, 1661];
           progressBook()[skillProgress.studios[id]] = { completed:9, extensions:Array(6).fill(false) };
           const complete = {10:completeWordCore, 11:completeExcelCore, 12:completePptCore};
           complete[id]();
-        } else if ([9,17,18,19,22].includes(id)) {
+        } else if (projectStudio.handles(id) || [17,19].includes(id)) {
           // challenges.cjs completes real cases. Only simulate the award here.
           if (!unlocked(id)) throw Error("Cannot enter " + id);
           academy.finish(id);

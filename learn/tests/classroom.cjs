@@ -18,13 +18,17 @@ const assert = require("node:assert/strict");
   const step = (n) => p.waitForFunction((n) => r.step === n, n);
   const action = (id) => click('[data-do="' + id + '"]');
   const field = (k, v) => p.fill("#ws-" + k, v);
-  const launch = async (i) => {
+  // Keep the original citation and network engine checks separate from
+  // the new Proficiency missions that replaced these two launch routes.
+  const launchWorkshop = async (i) => {
     await require("./prerequisites.cjs")(p, i);
     await p.evaluate((i) => {
       document.querySelector("dialog[open]")?.close();
       delete progressBook().passed[i];
-      progressBook().runs[i + "test"] = freshPC(i);
-      academy.launch(i, "test", true);
+      const mode = "test", k = i + mode;
+      const run = { ...coursePC(i), i, mode };
+      progressBook().runs[k] = run;
+      startPC({ i, mode, k, steps: courseSteps(i, mode, run), run });
     }, i);
   };
   const wrong = async (n, pattern) => {
@@ -81,7 +85,7 @@ const assert = require("node:assert/strict");
       ]),
       [true, true, false, false],
     );
-    await launch(13);
+    await launchWorkshop(13);
     await field("query", "coral");
     await action("search");
     await action("institute");
@@ -122,7 +126,7 @@ const assert = require("node:assert/strict");
     await click("#taskHint");
     assert.match(await p.innerText("#cue"), /Restore here.*Downloads/);
     await click("#restoreProp");
-    await launch(16);
+    await launchWorkshop(16);
     await click("#tray");
     await click("#wifiList");
     await click("#chooseCampus");

@@ -20,7 +20,12 @@ const assert = require("node:assert/strict");
     await require("./prerequisites.cjs")(p, 14);
     await p.evaluate(() => {
       document.querySelector("dialog[open]")?.close();
-      academy.launch(14, "test", true);
+      // Exercise the original Outlook workshop independently of the new
+      // mission card, which opens its own assessed mailbox.
+      const i = 14, mode = "test", k = i + mode;
+      const run = { ...coursePC(i), i, mode };
+      progressBook().runs[k] = run;
+      startPC({ i, mode, k, steps: courseSteps(i, mode, run), run });
     });
     await p.selectOption("#ws-recipient", "Year 7 team");
     await p.selectOption("#ws-permission", "Can view");

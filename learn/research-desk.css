@@ -1,0 +1,49 @@
+/* Simulated Edge research window and its docked class notebook. */
+.rd-work {width:100%;height:100%;min-width:0;display:grid;grid-template-rows:auto auto minmax(0,1fr);background:#fff;color:#1c2e3c;font:15px/1.45 "Segoe UI",Arial,sans-serif}
+.rd-work :is(input,button,select,textarea) {font:inherit;color:inherit;min-height:32px;min-width:0;letter-spacing:normal;text-transform:none}
+.rd-work button {background:#eaf4fb;color:#005a9a;border:1px solid #c6e0fa;border-radius:5px;gap:5px;cursor:pointer;padding:4px 9px}
+.rd-work button:hover {background:#d2eaff}
+.rd-work button:disabled {opacity:.5;cursor:default}
+.rd-work :focus-visible {outline:3px solid #006fbf;outline-offset:-2px}
+.rd-tabs,.rd-search,.rd-url,.rd-heading {display:flex;align-items:center;gap:8px}
+.rd-tabs {padding:6px 10px 0;gap:2px;background:#dbe6f6;font-size:14px}
+.rd-tabs img {width:20px;height:20px;margin:0 8px 4px 0}
+.rd-tabs button {padding:6px 11px;background:transparent;color:#24374b;border:0;border-radius:8px 8px 0 0}
+.rd-tabs button[aria-pressed=true] {background:white;color:#075c90}
+.rd-tabs span {margin-left:auto;color:#48607c;font-size:13px}
+.rd-search {padding:6px 12px;border-bottom:1px solid #d5dfea;color:#375572}
+.rd-search input {border:1px solid #ccdae7;flex:1;padding:5px 14px;border-radius:18px;background:#f1f6ff}
+.rd-search button {background:#0068af;color:white;border:0;padding:5px 17px}
+.rd-search button:hover {background:#034e83}
+.rd-columns {display:grid;grid-template-columns:minmax(0,1fr) clamp(294px,28vw,360px);min-height:0}
+.rd-reader,.rd-pad {display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0}
+.rd-url,.rd-heading {background:#f4f8fb;color:#4f6373;font-size:14px;padding:10px 16px;font-weight:500}
+.rd-pad {border-left:1px solid #d5dfea;background:#fafaff}
+.rd-heading {color:#4d3785;background:#eeeaf9;font-weight:600}
+.rd-page,.rd-body {overflow:auto;padding:16px;overflow-wrap:anywhere}
+.rd-body label {display:block;color:#374660;margin:0 0 10px;font-weight:600;font-size:14px}
+.rd-body :is(input,select,textarea) {display:block;color:#112535;width:100%;margin:4px 0 0;background:white;border:1px solid #bccbd8;border-radius:5px;padding:7px 6px;font-weight:400}
+.rd-body button {margin:0 4px 8px 0;font-size:14px}
+.rd-body textarea {resize:vertical}
+.rd-pair {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rd-body p {font:inherit;margin:0 0 11px;color:#34435a}
+.rd-picked,.rd-note {border-radius:4px;background:#eceff8;padding:9px 11px;margin-bottom:10px;font-size:14px}
+.rd-note button {margin:4px 3px 0 0;padding:3px 6px}
+.rd-article {max-width:580px;margin:0 auto}
+.rd-article small {color:#146357;font-size:13px;text-transform:uppercase;font-weight:700;letter-spacing:1.1px}
+.rd-article h3 {font:bold 25px/1.17 Georgia,serif;margin:7px 0;color:#104d47}
+.rd-by {color:#556678;font-size:14px;line-height:1.45}
+.rd-article p {font-size:16px;line-height:1.5;margin:13px 0}
+.rd-land {display:block;width:100%;height:102px;margin:13px 0 3px;border-radius:7px}
+.rd-hit {font-size:14px;line-height:1.4;margin:12px 0 19px}
+.rd-hit>div:first-child {color:#176151}
+.rd-hit button {background:none;color:#155aab;border:none;padding:0;font-size:18px;min-height:26px}
+.rd-hit button:hover {background:none;text-decoration:underline}
+.bigText .rd-work :is(p,label,button,input,select,textarea,.rd-hit) {font-size:17px}
+.contrast .rd-work :is(p,label,.rd-hit,.rd-by) {color:#0d1c2a}
+@media(max-width:970px) {
+  .rd-tabs span {display:none}
+  .rd-tabs button {padding:5px 7px}
+  .rd-columns {grid-template-columns:minmax(0,1fr) 265px}
+  .rd-body,.rd-page {padding:10px}
+}

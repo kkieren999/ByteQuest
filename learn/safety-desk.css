@@ -1,0 +1,70 @@
+/* The six email exercises use the existing Outlook reading pane. */
+#projectDesk .sf-work {
+  height:100%;min-width:0;display:flex;flex-direction:column;overflow:auto;
+  background:#eef3f9;color:#20252e;font:14px/1.45 "Segoe UI",Arial,sans-serif;
+}
+.sf-edge {display:flex;align-items:end;background:#dce5f0;padding:6px 6px 0;font-size:13px}
+#projectDesk .sf-work .owBrowser {min-height:385px;font-size:14px}
+#projectDesk .sf-work .owDesk {min-width:0}
+#projectDesk .sf-work .owSuite {padding-inline:12px;gap:12px}
+#projectDesk .sf-work .owRail {gap:22px;padding:14px 0}
+#projectDesk .sf-work .owRail svg:first-child {color:#0a559a}
+#projectDesk .sf-work .sf-plan {padding:9px 12px;background:#edf6ff;border-bottom:1px solid #d5e0eb;color:#24486a}
+.sf-plan b {margin-right:6px}
+.sf-panes {display:flex;gap:8px;min-height:0;flex:1;padding:8px}
+#projectDesk .sf-work .owList {flex:0 0 clamp(191px,30%,312px)}
+#projectDesk .sf-work .owFilter {padding:9px 12px;justify-content:space-between;color:#24384d}
+.sf-count {font-size:12px;color:#205f96}
+#projectDesk .sf-work .owRow {padding:11px 10px;min-height:82px;white-space:normal;text-align:left}
+#projectDesk .sf-work .owRow b {padding-right:0}
+#projectDesk .sf-work .owRow small {white-space:nowrap;display:block}
+#projectDesk .sf-work .owReader {min-width:0;scrollbar-width:thin}
+#projectDesk .sf-work .owTopic {font-size:17px}
+#projectDesk .sf-work .owLetter {padding:14px;min-height:calc(100% - 53px)}
+#projectDesk .sf-work .owFrom {flex-wrap:wrap;margin-bottom:10px}
+#projectDesk .sf-work .owLetter p {margin:8px 0 14px;color:#1a2738;line-height:1.45}
+#projectDesk .sf-work button.sf-cmd, #projectDesk .sf-work .sf-fragments button {
+  display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:6px 10px;
+  font:inherit;cursor:pointer;white-space:normal;text-align:left;
+  color:#0b528c;border:1px solid #c7d4e1;border-radius:5px;background:white;
+}
+#projectDesk .sf-work button.sf-cmd {margin:0 0 0 auto;font-size:13px}
+#projectDesk .sf-work .sf-cmd:hover, #projectDesk .sf-work .sf-fragments button:hover {background:#e7f2fc}
+#projectDesk .sf-work :is(select,button):focus-visible {outline:2px solid #005ba5;outline-offset:-2px}
+.sf-work .sf-address {margin-left:auto;color:#245580;overflow-wrap:anywhere}
+.sf-work .sf-decide {padding-top:3px;border-top:1px solid #dee5ef}
+.sf-work .sf-field {display:grid;gap:4px;margin-top:9px;color:#254363;font-weight:600}
+.sf-work .sf-field select {
+  width:100%;min-width:0;padding:7px;border-radius:5px;border:1px solid #a9b9cd;
+  color:#142943;background:white;font:400 14px/1.4 "Segoe UI",Arial,sans-serif;
+}
+.sf-work .sf-attachment {margin-bottom:9px}
+.sf-work .sf-attachment>div,.sf-work .sf-detail {
+  display:flex;align-items:center;gap:7px;padding:7px 10px;flex-wrap:wrap;background:#f0f5fb;
+  color:#284d72;border-radius:5px;margin-top:6px;
+}
+#projectDesk .sf-work .sf-attachment small {display:block;padding:4px;color:#24486a;font-size:13px}
+.sf-work .sf-top {display:flex;align-items:center;gap:9px;padding:12px 20px;background:#115998;color:white;font-size:16px;font-weight:600}
+.sf-work .sf-top span {margin-left:auto;font-size:13px;font-weight:400}
+.sf-work .sf-scroll {flex:1;min-height:0;overflow:auto;padding:clamp(15px,3.6vh,50px) 20px}
+.sf-work .sf-card {
+  max-width:620px;margin:auto;background:white;padding:20px 24px;border:1px solid #d6e0eb;
+  box-shadow:0 4px 16px #30455e12;border-radius:12px;font-size:15px;
+}
+.sf-work .sf-card h3 {display:flex;align-items:center;gap:9px;margin:0;color:#185282;font-size:20px}
+.sf-work .sf-card p {font-size:15px;margin:12px 0;color:#24384d;line-height:1.4}
+.sf-work .sf-fragments {display:flex;flex-flow:column;gap:6px}
+#projectDesk .sf-work .sf-fragments button {margin:0;color:#24384d}
+#projectDesk .sf-work .sf-fragments button[aria-pressed=true] {background:#e3f1ff;border-color:#639ed1;color:#134e83}
+#projectDesk .sf-work .sf-redact button[aria-pressed=true] {background:#fff0eb;border-color:#e5af9c;color:#7e381e}
+.sf-work .sf-redact button[aria-pressed=true] span {text-decoration:line-through}
+.sf-work .sf-fragments svg {flex:none}
+.sf-work .sf-preview {color:#24486a;border-radius:6px;background:#eff6fc;margin-top:13px;padding:10px 12px}
+.sf-work .sf-preview b {display:block;font-size:13px;margin-bottom:3px}
+.bigText #projectDesk .sf-work :is(.owBrowser,.owLetter p,.sf-card,.sf-card p,.sf-field select) {font-size:17px}
+.contrast #projectDesk .sf-work :is(select,button) {border-color:#29343e}
+@media(max-height:690px) {
+  .sf-work .sf-scroll {padding:14px}
+  .sf-work .sf-card {padding:15px 20px}
+}
+

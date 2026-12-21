@@ -5,7 +5,7 @@
   });
 
   function skillStatus(book, id) {
-    if ([9,18,22].includes(id) && window.projectStudio) return projectStudio.status(book,id);
+    if (window.projectStudio?.handles(id)) return projectStudio.status(book,id);
     const run = book.runs[id + "test"] || book.runs[id + "learn"];
     const key = skillProgress.studios[id], studio = book[key], drive = book.driveStudio?.[id];
     if ([17,19].includes(id)) {
@@ -108,6 +108,12 @@
     if (id < 0) return "Try a new class assignment independently and explain your process to a partner.";
     const title = catalogue[id][0];
     const studio = book[skillProgress.studios[id]];
+    if (book.projects?.[id] && projectStudio.sequence(id)) {
+      const next=projectStudio.evidence(book,id).find(row=>!row.optional && !row.passed);
+      if (next) return "Continue " + title + " with “" + next.name + "”." +
+        (next.helped ? " Finish the practice round, then try a new example on your own." :
+        next.retries ? " Try the changed example independently." : "");
+    }
     if (studio) {
       const row = skillProgress.rows(book, id)[studio.completed];
       if (studio.completed === 9) return "Return to “" + title + "” to finish your mission.";

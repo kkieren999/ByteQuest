@@ -53,10 +53,12 @@ jobs:
           }
           (run_suite pathways; run_suite examples; run_suite workspace-recovery) &
           journey=$!
-          (run_suite preview; run_suite drive-studio; run_suite outlook-web; run_suite password; run_suite multitask; run_suite workspace-checks) &
+          (run_suite preview; run_suite classroom; run_suite drive-studio; run_suite outlook-web; run_suite password; run_suite multitask; run_suite workspace-checks) &
           lessons=$!
           export BQ_SCREENSHOTS="$RUNNER_TEMP/worksheets"
           mkdir -p "$BQ_SCREENSHOTS"
+          (run_suite proficiency; unset BQ_SCREENSHOTS; STANDALONE=1 run_suite proficiency) &
+          applied=$!
           (
             run_suite archive-rescue
             run_suite workflow-desktop
@@ -78,7 +80,7 @@ jobs:
           STANDALONE=1 run_suite phase1-browser
           run_suite certificates
           run_suite unlocks
-          wait "$journey" "$lessons" "$cases"
+          wait "$journey" "$lessons" "$cases" "$applied"
           if compgen -G "$RUNNER_TEMP/failed-*" > /dev/null; then exit 1; fi
       - name: Keep temporary classroom layout samples from fictional test data
         if: always()

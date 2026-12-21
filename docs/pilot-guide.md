@@ -13,7 +13,7 @@ The pilot asks whether students can complete familiar schoolwork independently o
 
 ## Teach in sequence
 
-Plan for **six 50-minute lessons**. These times are estimates. Use the remaining minutes for setup, explanations, retries and reflection. Record where learners stop each lesson and let them resume in sequence. Six short practice tasks appear along the way.
+Plan for **six 50-minute lessons**. These times are estimates. Use the remaining minutes for setup, explanations, retries and reflection. Record where learners stop each lesson and let them resume in sequence. Five short practice tasks appear along the way. When mission 13 unlocks, students can also check an AI draft against a source in **ByteQuest menu → Skill practice**.
 
 | Lesson | Focus | Suggested use of 50 minutes |
 | --- | --- | --- |
@@ -21,10 +21,10 @@ Plan for **six 50-minute lessons**. These times are estimates. Use the remaining
 | 2 | Organise and protect, missions 5–9 | Allow 24 minutes for downloads, safety, passphrases and the Essentials challenge. Spend about 10 minutes on efficient workflows. |
 | 3 | Write and calculate, missions 10–11 | Allow 20 minutes for Word and 15 to start Excel. Pause at a saved checkpoint. |
 | 4 | From data to slides, missions 11–12 | Allow 15 minutes to finish Excel and 25 minutes to use the corrected chart in a three-slide PowerPoint pitch. |
-| 5 | Check and communicate, missions 13–15 | Check sources, choose Outlook sharing permissions and assess suspicious messages. Ask students to justify their choices. |
-| 6 | Solve and demonstrate, missions 16–17 | Troubleshoot a connection. Allow 15 minutes for the Proficiency challenge and 10 for the independent follow-up, then review reports. |
+| 5 | Check and communicate, missions 13–15 | Allow 12 minutes each for research and email, then 10 for cybersecurity. Ask students to explain one decision to a partner. |
+| 6 | Solve and demonstrate, missions 16–17 | Allow 10 minutes to diagnose a file problem, 15 for the Proficiency challenge and 10 for the independent follow-up, then review reports. |
 
-If students need longer, move the follow-up and reflection to the end of the core sequence. Word, Excel and PowerPoint each include nine required skills and six free extensions. Offer extensions separately. The four Mastery Challenges are optional and unlock after Proficiency.
+If students need longer, move the follow-up and reflection to the end of the core sequence. Missions 9–16 each include nine required skills and six free extensions. Offer extensions separately. The four Mastery Challenges are optional and unlock after Proficiency.
 
 **OneDrive example.** In OneDrive, create a 2026 folder. Add folders for Maths, English, Science, Humanities, Health and PE, Technologies and Arts. Inside every subject, create Term 1, Term 2, Term 3 and Term 4. Ask a student to explain why a second-term Science worksheet belongs in `OneDrive → 2026 → Science → Term 2`. Have them find it again from the year folder.
 
@@ -34,21 +34,35 @@ If students need longer, move the follow-up and reflection to the end of the cor
 
 **PowerPoint.** Ask students to present the question, show the current chart and recommend a lunchtime club using its vote count. Have them compare the workbook versions and explain which one they used. A slide keeps a snapshot, so after a change students must refresh or reinsert the chart and check their recommendation. Run the show, fix one issue and save **Club pitch.pptx**.
 
-Returning learners without a saved survey can use the labelled sample. Earlier completions, XP and certificates carry over. Replaying a mission earns no duplicate XP. An unfinished task from an older version may restart with fresh files.
+Returning learners without a saved survey can use the labelled sample. Earlier completions, XP and certificates carry over. Replaying a mission earns no duplicate XP. Unfinished exercises from the previous desktop versions of missions 13–16 restart in the new activities.
 
 Have students read the instructions and attempt the task. Let them use **Hint** or **Show me** when needed. A learner who used help should retry independently. If they remain stuck, model a similar example, then return control to the learner. Provide normal accessibility adjustments throughout.
 
 ## Try the laptop tasks
 
-In the separate teacher preview, select a mission, choose a skill or case where available, then choose **Open sample mission**. Refresh to discard the example. In class, allow extra time for a fresh independent attempt after help. Each mission below has six free extras.
+The separate teacher preview starts at **13 · Research & references**. Select a mission, choose a skill or case where available, then choose **Open sample mission**. Refresh to discard the example. In class, allow extra time for a fresh independent attempt after help. Each mission below has six free extras.
 
 | Mission | What to try | Ask the student |
 | --- | --- | --- |
 | 9 · Efficient workflows · 10 min | Find the excursion PDF, restore the closed notice and compare both times. Paste the revised time as plain text, then save and reopen the note. | How do you know which time to give your partner? |
+| 13 · Research & references · 12 min | Investigate the claim that the garden doubled. Compare two independent counts, describe the change in your own words, credit the sources and check reuse rules. | What would the second count have to be for the claim to be true? |
+| 14 · Email & sharing · 12 min | Find the latest request in Outlook. Prepare a final copy for the teacher and allow only the partner to edit the original. Reopen the draft and check its audience before sending. | If your partner edits tomorrow, whose copy changes? |
+| 15 · Cybersecurity · 10 min | Review three excursion messages. Explain which to keep, which to verify through a known contact and which to report. | Which clue besides urgency supports that choice? |
+| 16 · Troubleshooting · 10 min | Save the draft and try another resource. Test a safe fix or ask the owner for access. State the problem, what you tried, the result and what you need. | What evidence tells you whether reconnecting would help? |
 | 18 · Archive rescue · 12 min | Check the date and second observation, recover the field report and keep the draft. Sync both files in the requested OneDrive term folder and reopen the latest. | Why might a file called “Final” be the wrong one? |
 | 21 · Productivity power user · 12 min | Open the PDF and updated notice on one screen. Recover the interrupted tab. Save and reopen a note with the packing item, revised time and both source names. | Which source supports each detail? |
 
 Missions 18 and 21 are optional Mastery Challenges. Both use nine checks on the finished work. The archive uses a practice copy of the OneDrive folder layout. The laptop task accepts keyboard or pointer input and has no speed target. Virtual desktops, simulated displays and specialist window layouts are optional.
+
+### Review a research answer
+
+If the automatic check misses an unfamiliar phrase, ask the student to show the two records and explain the calculation. Use these three checks to judge the response.
+
+1. **Evidence.** The student compares the Eco Club’s *School garden report* with the council’s independent *June site audit*. Both count garden beds from March to June. A news item repeating the club’s figures adds no independent count.
+2. **Accuracy.** Accept both counts in order or an equivalent change. Banksia grew from 12 to 18 beds in 2025, meaning six more beds or a 50% increase. Wattle grew from 20 to 25 in 2026, meaning five more beds or a 25% increase. Doubling would require 24 or 40 beds respectively.
+3. **Attribution.** The student explains the change in their own words and credits the club report by organisation, year, title and link. Check image permission, credit and disclosure of any permitted AI help. The reference list extension adds the council audit.
+
+Accept equivalent wording when all three checks hold. Ask for a correction if the response repeats the doubling claim or changes the units. A teacher judgement can inform your class records without changing the automated result.
 
 ## Connected challenges
 

@@ -12,7 +12,7 @@ const assert = require("node:assert/strict");
     p.setDefaultNavigationTimeout(30000);
     await p.context().setOffline(true);
     await p.goto(pathToFileURL(process.env.PREVIEW || process.argv[2]).href);
-    assert.equal(await p.inputValue("#previewPick"),"18");
+    assert.equal(await p.inputValue("#previewPick"),"13");
     assert.equal(await p.inputValue("#previewSlide"),"0");
     assert.equal(await p.locator("#previewSlide option").count(),15);
     await p.click("#previewFull");
@@ -26,7 +26,8 @@ const assert = require("node:assert/strict");
       [11,"#xq-pick",0], [11,"#xq-pick",8], [11,"#xq-pick",14],
       [10,"#wq-pick",0], [10,"#wq-pick",8], [10,"#wq-pick",14],
       [4,'.ds-app[data-step="year"]'], [5,'.ds-app[data-step="sort"]'],
-      [21,"#pwLessonDistinct"], [14,"#ws-recipient"], [14,"#outlookNew"],
+      [21,"#pwLessonDistinct"],
+      ...[13,14,15,16].flatMap(id=>[0,5,8,14].map(i=>[id,"#project-case",i])),
     ]) {
       await p.reload();
       await p.selectOption("#previewPick",String(id));
@@ -34,10 +35,17 @@ const assert = require("node:assert/strict");
       assert.equal(await p.isVisible("#previewSheet"),id===11);
       assert.equal(await p.isVisible("#previewSlide"),id===12);
       const selectors = {9:"#previewCase",18:"#previewCase",22:"#previewCase",17:"#previewCase",19:"#previewCase",10:"#previewPart",11:"#previewSheet",12:"#previewSlide"};
-      if (index!=null) await p.selectOption(selectors[id],String(index));
-      if (selector === "#outlookNew") await p.selectOption("#previewMail","inbox");
+      if (index!=null) await p.selectOption(selectors[id] || "#previewCase",String(index));
+      const lesson=[13,14,15,16].includes(id);
+      assert.equal(await p.isVisible("#previewVariant"),lesson);
+      if (lesson && index>0) await p.selectOption("#previewVariant","1");
       await p.click("#previewSample");
       await p.waitForSelector(selector);
+      if(lesson) {
+        assert.equal(await p.evaluate(()=>projectStudio.current().seed),Number(index>0));
+        assert.equal(await p.locator("#project-case option").count(),15);
+        await p.waitForSelector("#projectDesk > :first-child");
+      }
       if (index!=null) assert.equal(await p.inputValue(selector),String(index));
       assert.deepEqual(await p.evaluate(() => [localStorage.byteQuestClassroomPreview,localStorage.getItem("ctrlAcademyWeek")]), [original,null]);
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true);

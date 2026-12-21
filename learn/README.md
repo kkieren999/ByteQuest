@@ -12,7 +12,10 @@ The sequence contains 17 core missions and four optional Mastery Challenges. The
 - **Microsoft Word.** Nine core skills cover editing, fonts, text emphasis, alignment, headings, lists, images, proofreading and saving with a PDF export. Optional practice covers spacing, tables, headers and footers with page numbers, breaks and margins, a table of contents, and comments and tracked changes.
 - **Microsoft Excel (mission 11).** Compare club requests from two classes. The nine core skills cover worksheet navigation, data entry, formatting, formulas, AutoFill, SUM and AVERAGE, sorting and filtering, charts, and checking and saving a corrected result. Six free extensions cover summary statistics, percentages with a fixed reference, conditional formatting, IF, dropdown lists and chart choice.
 - **Microsoft PowerPoint (mission 12).** Pitch a lunchtime club in three slides. The nine core skills cover purpose and audience, layouts, slide order, concise writing, accessible design, images with alternative text, inserting an Excel chart, explaining the result, and presenting and saving. Six free extensions cover speaker notes, reading order, object alignment, cropping, labelled diagrams and internal links.
-- **Email & sharing.** Learners select the access a recipient needs and practise composing a message with an attachment in a simulation of Outlook on the web. No real email is sent.
+- **Research & references (mission 13).** Check a claim about a school garden in the simulated browser. Refine a search, compare two independent sources, calculate the change and paraphrase it. Credit the sources, check image permissions and acknowledge permitted AI help.
+- **Email & sharing (mission 14).** Search a thread in simulated Outlook, choose a response, check the audience and draft a clear message. Give the teacher the final copy and the partner editing access to the working file. Reopen and check the draft before sending. No real email is sent.
+- **Cybersecurity (mission 15).** Inspect excursion messages. Keep a genuine notice, check an uncertain one through a known contact and report the scam. Decline an unexpected sign-in request, protect private details and seek help if information was shared.
+- **Troubleshooting (mission 16).** Preserve a local draft, inspect the error and check another resource. Test one safe change, retry the original task and explain what help is needed if the owner must grant access.
 - **Proficiency challenge (mission 17).** Use the Wellbeing Day votes to make a recommendation in PowerPoint. Deliver the current presentation to the year coordinator in simulated Outlook.
 - **Data detective (mission 19, optional).** Compare house scores with a sports announcement. Trace the discrepancy to a score, a formula or an old chart. Explain whether the winner changed.
 - **Create a secure password.** Learn how length, unpredictability and unique passphrases protect accounts. Practise with invented examples.
@@ -23,14 +26,18 @@ The sequence contains 17 core missions and four optional Mastery Challenges. The
 Build a separate test copy from this directory using the following command.
 
 ```sh
-python3 build.py --preview ../../ByteQuest-Phase-2E-Teacher-Preview.html
+python3 build.py --preview ../../ByteQuest-Phase-2F-Teacher-Preview.html
 ```
 
-Open the generated file in a desktop browser. The preview starts at **18 · Archive rescue**. Use **Mission** to change activities and **Case** to select a particular skill or variation where available. Choose **Open sample mission**. Refresh to clear the sample and try another. The student journey uses a separate preview save. Keep the preview and its shortcuts out of the published site.
+Open the generated file in a desktop browser. The preview starts at **13 · Research & references**. Select a mission and a starting task, then choose **Open sample mission**. Missions 13–16 each offer nine core skills and six free extensions. Refresh to clear the sample and try another. The student journey uses a separate preview save. Keep the preview and its shortcuts out of the published site.
 
 | Mission in teacher preview | What to test |
 | --- | --- |
 | 9 · Efficient workflows | Compare both notices. Try the draft time first, then paste the revised time as plain text and reopen the saved note. |
+| 13 · Research & references | Test the doubling claim against the bed counts. Use help, then check the figures again in the new example. See the [teacher rubric](../docs/pilot-guide.md#review-a-research-answer). |
+| 14 · Email & sharing | Leave an unintended recipient on the draft. Check that delivery fails until the audience, file and permissions are correct. |
+| 15 · Cybersecurity | Try reporting every message. Check that a genuine notice must be kept, even when urgent. |
+| 16 · Troubleshooting | Compare a connection fault with a permission error. Reconnecting should never grant file access. |
 | 18 · Archive rescue | Check the date and second observation. Recover the correct report and keep the draft. Try **Sync conflict** and confirm both copies survive. |
 | 21 · Productivity power user | Open the two sources in either order. Recover the closed tab. Check that a note with an old time or a missing citation fails. Save and reopen a corrected note. |
 
@@ -41,7 +48,7 @@ python3 build.py
 node tests/lab-scenarios.cjs
 node tests/marking.cjs
 node tests/password-rules.cjs
-node tests/phase1-state.cjs ../../ByteQuest-Phase-2E-Teacher-Preview.html
+node tests/phase1-state.cjs ../../ByteQuest-Phase-2F-Teacher-Preview.html
 node tests/archive-model.cjs
 node tests/workflow-model.cjs
 node tests/skill-progress.cjs
@@ -60,7 +67,7 @@ With Playwright and Chromium installed, run `node tests/phase1-browser.cjs` agai
 
 Before publishing, test missions 11 and 12 in the same browser profile. Insert the current chart, change the winning club in the completed Excel survey and save the workbook. Confirm the slide keeps its earlier figures until you refresh or reinsert the chart. Update the claim, run the show and save the deck. Check that a returning learner with Excel credit and no saved workbook can use the labelled sample. See the [release checklist](../docs/phase-1.md#release-checks) for the wider classroom checks.
 
-Run `node tests/archive-rescue.cjs` for mission 18 and `node tests/workflow-desktop.cjs` for missions 9 and 21. Repeat with `STANDALONE=1` to check the offline build.
+Run `node tests/proficiency.cjs` for missions 13–16, `node tests/archive-rescue.cjs` for mission 18 and `node tests/workflow-desktop.cjs` for missions 9 and 21. Repeat with `STANDALONE=1` to check the offline build.
 
 Run `node tests/challenges.cjs` and `STANDALONE=1 node tests/challenges.cjs` for the connected challenges. In mission 17, change and save the workbook after preparing the slides. Check that the earlier chart fails, then refresh it, revise the recommendation and save. Confirm that the earlier attachment fails until the student sends the current version. In mission 19, check that a slide-only correction fails when the score sheet and workbook disagree. Try a case where the winning house stays the same.
 
@@ -89,7 +96,7 @@ Run `node tests/rewards.cjs` with the development server running to exercise pur
 
 1. Choose **Start learning** and read the first instruction. Try the task before asking for a hint or demonstration. Help remains available.
 2. Complete the numbered missions in order. Future cards show a lock and the skill needed first. Completed skills stay open for practice. When students use **Hint** or **Show me**, a follow-up check asks them to complete the task independently. Earlier earned credits remain visible.
-3. Complete six integrated practice tasks as they appear. Edit a heading, capture a safe screenshot, protect account information, adjust text size and contrast, plan a focus session and check an AI draft against a source.
+3. Complete five short practice tasks as they appear. Edit a heading, capture a safe screenshot, protect account information, plan a focus session and adjust text size and contrast. When mission 13 unlocks, the ByteQuest menu offers a sixth task in **Skill practice**. Check an AI draft against a source there to complete the practice set.
 4. Return to **Home** to resume. **Sandbox** opens the separate Practice PC. In **Achievements**, review progress and earned certificates. All core skills and optional challenges are free.
 5. Open the progress report from the skills view or ByteQuest menu. Expand a mission to review recorded skills and independent retries. **Print or save as PDF** includes recorded details and an optional reflection. The reflection is discarded when the report closes. Keep identifying details out of reflections.
 
@@ -148,7 +155,7 @@ Double-click **Password Forge** on the **Practice PC** desktop (or select it and
 
 ## Saving work in class
 
-- Earlier completions, XP and certificates carry over. A report can show **Earlier credit** when an older save has no detailed checks. Replaying a completed mission does not award the same XP again. Unfinished exercises from retired versions may restart with new practice files.
+- Earlier completions, XP and certificates carry over. A report can show **Earlier credit** when an older save has no detailed checks. Replaying a completed mission does not award the same XP again. Unfinished desktop exercises from the previous versions of missions 13–16 restart in the new activities.
 - Each browser profile has **one shared practice save**. Return to the same site in the same browser profile on the same device. Use individual school browser profiles on shared devices. Clearing site data, closing a private window or signing out of a temporary school profile can remove progress.
 - Module checkpoints, simulated files, Open lab work, XP, rewards and preferences save automatically to `localStorage` under `ctrlAcademyWeek`. The app reuses existing Guest practice saves. Students can start without an account or class code. Check school approvals before classroom use. There is no live teacher dashboard or cross-device sync. Previous encrypted accounts and remote records are separate and are neither imported nor erased.
 - **Progress saved** confirms a local save. If browser storage is blocked or full, the app warns you. Use one tab. File storage for a downloaded HTML copy varies by browser and is separate from the hosted site.
@@ -178,7 +185,7 @@ The technique on the lesson card is a suggestion. Use the toolbar, a context men
 
 ## Tests
 
-With the development server running, use `node tests/excel-studio.cjs` to check the Excel simulation. Run `node tests/preview.cjs ../../ByteQuest-Phase-2E-Teacher-Preview.html` to check the isolated teacher copy.
+With the development server running, use `node tests/excel-studio.cjs` to check the Excel simulation. Run `node tests/preview.cjs ../../ByteQuest-Phase-2F-Teacher-Preview.html` to check the isolated teacher copy.
 
 Run `node tests/unlocks.cjs` to check skill order across all three pathways, card reveals, sound, reduced motion and replays. Run `node tests/certificates.cjs` to exercise all three locked and earned certificate levels, live previews, PDF downloads and name privacy. Set `STANDALONE=1` to test the offline copy. Isolated lesson tests use `tests/prerequisites.cjs` to start with the required skills complete.
 

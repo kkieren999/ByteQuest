@@ -61,6 +61,36 @@ function boot(standalone) {
     run(file ? fs.readFileSync(path.join(learn,file),"utf8") : source, file || "embedded");
   return {ctx, run, query};
 }
+// Every shortcut must have a fresh, unsolved and serialisable task, a useful
+// briefing and a changed example. This runs without a DOM or a network.
+function projectCases() {
+  storage.clear();
+  const {run}=boot();
+  for (const [id,name] of [[13,"ResearchDesk"],[14,"MailDesk"],[15,"SafetyDesk"],[16,"FixDesk"]]) {
+    const desk=run(name);
+    assert.equal(new Set(desk.titles).size,15);
+    assert.equal(run("projectStudio.cases("+id+").length"),15);
+    for (let index=0;index<15;index++) for (const seed of [0,1,2]) {
+      const initial=desk.create(index,seed);
+      const task=JSON.parse(JSON.stringify(initial));
+      assert.equal(task.index,index);
+      assert.equal(task.seed,seed);
+      const [result]=desk.assess(task);
+      assert.equal(result.name,desk.titles[index]);
+      assert.equal(result.pass,false,"Already complete "+name+"."+index+" seed "+seed);
+      assert.ok(result.message.length);
+      for(const kind of ["brief","hint","show"]) {
+        const text=desk[kind](task);
+        assert.ok(typeof text==="string" && text.trim().length>8 && !text.includes("undefined"),name+" "+kind+" "+index);
+      }
+      assert.equal(JSON.stringify(task),JSON.stringify(initial));
+    }
+  }
+  console.log("All 60 proficiency tasks start unsolved and can be restored across three seeds.");
+}
+projectCases();
+storage.clear();
+
 function journey(standalone) {
   let {ctx, run, query} = boot(standalone);
   assert.match(query("#hub").innerHTML, /Start learning/);
@@ -136,7 +166,7 @@ function journey(standalone) {
     assert.equal(run("nextSkill()"),i);
     assert.equal(run("skillOrder.filter(i => !passedSkill(i) && unlocked(i)).join()"),String(i));
     run("window.entered=null;academy.choose(" + i + ")");
-    if (run("bridgeTasks.some(t=>t.i===" + i + ")")) {
+    if (i!==13 && run("bridgeTasks.some(t=>t.i===" + i + ")")) {
       assert.equal(ctx.entered,null);
       while (appended?.open) {
         ctx.answer(true,"OK");
@@ -218,7 +248,7 @@ function schoolwork(standalone) {
   storage.clear();
   let session = boot(standalone);
   session.run(`const oldBook=progressBook();
-    for (const i of [3,4,5,6,9,10,11,12,17,18,19,22]) {
+    for (const i of [3,4,5,6,9,10,11,12,13,14,15,16,17,18,19,22]) {
       oldBook.passed[i] = true;
       oldBook.runs[i+'test'] = {...freshPC(i),i,mode:'test',step:2};
     }
@@ -228,8 +258,8 @@ function schoolwork(standalone) {
     oldBook.awards[0]=100;
     save();`);
   const reload = boot(standalone).run;
-  assert.equal(reload("courseCount()"),10);
-  assert.equal(reload("pathwayXP(state)"),1200);
+  assert.equal(reload("courseCount()"),14);
+  assert.equal(reload("pathwayXP(state)"),1600);
   assert.equal(reload("progressBook().shelf[11][0].name"),"Clubs.xlsx");
   assert.equal(reload("progressBook().shelf[12][0].name"),"Clubs.pptx");
   assert.equal(reload("progressBook().pptStudio"),undefined);
@@ -240,7 +270,7 @@ function schoolwork(standalone) {
   assert.equal(reload("unlocked(3) || unlocked(6)"),false);
   reload("openProgressReport()");
   assert.match(appended.innerHTML,/Earlier credit/);
-  assert.match(appended.innerHTML,/7 of 17 core skills complete/);
+  assert.match(appended.innerHTML,/11 of 17 core skills complete/);
   for (let variant=0;variant<3;variant++) {
     storage.clear();
     const {run} = boot(standalone);
@@ -294,7 +324,7 @@ journey(path.join(learn,"Ctrl-Academy.html"));
 if (process.argv[2]) {
   const prior = JSON.stringify([...storage]);
   let session = boot(process.argv[2]);
-  assert.equal(appended.querySelector("#previewPick").value, "18");
+  assert.equal(appended.querySelector("#previewPick").value, "13");
   appended.querySelector("#previewPick").value="12";
   assert.equal(appended.querySelector("#previewSlide").value, "0");
   assert.equal(session.run("pptStudio.titles.length"),15);

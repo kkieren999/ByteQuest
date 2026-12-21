@@ -1,0 +1,49 @@
+/* The shared Outlook skin also serves the challenge desktop. Keep mission
+   controls and small-screen changes inside the embedded mailbox only. */
+#projectDesk .md-wrap {display:flex;height:100%;min-width:0;background:#eff2f6;color:#242424}
+#projectDesk .md-wrap :is(input,textarea,select):focus-visible {outline:2px solid #116ab2;outline-offset:-2px}
+#projectDesk .md-wrap #md-owMailIcon {background:white;box-shadow:-3px 0 #0f6cbd}
+#projectDesk .md-wrap :is(#md-owClose,#md-owSort,#md-cancel) {margin-left:auto}
+#projectDesk .md-wrap #md-owArchive svg {color:#168254}
+#projectDesk .md-wrap :is(#md-owReply,#md-owReplyAll) svg {color:#7453a4}
+#projectDesk .md-wrap :is(#md-owTrash,#md-owDiscard,#md-flag) svg {color:#b63729}
+#projectDesk .md-wrap .owCompose #md-ws-subject {width:100%;flex:none;border-bottom:1px solid var(--owLine);padding:9px 5px}
+#projectDesk .md-wrap .owCompose #md-ws-body {flex:1 0 95px;line-height:1.45;font-size:14px;resize:none;min-height:95px}
+#projectDesk .md-wrap #md-removeAttach {align-self:flex-start;border:1px solid #bdd8ef;background:#f2f8fd;margin:7px 0;white-space:normal;overflow-wrap:anywhere}
+#projectDesk .md-wrap :is(.owTopic,.owLetter p,.md-content p) {font:400 14px/1.45 "Segoe UI",Arial,sans-serif;color:#232423;margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+#projectDesk .md-wrap .owTopic {font-size:16px;font-weight:600;margin:0}
+#projectDesk .md-wrap .owLetter {overflow-wrap:anywhere}
+#projectDesk .md-wrap .md-thread {border-block:1px solid #e1e5eb;padding:7px 0;margin:8px 0 12px}
+#projectDesk .md-wrap .md-thread p {font-size:13px;color:#50545a;margin:8px 0 0}
+#projectDesk .md-wrap .md-thread button {color:#1066a4;border:0}
+#projectDesk .md-wrap .md-flag {background:#fff1ce;padding:7px;margin:8px 0;color:#804a18}
+#projectDesk .md-wrap .md-modal {z-index:5}
+#projectDesk .md-wrap .owShareTitle {padding:9px 15px;font-size:16px}
+#projectDesk .md-wrap .md-content {padding:10px 17px;overflow-wrap:anywhere}
+#projectDesk .md-wrap .md-content small {display:block}
+#projectDesk .md-wrap .md-content>button {display:flex;width:100%;gap:12px;min-height:36px;text-align:left;border-radius:0;border-bottom:1px solid #edf0f4}
+#projectDesk .md-wrap .md-content button svg {color:#0867b6}
+#projectDesk .md-wrap .md-bottom {display:flex;justify-content:flex-end;gap:12px;padding:9px 16px 15px}
+#projectDesk .md-wrap .md-access {display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #ededed}
+#projectDesk .md-wrap .md-access button {border:1px solid #c9cad0}
+#projectDesk .md-wrap .md-folder {display:flex;align-items:center;gap:8px;padding:9px 10px;color:#104674;background:#eff6fc;border-radius:4px;margin-bottom:9px}
+#projectDesk .md-wrap .md-folder img {margin:0;width:22px;height:22px;object-fit:contain}
+#projectDesk .md-wrap .md-setting {display:block;margin:7px 0;color:#343434;font:600 13px/1.4 "Segoe UI",Arial,sans-serif;text-transform:none;letter-spacing:normal}
+#projectDesk .md-wrap select {font:400 14px/1.4 "Segoe UI",Arial,sans-serif;background:white;border:1px solid #888c92;border-radius:4px;color:#191919;display:block;width:100%;padding:6px 9px;margin-top:4px}
+#projectDesk .md-wrap #md-back {display:none}
+@container (max-width:955px) {
+  #projectDesk .md-wrap #md-owCommon button {padding-inline:6px;gap:4px}
+  #projectDesk .md-wrap #md-owCommon :is(#md-owTrash,#md-owRead) span {display:none}
+  #projectDesk .md-wrap #md-owCommon i {margin-inline:2px}
+}
+@container (max-width:745px) {
+  #projectDesk .md-wrap #md-owCommon :is(#md-owForward,#md-owReply,#md-owReplyAll) span {display:none}
+  #projectDesk .md-wrap .owList {flex-basis:152px}
+}
+@container (max-width:625px) {
+  #projectDesk .md-wrap #md-back {display:inline-flex}
+  #projectDesk .md-wrap .owWriting .owList {display:none}
+  #projectDesk .md-wrap :is(#md-saveDraft,#md-owDiscard) span {display:none}
+}
+body.bigText #projectDesk .md-wrap :is(.owLetter p,.owTopic,.owCompose textarea,.md-content,.owLine input) {font-size:17px}
+

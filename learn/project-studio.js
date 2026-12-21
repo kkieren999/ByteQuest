@@ -1,33 +1,37 @@
-// OneDrive recovery and the laptop projects share a local progress record.
+// The nine-step lessons and single-brief challenges share a local progress record.
 // A versioned run is independent of every other case, including on replay.
 window.projectStudio = (() => {
-  const ids=[9,18,22], setup=["focus","access"];
+  const lessons = {13:ResearchDesk, 14:MailDesk, 15:SafetyDesk, 16:FixDesk};
+  const ids=[9,...Object.keys(lessons).map(Number),18,22], setup=["focus","access"];
+  const handles = id => ids.includes(id);
+  const sequence = id => id===9 || Object.hasOwn(lessons,id);
   const specialistTasks=[[],["desktop","return"],["display"],["three"],["four"],["groups"],["history","keyboard"]];
-  const cases = id => id===9 ? WorkflowModel.titles : id===18 ? ArchiveModel.variations : [
+  const cases = id => lessons[id] ? lessons[id].titles : id===9 ? WorkflowModel.titles : id===18 ? ArchiveModel.variations : [
     "One laptop, two sources", "Virtual desktops", "Move between displays",
     "Snap three windows", "Four windows and a checklist", "Separate research topics", "Clipboard and keyboard",
   ];
-  const optional = (id,n) => n >= (id===9?9:1);
+  const optional = (id,n) => n >= (sequence(id)?9:1);
   const count = n => Number.isSafeInteger(n) && n>=0 && n<1e6 ? n : 0;
   const record = obj => obj && typeof obj==="object" && !Array.isArray(obj);
   const main = (id,ledger) => {
-    if (id!==9) return 0;
-    const next=WorkflowModel.titles.findIndex((_,i)=>i>=2 && i<9 && !ledger.credit[i]);
-    return next<0 ? 2 : next;
+    if (!sequence(id)) return 0;
+    const first=id===9 ? 2 : 0;
+    for (let i=first; i<9; i++) if (!ledger.credit[i]) return i;
+    return first;
   };
   const available = (id,ledger,n) => Number.isInteger(n) && n>=0 && n<cases(id).length &&
-    (id!==9 || n<2 || optional(id,n) || !!ledger.credit[n] || n===main(id,ledger));
+    (!sequence(id) || (id===9 && n<2) || optional(id,n) || !!ledger.credit[n] || n===main(id,ledger));
 
   function evidence(book,id) {
     const item=book.projects?.[id];
     if (!item && !(id===9 && setup.some(key=>book.bridge?.[key]))) return [];
-    const titles=id===9 ? cases(id) : [...(id===18?ArchiveModel:WorkflowModel).criteria,...cases(id).slice(1)];
+    const titles=sequence(id) ? cases(id) : [...(id===18?ArchiveModel:WorkflowModel).criteria,...cases(id).slice(1)];
     return titles.map((name,i)=>{
       if (id===9 && i<2) {
         const result=book.bridge?.[setup[i]];
         return {name,passed:!!result?.passed,helped:!!result?.needsCheck,retries:count(result?.retries) || Number(!!result?.variant)};
       }
-      const n=id===9 ? i : Math.max(0,i-8);
+      const n=sequence(id) ? i : Math.max(0,i-8);
       const earned=item?.credit?.[n], run=item?.runs?.[n];
       return {name,optional:i>=9,passed:!!earned,helped:!earned&&!!run?.helped,retries:count((earned||run)?.retries)};
     });
@@ -39,7 +43,7 @@ window.projectStudio = (() => {
       core.some(row=>row.retries) ? "Independent after practice" : "Independent";
     if (core.some(row=>row.helped)) return "Practising with help";
     if (core.some(row=>row.retries&&!row.passed)) return "Independent check due";
-    if (id===9 && n) return n+" of 9 core skills";
+    if (sequence(id) && n) return n+" of 9 core skills";
     return book.projects?.[id] ? "In progress" : "Not yet completed";
   }
   function migrate(book) {
@@ -48,10 +52,16 @@ window.projectStudio = (() => {
       const item=book.projects[id];
       if (!record(item)) { delete book.projects[id]; continue; }
       for (const key of ["runs","credit","seeds"]) if (!record(item[key])) item[key]={};
+      for (const [index,row] of Object.entries(item.credit)) {
+        const i=Number(index);
+        if (!record(row) || !Number.isInteger(i) || i<0 || i>=cases(id).length)
+          delete item.credit[index];
+      }
       for (const [index,row] of Object.entries(item.runs)) {
         const n=Number(index), task=row?.task;
         if (!record(row) || !available(id,item,n) || !record(task) || row.seed!==count(row.seed) ||
-          (id===18 ? task.v!==n || !Array.isArray(task.files) :
+          (lessons[id] ? task.index!==n || task.seed!==row.seed :
+           id===18 ? task.v!==n || !Array.isArray(task.files) :
            id===22 && n>0 ? !Number.isInteger(task.step) || !specialistTasks[n]?.[task.step] :
            task.id!==id || task.index!==n || !task.target || !Array.isArray(task.tabs) || !Array.isArray(task.files)))
           delete item.runs[index];
@@ -100,8 +110,10 @@ window.projectStudio = (() => {
     ledger.active=n;
     const seed=count(ledger.seeds[n]);
     if (!ledger.runs[n]) {
-      const prior=id===9 && ledger.carry?.index===n-1?ledger.carry:null;
-      const task=id===18 ? ArchiveModel.create(n,seed) : id===22 && n ? {step:0} :
+      const prior=sequence(id) && n>0 && n<9 && ledger.carry?.index===n-1 &&
+        ledger.carry.seed===seed ? ledger.carry : null;
+      const task=lessons[id] ? lessons[id].create(n,seed,prior && structuredClone(prior)) :
+        id===18 ? ArchiveModel.create(n,seed) : id===22 && n ? {step:0} :
         WorkflowModel.create(id,n,seed,prior);
       ledger.runs[n]={task,seed,helped:false,retries:0};
     }
@@ -130,8 +142,8 @@ window.projectStudio = (() => {
       const text="Completed · "+title();
       choose(main(id,ledger));
       notify(text,true);
-    } else if (id===9 && n<8) {
-      // Continue the same excursion after an independent retry. A paused
+    } else if (sequence(id) && n<8) {
+      // Continue the same scenario after an independent retry. A paused
       // task already has its own example and must keep the student's edits.
       ledger.carry=run.task;
       if (!ledger.runs[n+1]) ledger.seeds[n+1]=run.seed;
@@ -142,7 +154,9 @@ window.projectStudio = (() => {
       if (id===18) {
         ledger.result={folder:run.task.target,files:run.task.files.filter(f=>f.p===run.task.target),
           sync:run.task.sync};
-      } else ledger.result=run.task.saved;
+      } else if (!lessons[id]) ledger.result=run.task.saved;
+      // Only retain evidence after these lessons, never a completed message
+      // or a report the student typed in a practice field.
       delete ledger.carry;
       delete ledger.active;
       close();
@@ -210,7 +224,7 @@ window.projectStudio = (() => {
   }
   function reset() {
     const el=get("advice");
-    el.innerHTML=`<b>Restart this ${id===9?"skill":"case"}?</b><p>You’ll get a fresh example. Your other work is safe.</p>
+    el.innerHTML=`<b>Restart this ${sequence(id)?"skill":"case"}?</b><p>You’ll get a fresh example. Your other work is safe.</p>
       <button id="project-keep">Keep working</button><button id="project-confirm">Restart</button>`;
     el.hidden=false;
     get("keep").onclick=()=>{el.hidden=true;get("reset").focus();};
@@ -218,7 +232,8 @@ window.projectStudio = (() => {
     get("keep").focus();
   }
   function check() {
-    const rows=(id===18?ArchiveModel:WorkflowModel).assess(run.task);
+    const rows=(lessons[id] || (id===18?ArchiveModel:WorkflowModel)).assess(run.task);
+    if (!rows?.length) return notify("Please restart this skill to try a new example.");
     const issues=rows.filter(row=>!row.pass);
     if (issues.length) {
       run.attempts=count(run.attempts)+1;
@@ -230,7 +245,7 @@ window.projectStudio = (() => {
     }
     get("case").disabled=true;
     get("reset").hidden=true;
-    const goal=run.helped?"Try independently":later()?"Back to mission":id===9&&n<8?"Next skill":"Finish mission";
+    const goal=run.helped?"Try independently":later()?"Back to mission":sequence(id)&&n<8?"Next skill":"Finish mission";
     const description=run.helped?"Now try a changed example independently.":
       id===18?"You recovered the right version, protected the earlier draft and checked the synced copy.":
       id===22?"You recovered the source and verified both facts in your saved note.":title()+" complete.";
@@ -243,20 +258,20 @@ window.projectStudio = (() => {
     get("next").focus({preventScroll:true});
   }
   function render() {
-    desk=id===18?ArchiveRescue:WorkflowDesktop;
+    desk=lessons[id] || (id===18?ArchiveRescue:WorkflowDesktop);
     const rows=evidence(progressBook(),id);
     const total=rows.filter(row=>row.passed && row.optional).length;
     const core=rows.filter(row=>row.passed && !row.optional).length;
-    const label=later()?"Extra "+(id===9?n-8:n)+" of 6":id===9?"Skill "+(n+1)+" of 9":"Main case";
+    const label=later()?"Extra "+(sequence(id)?n-8:n)+" of 6":sequence(id)?"Skill "+(n+1)+" of 9":"Main case";
     const options=cases(id).map((t,i)=>{
-      const passed=rows[id===9?i:i?8+i:0]?.passed;
-      const prefix=optional(id,i)?"Extra "+(id===9?i-8:i):id===9?String(i+1):"Main";
+      const passed=rows[sequence(id)?i:i?8+i:0]?.passed;
+      const prefix=optional(id,i)?"Extra "+(sequence(id)?i-8:i):sequence(id)?String(i+1):"Main";
       return `<option value="${i}" ${i===n?"selected":""} ${available(id,ledger,i)?"":"disabled"}>${passed?"✓ ":""}${prefix} · ${esc(t)}</option>`;
     });
     panel.innerHTML=`<div class="prj-top">
       <strong><img src="assets/mascots/click.png" alt="">Byte<span>Quest</span></strong>
-      <b>${catalogue[id][0]}</b><span>${core}/9 ${id===9?"skills":"checks"} · ${total}/6 extras</span>
-      <select aria-label="${id===9?"Skill":"Case"}" id="project-case">${options.join("")}</select>
+      <b>${catalogue[id][0]}</b><span>${core}/9 ${sequence(id)?"skills":"checks"} · ${total}/6 extras</span>
+      <select aria-label="${sequence(id)?"Skill":"Case"}" id="project-case">${options.join("")}</select>
       <button id="project-exit">${icon("X",16)} Exit mission</button></div>
       <div class="prj-work"><section id="project-guide">
         <div class="prj-scroll"><div class="prj-overline">${label}</div>
@@ -269,7 +284,7 @@ window.projectStudio = (() => {
           <button id="project-hint">${icon("Lightbulb",16)} Hint</button>
           <button id="project-show">${icon("BookOpen",16)} Show me</button>
           <button class="prj-primary" id="project-check">${icon("CheckCircle2",17)} Check my work</button>
-          <button id="project-reset">${icon("RotateCcw",15)} Restart ${id===9?"skill":"case"}</button>
+          <button id="project-reset">${icon("RotateCcw",15)} Restart ${sequence(id)?"skill":"case"}</button>
         </div></section>
         <div id="projectDesk"></div></div>`;
     get("case").onchange=e=>choose(Number(e.target.value));
@@ -294,10 +309,12 @@ window.projectStudio = (() => {
     practice.speak({title:title(),body:get("brief").innerHTML});
   }
   function open(mission) {
-    if (!ids.includes(mission) || !unlocked(mission) || panel?.open) return;
+    if (!handles(mission) || !unlocked(mission) || panel?.open) return;
     id=mission;
     const book=progressBook();
-    ledger=(book.projects??={})[id]??={};
+    // Vary the initial fault across the class. Retain the choice on this
+    // device, and honour the teacher preview's selected scenario.
+    ledger=(book.projects??={})[id]??={seeds:id===16 ? {0:Math.floor(Math.random()*2)} : {}};
     for (const field of ["credit","runs","seeds"]) ledger[field]??={};
     panel=document.createElement("dialog");
     panel.id="projectStudio";
@@ -312,5 +329,5 @@ window.projectStudio = (() => {
     panel.showModal();
     choose(index);
   }
-  return {open, current, status, evidence, cases, migrate, markHelp, specialistNote, endSpecialist};
+  return {open, handles, sequence, current, status, evidence, cases, migrate, markHelp, specialistNote, endSpecialist};
 })();

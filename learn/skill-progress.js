@@ -94,7 +94,7 @@ window.skillProgress = (() => {
   // Read-only. Opening a report must not create a workbook, mark an attempt
   // or infer detailed independent results from a legacy mission-level pass.
   function rows(book, id) {
-    if ([9,18,22].includes(id) && window.projectStudio) return projectStudio.evidence(book,id);
+    if (window.projectStudio?.handles(id)) return projectStudio.evidence(book,id);
     if ([17,19].includes(id)) return window.ChallengeModel?.evidence(book.challenges?.[id],id) || [];
     const key = studios[id], studio = book[key];
     if (key) {

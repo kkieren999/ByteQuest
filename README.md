@@ -2,9 +2,11 @@
 
 ByteQuest Learn is a free, account-free simulator for Years 7–10 in Australian schools. Students practise Windows 11 and Microsoft 365 workflows in a desktop browser using fictional files and school tasks. All Phase 1 content, including the optional challenges, will remain free for students.
 
-The two core pathways cover **17 missions** and **six integrated practice tasks**. Students complete eight Digital Essentials missions followed by nine in Digital Proficiency. Four optional Mastery Challenges unlock after Digital Proficiency.
+The two core pathways cover **17 missions**. Students complete eight Digital Essentials missions followed by nine in Digital Proficiency. Five short practice tasks appear along the way. A sixth, checking an AI draft against a source, becomes available in **Skill practice** at mission 13. Four optional Mastery Challenges unlock after Digital Proficiency.
 
-Word, Excel and PowerPoint each include **nine core skills and six free extensions**. Students correct a club survey in Excel (mission 11), then use their saved chart in a three-slide PowerPoint pitch (mission 12). They check the workbook version and support their recommendation with a vote count.
+Missions 9–16 each include **nine core skills and six free extensions**. Students correct a club survey in Excel (mission 11), then use their saved chart in a three-slide PowerPoint pitch (mission 12). They check the workbook version and support their recommendation with a vote count.
+
+In missions 13–16, students check a claim about a school garden against two sources, share a presentation with different recipients, decide which messages to keep, verify or report, and investigate why a class file will not open. Allow about 12 minutes each for Research & references and Email & sharing, then 10 minutes each for Cybersecurity and Troubleshooting.
 
 In the **Proficiency challenge** (17), students use fresh class votes to recommend a Wellbeing Day activity. They save a workbook, present the evidence and send the current slides to the year coordinator in simulated Outlook. In **Data detective** (19), an optional Mastery Challenge, students investigate a disputed sports result and explain whether the winning house changed. Each challenge offers six optional variations. Allow about 15 minutes for each main case.
 

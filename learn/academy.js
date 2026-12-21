@@ -44,6 +44,8 @@ const academy = (() => {
       return studio.completed + " / 9 core";
     if ([4, 5].includes(i) && b.driveStudio?.[i] && !b.driveStudio[i].done)
       return "In progress";
+    if (b.projects?.[i] && projectStudio.sequence(i) && !passedSkill(i))
+      return projectStudio.evidence(b,i).filter(row=>!row.optional && row.passed).length + " / 9 core";
     if ((b.challenges?.[i] || b.projects?.[i]) && !passedSkill(i)) return "In progress";
     if (run?.review?.total) return checksLeft(run);
     if (run) return "In progress";
@@ -418,11 +420,11 @@ const academy = (() => {
     b.started = true;
     if (b.reveal === i) delete b.reveal;
     const studio = skillProgress.studios[i];
-    if (studio || [4, 5, 9, 17, 18, 19, 22].includes(i)) {
+    if (studio || projectStudio.handles(i) || [4, 5, 17, 19].includes(i)) {
       if (dialog.open) dialog.close();
       delete b.last;
       save();
-      if ([9,18,22].includes(i)) return projectStudio.open(i);
+      if (projectStudio.handles(i)) return projectStudio.open(i);
       if ([17,19].includes(i)) return dataChallenge.open(i);
       return studio ? window[studio].open() : window.driveStudio.open(i);
     }
@@ -462,7 +464,7 @@ const academy = (() => {
   };
   window.exitDriveStudio = () => home("skills", 0);
   function finish(studioId) {
-    const studio = [4, 5, 9, 17, 18, 19, 22].includes(studioId) || !!skillProgress.studios[studioId];
+    const studio = projectStudio.handles(studioId) || [4, 5, 17, 19].includes(studioId) || !!skillProgress.studios[studioId];
     const { i, k } = studio ? { i: studioId } : activity,
       b = progressBook(),
       t = trackOf(i),
@@ -542,7 +544,7 @@ const academy = (() => {
           <details>
             <summary>Levels &amp; safety tips ${icon("ChevronDown", 18)}</summary>
             <div><b>Pace.</b> Work at your own pace. Pause between skills or open your progress report to see what to do next.</div>
-            <div><b>Checks.</b> After using help, try a fresh example on your own. Pass eight missions for Essentials and nine more for Proficiency. Word, Excel and PowerPoint each have nine core tasks and six free optional extensions. Mastery is optional and includes four challenges. Completing a pathway unlocks your personalised certificate.</div>
+            <div><b>Checks.</b> After using help, try a fresh example on your own. Pass eight missions for Essentials and nine more for Proficiency. Missions 9 to 16 each have nine core skills and six free optional extensions. Mastery is optional and includes four challenges. Completing a pathway unlocks your personalised certificate.</div>
             <div><b>Stay safe.</b> Files, emails and uploads are simulated. Always use made-up information.</div>
           </details>
           <button onclick="dialog.close(); academy.begin()">Start learning ${icon("ArrowRight", 20)}</button>

@@ -21,7 +21,7 @@
   border-radius: 7px 7px 0 0;
 }
 .owEdgeTab svg { color: #106ebe; }
-:is(#desktop #studio, #challengeMail) .owBrowser {
+:is(#desktop #studio, #challengeMail, #projectDesk) .owBrowser {
   --owBlue: #0f6cbd;
   --owLine: #e0e0e0;
   --owPale: #e5f1fb;
@@ -36,8 +36,8 @@
   font: 13px/1.36 "Segoe UI", Arial, sans-serif;
 }
 .owBrowser svg { flex: none; }
-:is(#desktop #studio, #challengeMail) .owBrowser [hidden] { display: none !important; }
-:is(#desktop #studio, #challengeMail) .owMail button {
+:is(#desktop #studio, #challengeMail, #projectDesk) .owBrowser [hidden] { display: none !important; }
+:is(#desktop #studio, #challengeMail, #projectDesk) .owMail button {
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -54,24 +54,24 @@
   box-shadow: none;
   white-space: nowrap;
 }
-:is(#desktop #studio, #challengeMail) .owMail button[aria-pressed="true"] {
+:is(#desktop #studio, #challengeMail, #projectDesk) .owMail button[aria-pressed="true"] {
   color: #0b528c;
   background: #cfe4fa;
   font-weight: 600;
 }
-:is(#desktop #studio, #challengeMail) .owMail button:hover { background: #0000000e; }
-:is(#desktop #studio, #challengeMail) .owMail button:disabled { opacity: .48; cursor: default; }
-:is(#desktop #studio, #challengeMail) .owMail button:focus-visible { outline: 2px solid #174b7c; outline-offset: -2px; }
-:is(#desktop #studio, #challengeMail) .owMail button.owAction {
+:is(#desktop #studio, #challengeMail, #projectDesk) .owMail button:hover { background: #0000000e; }
+:is(#desktop #studio, #challengeMail, #projectDesk) .owMail button:disabled { opacity: .48; cursor: default; }
+:is(#desktop #studio, #challengeMail, #projectDesk) .owMail button:focus-visible { outline: 2px solid #174b7c; outline-offset: -2px; }
+:is(#desktop #studio, #challengeMail, #projectDesk) .owMail button.owAction {
   padding-inline: 13px;
   min-height: 30px;
   color: white;
   background: var(--owBlue);
   font-weight: 600;
 }
-:is(#desktop #studio, #challengeMail) .owMail button.owAction:hover { background: #115ea3; }
-:is(#desktop #studio, #challengeMail) .owMail :is(.owAction, .owSuite button):focus-visible { outline-color: white; }
-:is(#desktop #studio, #challengeMail) .owMail :is(input, textarea) {
+:is(#desktop #studio, #challengeMail, #projectDesk) .owMail button.owAction:hover { background: #115ea3; }
+:is(#desktop #studio, #challengeMail, #projectDesk) .owMail :is(.owAction, .owSuite button):focus-visible { outline-color: white; }
+:is(#desktop #studio, #challengeMail, #projectDesk) .owMail :is(input, textarea) {
   font: inherit;
   color: inherit;
   padding: 5px 7px;
@@ -155,10 +155,10 @@
   overflow-y: auto;
   color: #0d65b4;
 }
-:is(#desktop #studio, #challengeMail) .owRail button { height: 35px; }
-:is(#desktop #studio, #challengeMail) .owRail button svg { width: 19px; height: 19px; }
-:is(#desktop #studio, #challengeMail) #owMailIcon { background: white; box-shadow: -3px 0 #0f6cbd; }
-:is(#desktop #studio, #challengeMail) #owPeople { color: #6253a3; }
+:is(#desktop #studio, #challengeMail, #projectDesk) .owRail button { height: 35px; }
+:is(#desktop #studio, #challengeMail, #projectDesk) .owRail button svg { width: 19px; height: 19px; }
+:is(#desktop #studio, #challengeMail, #projectDesk) #owMailIcon { background: white; box-shadow: -3px 0 #0f6cbd; }
+:is(#desktop #studio, #challengeMail, #projectDesk) #owPeople { color: #6253a3; }
 .owDesk { display: flex; flex-direction: column; min-height: 0; }
 .owTabs, .owRibbon {
   flex: none;
@@ -167,7 +167,7 @@
   padding: 2px 5px;
   gap: 4px;
 }
-:is(#desktop #studio, #challengeMail) :is(.owTabs, .owFilter) button[aria-pressed="true"] {
+:is(#desktop #studio, #challengeMail, #projectDesk) :is(.owTabs, .owFilter) button[aria-pressed="true"] {
   color: #242424;
   box-shadow: inset 0 -3px var(--owBlue);
   border-radius: 0;
@@ -187,9 +187,9 @@
 .owRibbon > div { gap: 2px; }
 .owRibbon i { width: 1px; height: 20px; background: var(--owLine); margin-inline: 5px; }
 .owRibbon button:not(.owAction) svg { color: var(--owBlue); }
-:is(#studio, #challengeMail) :is(#owReply, #owReplyAll, #owRespond, #owRespondAll) svg { color: #7654a5; }
-:is(#studio, #challengeMail) :is(#owTrash, #owDiscard) svg { color: #ba3521; }
-:is(#studio, #challengeMail) #owArchive svg { color: #128156; }
+:is(#studio, #challengeMail, #projectDesk) :is(#owReply, #owReplyAll, #owRespond, #owRespondAll) svg { color: #7654a5; }
+:is(#studio, #challengeMail, #projectDesk) :is(#owTrash, #owDiscard) svg { color: #ba3521; }
+:is(#studio, #challengeMail, #projectDesk) #owArchive svg { color: #128156; }
 .owPanels {
   flex: 1;
   display: flex;
@@ -209,7 +209,7 @@
   padding: 7px 4px;
   font-weight: 600;
 }
-:is(#desktop #studio, #challengeMail) .owFolders button {
+:is(#desktop #studio, #challengeMail, #projectDesk) .owFolders button {
   width: 100%;
   padding: 7px 8px 7px 13px;
   gap: 9px;
@@ -223,10 +223,10 @@
   overflow: hidden;
 }
 .owFilter { padding: 5px 8px; }
-:is(#studio, #challengeMail) #owSort, .owFrom time { margin-left: auto; }
+:is(#studio, #challengeMail, #projectDesk) #owSort, .owFrom time { margin-left: auto; }
 .owDay, .owEmpty { padding: 5px 12px; font-size: 12px; color: #555; }
 .owDay { background: #f6f6f6; font-weight: 600; }
-:is(#desktop #studio, #challengeMail) .owMail .owRow {
+:is(#desktop #studio, #challengeMail, #projectDesk) .owMail .owRow {
   display: flex;
   position: relative;
   width: 100%;
@@ -238,8 +238,8 @@
   font-weight: 400;
   color: #333;
 }
-:is(#desktop #studio, #challengeMail) .owMail .owRow[aria-pressed="true"] { background: var(--owPale); }
-:is(#desktop #studio, #challengeMail) .owRow[data-unread="true"] { box-shadow: inset 3px 0 var(--owBlue); }
+:is(#desktop #studio, #challengeMail, #projectDesk) .owMail .owRow[aria-pressed="true"] { background: var(--owPale); }
+:is(#desktop #studio, #challengeMail, #projectDesk) .owRow[data-unread="true"] { box-shadow: inset 3px 0 var(--owBlue); }
 .owRow > span:last-of-type { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .owRow :is(b, .owRowSubject, small) { overflow: hidden; text-overflow: ellipsis; }
 .owRow b { font-weight: 400; padding-right: 51px; }
@@ -253,10 +253,10 @@
 .owLetter { margin-top: 8px; padding: 15px; min-height: 80%; }
 .owFrom { gap: 9px; margin-bottom: 19px; }
 .owFrom small, .owContacts small { display: block; }
-:is(#studio, #challengeMail) .owLetter p { font-size: 14px; color: #242424; overflow-wrap: anywhere; }
-:is(#desktop #studio, #challengeMail) .owLetter button { border: 1px solid #ccc; margin: 3px 4px 0 0; }
+:is(#studio, #challengeMail, #projectDesk) .owLetter p { font-size: 14px; color: #242424; overflow-wrap: anywhere; }
+:is(#desktop #studio, #challengeMail, #projectDesk) .owLetter button { border: 1px solid #ccc; margin: 3px 4px 0 0; }
 .owCollapsed .owFolders, .owWriting .owReader,
-.owNoReader:not(.owWriting) .owReader, :is(#desktop #studio, #challengeMail) #owBack,
+.owNoReader:not(.owWriting) .owReader, :is(#desktop #studio, #challengeMail, #projectDesk) #owBack,
 .owCompact .owRow :is(.owFace, small) { display: none; }
 .owNoReader:not(.owWriting) .owList { flex: 1; }
 .owCompose {
@@ -267,23 +267,23 @@
 }
 .owSendBar { flex: none; gap: 12px; font-size: 12px; padding-bottom: 5px; }
 .owSendBar > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-:is(#studio, #challengeMail) #owClose { margin-left: auto; }
+:is(#studio, #challengeMail, #projectDesk) #owClose { margin-left: auto; }
 .owLine { flex: none; padding-block: 4px; border-bottom: 1px solid var(--owLine); }
 .owLine input { flex: 1; }
-:is(#desktop #studio, #challengeMail) .owLine [data-address] { justify-content: center; width: 46px; border: 1px solid #ccc; }
-:is(#desktop #studio, #challengeMail) :is(#owCc, #owBcc) { color: #555; }
-:is(#desktop #studio, #challengeMail) .owCompose #ws-subject {
+:is(#desktop #studio, #challengeMail, #projectDesk) .owLine [data-address] { justify-content: center; width: 46px; border: 1px solid #ccc; }
+:is(#desktop #studio, #challengeMail, #projectDesk) :is(#owCc, #owBcc) { color: #555; }
+:is(#desktop #studio, #challengeMail, #projectDesk) .owCompose #ws-subject {
   width: 100%;
   border-bottom: 1px solid var(--owLine);
   padding: 9px 5px;
   flex: none;
 }
-:is(#desktop #studio, #challengeMail) .owCompose #removeAttach {
+:is(#desktop #studio, #challengeMail, #projectDesk) .owCompose #removeAttach {
   margin: 6px 0;
   background: #f4f8fc;
   border: 1px solid #bdcfe4;
 }
-:is(#desktop #studio, #challengeMail) .owCompose #ws-body {
+:is(#desktop #studio, #challengeMail, #projectDesk) .owCompose #ws-body {
   min-height: 74px;
   flex: 1 0 74px;
   resize: none;
@@ -304,10 +304,10 @@
 }
 .owMenu strong { display: block; margin-bottom: 7px; }
 .owContacts { top: 76px; left: 14px; max-height: calc(100% - 84px); width: 285px; }
-:is(#desktop #studio, #challengeMail) .owContacts button { width: 100%; }
+:is(#desktop #studio, #challengeMail, #projectDesk) .owContacts button { width: 100%; }
 .owDelete { top: 8px; right: 10px; }
 .owInfo { top: 38px; left: 7px; width: 310px; white-space: pre-line; overflow-wrap: anywhere; }
-:is(#studio, #challengeMail) #owInfoClose { float: right; }
+:is(#studio, #challengeMail, #projectDesk) #owInfoClose { float: right; }
 .owScrim {
   position: absolute;
   inset: 0;
@@ -331,19 +331,19 @@
   color: #135998;
 }
 .owShareTitle img { width: 23px; height: 23px; }
-:is(#desktop #studio, #challengeMail) .owShare .wsSheet { width: 100%; padding: 14px 19px; margin: 0; box-shadow: none; }
-:is(#desktop #studio, #challengeMail) .owShare .wsSheet label { margin-top: 8px; }
-:is(#desktop #studio, #challengeMail) .owShare .wsSheet h3 { font-size: 17px; }
+:is(#desktop #studio, #challengeMail, #projectDesk) .owShare .wsSheet { width: 100%; padding: 14px 19px; margin: 0; box-shadow: none; }
+:is(#desktop #studio, #challengeMail, #projectDesk) .owShare .wsSheet label { margin-top: 8px; }
+:is(#desktop #studio, #challengeMail, #projectDesk) .owShare .wsSheet h3 { font-size: 17px; }
 @container (max-width: 850px) {
   .owMail { grid-template-columns: 35px minmax(0, 1fr); grid-template-rows: 37px minmax(0, 1fr); }
   .owSuite { gap: 6px; }
   .owFolders { flex-basis: 125px; font-size: 12px; }
-  :is(#desktop #studio, #challengeMail) .owFolders button { padding: 6px; gap: 5px; }
+  :is(#desktop #studio, #challengeMail, #projectDesk) .owFolders button { padding: 6px; gap: 5px; }
   .owList { flex-basis: 182px; }
   .owRow .owFace, .owWriting .owList { display: none; }
   .owFilter { padding-inline: 2px; }
   .owLetter { padding: 10px; }
-  :is(#desktop #studio, #challengeMail) #owCommon button span { display: none; }
+  :is(#desktop #studio, #challengeMail, #projectDesk) #owCommon button span { display: none; }
 }
 @container (max-width: 625px) {
   .owURL { gap: 5px; padding-inline: 5px; }
@@ -352,17 +352,17 @@
   .owPanels { padding-inline: 4px; }
   .owPanels .owList { flex: 1; }
   .owPanels:not(.owReading) .owReader, .owReading:not(.owNoReader) .owList, .owWriting .owFolders { display: none; }
-  :is(#desktop #studio, #challengeMail) #owBack { display: inline-flex; }
+  :is(#desktop #studio, #challengeMail, #projectDesk) #owBack { display: inline-flex; }
   .owCompose { padding-inline: 8px; }
-  :is(#desktop #studio, #challengeMail) #owWriting button { padding-inline: 5px; font-size: 12px; }
-  :is(#desktop #studio, #challengeMail) #owWriting :is(#saveDraft, #owDiscard) span { display: none; }
+  :is(#desktop #studio, #challengeMail, #projectDesk) #owWriting button { padding-inline: 5px; font-size: 12px; }
+  :is(#desktop #studio, #challengeMail, #projectDesk) #owWriting :is(#saveDraft, #owDiscard) span { display: none; }
 }
 @container (max-width: 425px) {
   .owAvatar, .owReading .owFolders, .owSearch svg { display: none; }
   .owSearch { padding: 0; margin: 0; }
   .owFolders { flex-basis: 110px; }
   .owSendBar { gap: 5px; }
-  :is(#desktop #studio, #challengeMail) .owFolders button { gap: 3px; padding-inline: 3px; }
+  :is(#desktop #studio, #challengeMail, #projectDesk) .owFolders button { gap: 3px; padding-inline: 3px; }
 }
 
 /* Share the practice mailbox with the final brief, outside the Windows shell. */
