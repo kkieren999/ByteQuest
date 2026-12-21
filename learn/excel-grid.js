@@ -271,6 +271,9 @@
       const cell = e.target.closest("td,th");
       if (!cell) return;
       e.preventDefault();
+      // Keep the double-click target on the resize handle. Capturing on
+      // its parent would retarget the click to the column header in Chrome.
+      if (e.target.closest(".xg-edge")) return;
       const { cell: ref, column, row } = cell.dataset;
       const value = editor?.value || "";
       if (ref && /^\s*=/.test(value) && /[=+\-*/(,:<>]\s*$/.test(value)) {

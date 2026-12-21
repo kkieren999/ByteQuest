@@ -52,6 +52,7 @@ dialog#excelStudio {
 #excelStudio .xq-guide small {font:500 12px/1.45 var(--body);color:var(--muted)}
 #excelStudio #xq-storage {color:var(--error);font-weight:650}
 #xq-storage:empty {display:none}
+#xq-milestones {font:var(--meta);color:var(--good)}
 #xq-help {display:flex;gap:7px}
 #xq-help button {background:var(--lavender);color:var(--hover);font:var(--nav);padding:9px;gap:6px;flex:auto}
 #xq-help button:hover,#excelStudio #xq-exit:hover {background:#ded6ff}

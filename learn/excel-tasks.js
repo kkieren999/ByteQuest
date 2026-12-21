@@ -66,7 +66,12 @@ window.ExcelTasks = (() => {
     if (n===10) c[alt?"F1":"E1"]="Share";
     if (n===12) c.E1="Met target?";
     if (n===13) c.E1="Confirmed";
-    if (n===14 && alt) Object.assign(c,{B1:"Practice (h)",C1:"Points"});
+    if (n===14 && alt) {
+      // Scatter plots compare two numeric observations. Remove vote summaries
+      // so hours and points cannot be mistaken for quantities to be added.
+      Object.assign(c,{B1:"Practice (h)",C1:"Points"});
+      for (const k of ["D1",...X.refs("D2:D8"),"A7","A8"]) delete c[k];
+    }
     if (prior && !alt && n>1 && n<=8) {
       // Keep the learner's actual data, formulas, formats and chart across skills.
       // Exercise-only columns E:H change as each short practice activity begins.
@@ -88,7 +93,7 @@ window.ExcelTasks = (() => {
     const make=(goal,hint,steps,options)=>({goal,hint,steps,options});
     switch (n) {
       case 0: return make(
-        "Select "+first+", then the range "+range+". Open Survey notes. Return to Sheet1 and rename it "+name+".",
+        "Compare club votes from two classes. Select "+first+", then the range "+range+". Open Survey notes. Return to Sheet1 and rename it "+name+".",
         "Letters are columns. Numbers are rows. A colon joins the corners of a range.",
         "In the name box left of fx, type "+first+" and press Enter. Repeat with "+range+". Use the tabs below the grid, then Rename. Type "+name+" and press Enter.");
       case 1: return make(
@@ -111,7 +116,7 @@ window.ExcelTasks = (() => {
         "Use SUM in "+col+"7 and AVERAGE in "+col+"8 for "+(alt?b:"all votes")+" in rows 2 to 6. Explain the difference below.",
         "SUM combines the five counts. AVERAGE finds an equal share per club.",
         "Select "+col+"7 and use Formulas → AutoSum, or type =SUM("+col+"2:"+col+"6). In "+col+"8 type =AVERAGE("+col+"2:"+col+"6). Choose the description that matches.",
-        [["largest","The mean is the largest club count."],["meaning","Total counts votes. Mean is votes per club."],["groups","Total counts the number of clubs."]]);
+        [["largest","Mean = highest count"],["meaning","All votes vs votes per club"],["groups","Total = number of clubs"]]);
       case 6: return make(
         "Rank the clubs by total votes, highest first. Keep the rows together. Filter for at least "+target+" votes, then clear the filter.",
         "Select the table with its headings. Leave out the summary rows so they stay at the bottom.",
@@ -121,10 +126,10 @@ window.ExcelTasks = (() => {
         "Use club names for labels and one numeric column for values. A chart should make the largest club easy to spot.",
         "Choose Insert → Chart. Pick Column or Bar. Set labels to A2:A6 and values to "+(alt?"B":"D")+"2:"+(alt?"B":"D")+"6. Title it "+label+" and insert.");
       case 8: return make(
-        "One "+a+" vote belongs to "+t[1][0]+" instead of "+t[0][0]+". Move that vote in column B. Check the chart, identify the new leader and explain the total. Save your workbook.",
+        "One "+a+" vote belongs to "+t[1][0]+" instead of "+t[0][0]+". Move that vote in column B. Check the chart. Who leads, and how did the total change? Save your workbook.",
         "A reassigned vote decreases one count and increases another. Use the source cells so Excel recalculates.",
         "Set B2 to "+(t[0][1]-1)+" and B3 to "+(t[1][1]+1)+". Compare D2 and D3 with the chart and D7 with the original total. Select your conclusion and choose Save.",
-        [[t[0][0],t[0][0]+" leads. Total unchanged."],["more",t[1][0]+" leads. Total rises by one."],[t[1][0],t[1][0]+" leads. Total unchanged."]]);
+        [[t[0][0],t[0][0]+" · same total"],["more",t[1][0]+" · total up by 1"],[t[1][0],t[1][0]+" · same total"]]);
       case 9: return make(
         "Explore "+(alt?a:"total")+" votes in "+stat+"2:"+stat+"6. Find the minimum, maximum, median, mode and range in D9 to D13.",
         "Median is the middle value when sorted. Mode is the most frequent. Range is the gap between highest and lowest.",
@@ -193,7 +198,7 @@ window.ExcelTasks = (() => {
       return;
     }
     const [headerB,headerC]=n===14 && alt?["Practice (h)","Points"]:headers(alt);
-    if(!rawOK() || !has("B1",headerB) || !has("C1",headerC) || !has("A1","Club") || !has("D1","Total votes"))
+    if(!rawOK() || !has("B1",headerB) || !has("C1",headerC) || !has("A1","Club") || (!(n===14 && alt) && !has("D1","Total votes")))
       return n===8?"Check both original counts in column B. Transfer one vote between the top two clubs.":
         "Check your club names, headings and counts against Survey notes. Keep each row together.";
     if(n===1 && !e.undo) return "Practise Undo. Make a temporary edit in a blank cell, then undo it.";
@@ -212,14 +217,14 @@ window.ExcelTasks = (() => {
       ]) if(!live(b,dest+r,t=>fn(X.value(t,x),X.value(t,y)),op,[x,y]))
         return "Check "+dest+r+". Use the "+op+" operator and references to "+x+" and "+y+".";
     }
-    if(n>=4 && !rows.every(totalOK)) return "Check D2:D6. Each row should calculate its own two class counts.";
+    if(n>=4 && !(n===14 && alt) && !rows.every(totalOK)) return "Check D2:D6. Each row should calculate its own two class counts.";
     if(n===4 && (!e.formulaFill || !e.seriesFill || !rows.every(r=>has("F"+r,(r-1)*(alt?2:1)))))
       return "Use AutoFill for both the row totals and the pattern in column F.";
     if(n===5) {
       if(!summaryOK(col)) return "Use live SUM and AVERAGE formulas covering "+col+"2:"+col+"6. Keep both summary cells outside the range.";
       if(answer!=="meaning") return "What does each result measure? Choose the best explanation.";
     }
-    if(n>=6 && !summaryOK("D")) return "Check the total and mean formulas in D7 and D8.";
+    if(n>=6 && !(n===14 && alt) && !summaryOK("D")) return "Check the total and mean formulas in D7 and D8.";
     if(n===6) {
       if(!e.sorted || rows.some(r=>r>2 && get("D"+r)>get("D"+(r-1))))
         return "Sort A1:D6 by column D from largest to smallest. Include the header row.";

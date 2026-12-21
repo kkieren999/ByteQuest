@@ -347,13 +347,27 @@ async function test() {
     await edit("B2", "6");
     await edit("B3", "6");
     await field("answer").selectOption("Music");
-  if (testRetry) await screenshot(page, "chart");
     await click("save");
     await check(8);
     assert.equal(await xp(page), earned);
     await page.reload();
     await page.waitForSelector(".acFeature");
     assert.deepEqual((await progress(page)).extensions, Array(6).fill(true));
+    assert.equal(await xp(page), earned);
+    // Edit a reopened file and persist it independently of replay or XP.
+    await launch(page);
+    await tab("File");
+    await command("reopen");
+    assert.equal(await field("pick").inputValue(), "saved");
+    await edit("C2", "10");
+    await click("save");
+    await click("exit");
+    await page.reload();
+    await launch(page);
+    await tab("File");
+    await command("reopen");
+    assert.equal(await amount("D7"), 50);
+    assert.equal(await amount("D8"), 10);
     assert.equal(await xp(page), earned);
     await legacy(await start());
     assert.deepEqual(errors, []);

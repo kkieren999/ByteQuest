@@ -63,6 +63,10 @@ window.excelStudio = (() => {
       tools.innerHTML=cmd("save","Save","Save")+cmd("reopen","Reopen saved copy","FolderOpen")+
         '<span>Simulated files stay in this browser. Use fictional details only.</span>';
       tools.querySelector("[data-x=reopen]").disabled=!(w.saved || completedFile());
+      if(completedFile() && w.saved && !w.inspecting) {
+        tools.querySelector("span").remove();
+        tools.insertAdjacentHTML("beforeend",cmd("survey","Open completed survey","Table2"));
+      }
     }
     syncTools();
   }
@@ -72,6 +76,11 @@ window.excelStudio = (() => {
       by("format").value=b.formats[selection.split(":")[0]]?.format||"general";
       by("tools").querySelector("[data-x=bold]").setAttribute("aria-pressed",
         X.refs(selection).every(k=>b.formats[k]?.bold));
+    }
+    if(n===0) {
+      const steps=[w.events.single,w.events.block,w.events.visited&&w.events.returned,
+        b.sheetName.toLowerCase()===(alt?"activities":"clubs")];
+      by("milestones").textContent=steps.filter(Boolean).length+" of 4 actions complete";
     }
     by("main").textContent=b.sheetName;
     by("main").setAttribute("aria-pressed",!notes);
@@ -107,8 +116,10 @@ window.excelStudio = (() => {
       onSelect(range){
         selection=range;
         if(!notes){
-          if(range===(alt?"C3":"B4")) w.events.single=true;
-          if(range===(alt?"A1:D5":"A2:C6")) w.events.block=true;
+          if(n===0) {
+            const hit=range===(alt?"C3":"B4")?"single":range===(alt?"A1:D5":"A2:C6")?"block":null;
+            if(hit && !w.events[hit]) {w.events[hit]=true;persist();}
+          }
           ExcelCharts.select(range);
         }
         syncTools();
@@ -159,8 +170,11 @@ window.excelStudio = (() => {
       mount(); persist(); feedback(""); status("Last action undone.");
     } else if(id==="save") {
       w.saved=clone(b);
+      if(w.inspecting) storeSurvey();
       syncTools(); persist(); feedback(""); status("Saved a copy in this simulation.");
       if(tab==="File") ribbon(tab);
+    } else if(id==="survey" && completedFile()) {
+      launch(8,false,completedFile().workbook);
     } else if(id==="reopen") {
       const source=w.saved || completedFile()?.workbook;
       if(!source) return;
@@ -229,7 +243,17 @@ window.excelStudio = (() => {
     } else if(id==="chart") chart(true);
   }
 
+  function storeSurvey() {
+    const workbook=clone(w.saved);
+    const content={...X.chartData(workbook),chart:true,type:workbook.chart.type,
+      ranges:[workbook.chart.labels,workbook.chart.values],formula:workbook.cells.D7};
+    const file={id:1101,alternate:alt,p:"docs",name:filename,lessonDoc:true,modified:Date.now(),content,workbook};
+    // Keep any previous-version Clubs.xlsx on the same shelf.
+    const shelf=progressBook().shelf??={};
+    shelf[11]=[file,...(shelf[11]||[]).filter(old=>old.name!==filename)];
+  }
   function check(){
+    if(w.inspecting) return;
     if(ready || !grid.commit()) return;
     if(notes) return feedback("Return to your working sheet first.");
     const issue=T.issue(n,alt,w);
@@ -238,13 +262,7 @@ window.excelStudio = (() => {
     if(firstPass && !alt && n<8) studio.checkpoint={next:n+1,book:clone(w.book)};
     retry=P.pass(studio,n);
     if(firstPass && !retry && n===8) {
-      const workbook=clone(w.saved);
-      const content={...X.chartData(workbook),chart:true,type:workbook.chart.type,
-        ranges:[workbook.chart.labels,workbook.chart.values],formula:workbook.cells.D7};
-      const file={id:1101,p:"docs",name:filename,lessonDoc:true,modified:Date.now(),content,workbook};
-      // Keep any previous-version Clubs.xlsx on the same shelf.
-      const shelf=progressBook().shelf??={};
-      shelf[11]=[file,...(shelf[11]||[]).filter(old=>old.name!==filename)];
+      storeSurvey();
       delete studio.checkpoint;
     }
     delete studio.drafts[n];
@@ -271,13 +289,19 @@ window.excelStudio = (() => {
     const resume=!reset && !inspect && draft?.alt===alt && validBook(draft.book) &&
       draft.events && typeof draft.events==="object" && (!draft.saved || validBook(draft.saved));
     w=resume?draft:{book:inspect?clone(inspect):T.start(n,alt,prior),events:{},alt,answer:""};
-    if(inspect) w.saved=clone(inspect);
+    if(inspect) {
+      alt=completedFile()?.alternate===true;
+      w.saved=clone(inspect);
+      w.inspecting=true;
+    }
     else {
       studio.drafts[n]=w;
       studio.active=n;
     }
     selection="A1"; notes=false; ready=false; retry=false; history=[];
-    const task=T.task(n,alt);
+    const task=inspect?{
+      goal:"Change a class count and compare the total, mean and chart. Choose Save to update your survey or Reload file to undo unsaved changes. Your completed skills stay recorded."
+    }:T.task(n,alt);
     const stage=done(n)?"Replay":studio.retries[n]?"Independent retry":resume?"Resume":"Your turn";
     panel.innerHTML=`
       <div class="xq-top">
@@ -291,6 +315,7 @@ window.excelStudio = (() => {
           <div class="xq-meta">${n<9?"Core "+(n+1)+" of 9":"Extension "+(n-8)+" of 6"} · ${stage}</div>
           <h2 id="xq-heading" tabindex="-1">${T.titles[n]}</h2>
           <p>${esc(task.goal)}</p>
+          ${n===0?'<b id="xq-milestones" role="status"></b>':""}
           ${task.options?`<label for="xq-answer">Your conclusion</label>${sel("answer","Your conclusion",[["","Choose an explanation…"],...task.options])}`:""}
           <div id="xq-help">${btn("hint","Hint","Lightbulb")}${btn("steps","Show me","MousePointerClick")}</div>
           <div id="xq-advice" aria-live="polite" hidden></div>
@@ -321,7 +346,14 @@ window.excelStudio = (() => {
     ribbon("Home");
     mount();
     persist();
-    if(inspect) status("Reopened saved copy.");
+    if(inspect) {
+      by("heading").textContent="Your saved survey";
+      by("help").hidden=by("check").hidden=true;
+      by("reset").textContent="Reload file";
+      panel.querySelector(".xq-meta").textContent="Workbook · Explore";
+      by("pick").add(new Option("Saved club survey","saved",true,true));
+      status("Reopened saved copy.");
+    }
     by("heading").focus({preventScroll:true});
   }
   function rename(commit) {
@@ -362,7 +394,7 @@ window.excelStudio = (() => {
     if(button.dataset.x) return command(button.dataset.x);
     if(id==="check") return check();
     if(id==="undo" || id==="save") return command(id);
-    if(id==="reset") return launch(n,true);
+    if(id==="reset") return w.inspecting?command("reopen"):launch(n,true);
     if(id==="hint" || id==="steps"){
       P.help(studio,n);
       persist();

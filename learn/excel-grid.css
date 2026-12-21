@@ -132,7 +132,7 @@
   box-shadow: inset -2px 0 var(--xg-green);
 }
 .xg-host .xg-table thead th.xg-headed { box-shadow: inset 0 -2px var(--xg-green); }
-.xg-host .xg-edge { position: absolute; right: -3px; top: 0; width: 8px; height: 100%; cursor: col-resize; }
+.xg-host .xg-edge { position: absolute; right: 0; top: 0; width: 8px; height: 100%; cursor: col-resize; }
 .xg-host .xg-edge:hover { background: #107c4140; }
 .xg-host .xg-table td { cursor: cell; }
 .xg-host .xg-table td > span:first-child {
