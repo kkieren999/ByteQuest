@@ -1,0 +1,110 @@
+/* The workbook owns panel placement. Keep chart content compact at laptop sizes. */
+.xc-panel {
+  --xc-green: #126343;
+  --xc-line: #d9e0e4;
+  min-width: 220px;
+  padding: 10px 13px 13px;
+  color: #243039;
+  background: white;
+  font: 14px/1.35 "Segoe UI", Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+.xc-panel .xc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  font-size: 16px;
+  border-bottom: 1px solid var(--xc-line);
+}
+.xc-panel :is(button,input,select) {
+  min-width: 0;
+  min-height: 30px;
+  font: inherit;
+  border-radius: 4px;
+  padding: 4px 7px;
+  color: inherit;
+  border: 1px solid #9ca9b2;
+  background: white;
+}
+.xc-panel :is(input,select) { width: 100%; }
+.xc-panel :is(input,select):focus { border-color: var(--xc-green); }
+.xc-panel :is(input,select,button,summary):focus-visible {
+  outline: 2px solid var(--xc-green);
+  outline-offset: 1px;
+}
+.xc-panel #xc-close {
+  width: 29px;
+  min-height: 29px;
+  padding: 0;
+  color: #53616c;
+  font-size: 23px;
+  line-height: 1;
+  border-color: transparent;
+}
+.xc-panel form {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 7px 9px;
+  align-items: center;
+}
+.xc-panel form label {
+  color: #344550;
+  font: 500 13px/1.3 "Segoe UI", Arial, sans-serif;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.xc-panel .xc-range { display: contents; }
+.xc-panel .xc-range input { padding-right: 94px; font-variant-numeric: tabular-nums; }
+.xc-panel .xc-range button {
+  justify-self: end;
+  margin-right: 3px;
+  padding: 4px 6px;
+  min-height: 24px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--xc-green);
+  background: #e6f4ec;
+  border: none;
+}
+.xc-panel .xc-range :is(input,button) { grid-column: 2; }
+.xc-panel .xc-range :is(#xc-labels,#xc-use-labels) { grid-row: 2; }
+.xc-panel .xc-range :is(#xc-values,#xc-use-values) { grid-row: 3; }
+.xc-panel .xc-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  grid-column: 1 / -1;
+  padding-top: 3px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--xc-line);
+}
+.xc-panel :is(#xc-apply,#xc-edit,#xc-cancel) { padding: 6px 12px; font-size: 13px; }
+.xc-panel #xc-edit { width: 100%; margin-top: 10px; }
+.xc-panel :is(#xc-apply,#xc-edit) {
+  background: var(--xc-green);
+  color: white;
+  border-color: var(--xc-green);
+  font-weight: 600;
+}
+.xc-panel button:hover, .xc-panel #xc-close:hover { background: #ebf1ef; }
+.xc-panel :is(#xc-apply,#xc-edit):hover { background: #0c4e34; }
+.xc-panel .xc-range button:hover { background: #c9e8d6; }
+.xc-panel .xc-heading { margin: 8px 0 3px; font-size: 15px; text-align: center; font-weight: 600; }
+.xc-panel .xc-plot svg { display: block; width: 100%; height: auto; font-size: 11px; fill: #2e3c48; }
+.xc-panel .xc-note:not(:empty) { font-size: 13px; line-height: 1.4; color: #4f5d68; padding-top: 10px; }
+.xc-panel .xc-data { border-top: 1px solid var(--xc-line); padding-top: 9px; }
+.xc-panel .xc-data summary { cursor: pointer; font-size: 13px; color: var(--xc-green); font-weight: 600; }
+.xc-panel .xc-data table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 6px;
+  font-size: 13px;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+.xc-panel .xc-data :is(th,td) { padding: 2px 5px; border: 1px solid var(--xc-line); text-align: left; }
+.xc-panel .xc-data th { background: #eff4f6; }
+.xc-panel .xc-data :is(td,th):last-child { text-align: right; }

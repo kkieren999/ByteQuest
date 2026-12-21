@@ -53,7 +53,7 @@ const { chromium } = require("playwright"),
           ")",
       );
       await click(`.acModule[data-skill="${i}"]`);
-      if ([4,5,10].includes(i)) return;
+      if ([4,5,10,11].includes(i)) return;
       await wait("main");
       assert.equal(await p.locator("dialog[open]").count(), 0);
       await p.waitForFunction((i) => activity?.i === i, i);
@@ -218,7 +218,7 @@ const { chromium } = require("playwright"),
     await require("./word-studio.cjs").core(p);
     await passed(10);
     await launch(11);
-    await spreadsheet([5, 12, 7]);
+    await require("./excel-studio.cjs").core(p);
     await passed(11);
     await launch(12);
     await slides("Music led with 12 of the 24 votes.");

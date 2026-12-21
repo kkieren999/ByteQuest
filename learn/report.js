@@ -6,18 +6,21 @@
 
   function skillStatus(book, id) {
     const run = book.runs[id + "test"] || book.runs[id + "learn"];
-    const word = book.wordStudio, drive = book.driveStudio?.[id];
+    const key = skillProgress.studios[id], studio = book[key], drive = book.driveStudio?.[id];
     if (passedSkill(id)) {
-      if (id === 10 && word?.completed !== 9) return "Earlier credit";
+      if (key && studio?.completed !== 9) return "Earlier credit";
       if ([4, 5].includes(id) && !drive?.done) return "Earlier credit";
       // Historical partial credit for Explorer did not complete skill 1.
       if (id !== 1 && book.diagnostic?.passed?.includes(id)) return "Earlier credit";
       if ([1, 9].includes(id) && !book.workspacePassed?.[id]) return "Earlier credit";
-      const help = book.taught[id] || (id === 10 && word?.usedCoreHelp) || drive?.usedHelp;
+      const help = book.taught[id] || studio?.usedCoreHelp || drive?.usedHelp;
       return help ? "Independent after practice" : "Independent";
     }
-    if (id === 10 && word) return word.completed === 9
-      ? "Ready to finish" : word.completed + " of 9 core tasks";
+    if (studio) {
+      if (studio.completed === 9) return "Ready to finish";
+      const check = studio.retries?.[studio.completed] || studio.assisted?.[studio.completed];
+      return studio.completed + " of 9 core tasks" + (check ? " · Check due" : "");
+    }
     if ([4, 5].includes(id) && drive) return "In progress";
     if (run?.review?.total || book.taught[id]) return "Independent check due";
     if (!run && window.bridgeTasks.some(t => t.i === id && book.bridge?.[t.id]))
@@ -44,12 +47,61 @@
     </section>`;
   }
 
+  function progressSummary(book) {
+    return skillOrder.filter(id => skillProgress.studios[id]).map(id => {
+      const studio = book[skillProgress.studios[id]];
+      const core = studio?.completed || 0, optional = studio?.extensions.filter(Boolean).length || 0;
+      return `<p class="prSummary"><b>${esc(catalogue[id][0])}</b> · ${core} of 9 core tasks · ${optional} of 6 optional extensions</p>`;
+    }).join("");
+  }
+
+  function outcome(row) {
+    if (row.earlier) return "Earlier credit";
+    if (row.passed) {
+      if (row.retries) return "Independent after practice · " + row.retries + (row.retries === 1 ? " check" : " checks");
+      return row.helped ? "Independent after practice" : "Independent";
+    }
+    if (row.retries) return "Independent check due";
+    if (row.helped) return "Practising with help";
+    return row.optional ? "Optional" : "No result yet";
+  }
+
+  function evidence(book) {
+    return skillOrder.map((id, position) => {
+      const rows = skillProgress.rows(book, id);
+      if (!rows.length) return "";
+      const tasks = rows.filter(row => !row.optional);
+      const extras = rows.filter(row => row.optional);
+      const total = list => list.filter(row => row.passed).length + " of " + list.length;
+      const summary = total(tasks) + (extras.length ? " core · " + total(extras) + " optional" : " complete");
+      const pending = tasks.filter(row => !row.passed && (row.helped || row.retries)).length;
+      const label = String(position + 1).padStart(2, "0") + " · " + catalogue[id][0];
+      return `<section class="prEvidence">
+        <h3><button type="button" aria-expanded="${pending || nextSkill() === id ? "true" : "false"}" aria-controls="prSkills${id}">
+          <span>${esc(label)}</span><small>${summary}${pending ? " · Check due" : ""}</small>
+        </button></h3>
+        <dl id="prSkills${id}">${rows.map((row, i) => {
+          const badge = row.optional ? "Optional " + (i + 1 - tasks.length) : String(i + 1);
+          return `<div><dt>${badge}. ${esc(row.name)}</dt><dd class="${row.passed ? "prComplete" : row.helped || row.retries ? "prDue" : ""}">${outcome(row)}</dd></div>`;
+        }).join("")}</dl>
+      </section>`;
+    }).join("");
+  }
+
   function recommendation(book) {
     const task = window.nextBridgeTask?.();
     if (task) return "Complete the practice task “" + task.title + "”, then return to your mission.";
     const id = nextSkill();
     if (id < 0) return "Try a new class assignment independently and explain your process to a partner.";
     const title = catalogue[id][0];
+    const studio = book[skillProgress.studios[id]];
+    if (studio) {
+      const row = skillProgress.rows(book, id)[studio.completed];
+      if (studio.completed === 9) return "Return to “" + title + "” to finish your mission.";
+      if (row.helped) return "Finish “" + row.name + "” in " + title + ", then try a new example on your own.";
+      if (row.retries) return "Try “" + row.name + "” in " + title + " on a new example without help.";
+      return "Continue " + title + " with “" + row.name + "”.";
+    }
     const run = book.runs[id + "test"] || book.runs[id + "learn"];
     if (book.taught[id] || run?.review?.total)
       return "Return to “" + title + "” and complete the remaining checks without help.";
@@ -75,6 +127,7 @@
       const entry = book.bridge?.[task.id];
       return { name: task.title, complete: !!entry?.passed, status: practiceStatus(entry) };
     });
+    const details = evidence(book);
     const date = dateLabel(Date.now());
     const view = document.createElement("article");
     view.id = "progressReport";
@@ -93,7 +146,7 @@
       </div>
       <div class="prSheet">
         <p class="prBrand">ByteQuest Learn · ${date}</p>
-        <p class="prSummary"><b>Microsoft Word</b> · ${book.wordStudio?.completed || 0} of 9 core tasks · ${book.wordStudio?.extensions.filter(Boolean).length || 0} of 6 optional extensions</p>
+        ${progressSummary(book)}
         ${tasks.length ? group("Practice tasks", tasks) : ""}
         ${practiceBadges().length ? `<p class="prEarned"><b>Practice badges</b> · ${practiceBadges().join(" · ")}</p>` : ""}
         <section class="prNotes">
@@ -108,11 +161,21 @@
           <textarea id="prText" class="prScreen" rows="4" autocomplete="off" maxlength="400" aria-describedby="prInfo"></textarea>
           <p id="prPrinted"></p>
         </section>
-        <div class="prControls">
+      </div>
+      ${details ? `<div class="prSheet prDetailSheet">
+        <p class="prBrand">ByteQuest Learn · ${date}</p>
+        <h2>Skill details</h2>
+        <p class="prScreen">Open a mission to see your skills. All these details print with your report.</p>
+        <p>Checks count fresh examples after help. Replays keep the original result. Optional work never blocks the next mission.</p>
+        ${details}
+      </div>` : ""}
+      <div class="prControls">
           <button type="button" id="prDone">Back</button>
           <button type="button" id="prSave">Print or save as PDF</button>
-        </div>
       </div>`;
+    for (const button of view.querySelectorAll(".prEvidence button")) {
+      button.onclick = () => button.setAttribute("aria-expanded", button.getAttribute("aria-expanded") !== "true");
+    }
     hub.hidden = true;
     document.body.append(view);
     const close = () => {

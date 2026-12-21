@@ -8,31 +8,37 @@ The pilot asks whether students can complete familiar schoolwork independently o
 
 - Confirm the school's online service, privacy, accessibility and consent requirements. Preview the program on a managed laptop, including keyboard shortcuts, printing and browser storage. Provide accessible alternatives where needed.
 - Use separate browser profiles on shared devices. Keep each learner on the same device and profile between lessons. Use supplied fictional information and never enter real credentials.
-- Create two short, comparable editable documents with different filenames and headings. Make them available through an approved school system. Set up a private practice area for each learner. Before the delayed check, provide a third file and subject and term folders in that practice area.
-- Print the class tally from the Educators page. Make any individual records only in approved school systems. Count a teacher intervention as one request, even if it takes several exchanges to resolve. Record device or network outages separately.
+- Choose the **files and Word** or **Excel and PowerPoint** assessment below. For Word, supply two comparable documents with different filenames and headings. For Excel, give students a blank workbook and slide for each check. Use a private, school-approved practice area. For the delayed check, supply a fresh file and the subject and term folders.
+- Select the matching class tally on the Educators page and print it. Make any individual records only in approved school systems. Count a teacher intervention as one request, even if it takes several exchanges to resolve. Record device or network outages separately.
 
 ## Teach in sequence
 
-Use four 50-minute lessons as a starting point. The ranges below are estimates. Resume in sequence and extend the trial if needed, especially for the OneDrive folder structure and nine core Word activities. Record the last completed mission each lesson. Six short practice tasks appear along the way.
+Plan for **six 50-minute lessons** in the Phase 2A and 2B trial. These times are estimates. Use the remaining minutes for setup, explanations, retries and reflection. Record where learners stop each lesson and let them resume in sequence. Six short practice tasks appear along the way.
 
 | Lesson | Focus | Suggested use of 50 minutes |
 | --- | --- | --- |
-| 1 | Digital Essentials, missions 1–4 | 10 minutes for the baseline task, 35 for laptop, keyboard, windows and OneDrive, 5 to explain a folder path. |
-| 2 | Digital Essentials, missions 5–8 | 5 minutes to recall the folder structure, 40 for sorting downloads, account safety, recovery, passphrases and the challenge, 5 to review. |
-| 3 | Digital Proficiency, missions 9–12 | 5 minutes to resume, 40 for workflows, Word, Excel and PowerPoint, 5 to explain a document edit or chart. |
-| 4 | Digital Proficiency, missions 13–17 | 35 minutes for research, Outlook, cybersecurity, troubleshooting and the challenge, 10 for the second independent task, 5 for the report and reflection. |
+| 1 | Baseline and setup, missions 1–4 | Allow 10 minutes for the baseline, then 34 for laptop controls, windows, keyboard and OneDrive. |
+| 2 | Organise and protect, missions 5–9 | Allow 24 minutes for downloads, safety, passphrases and the Essentials challenge. Spend about 13 minutes on efficient workflows. |
+| 3 | Write and calculate, missions 10–11 | Allow 20 minutes for Word and 15 to start Excel. Pause at a saved checkpoint. |
+| 4 | Interpret data, missions 11–12 | Finish Excel in about 15 minutes. Check the corrected chart together, then try the separate PowerPoint task. |
+| 5 | Check and communicate, missions 13–15 | Check sources, choose Outlook sharing permissions and assess suspicious messages. Ask students to justify their choices. |
+| 6 | Solve and demonstrate, missions 16–17 | Troubleshoot a connection and complete the Proficiency challenge. Allow 10 minutes for the independent follow-up, then review reports. |
 
-If the core needs more time, move the second independent task and reflection to the end of the core. Allow the same ten minutes for each independent task. Offer the six optional Word extensions separately. Once students finish Digital Proficiency, they can try the four Mastery Challenges in order.
+If students need longer, move the follow-up and reflection to the end of the core sequence. Word and Excel each include nine required skills and six free extensions. Offer extensions separately. The four Mastery Challenges are optional and unlock after Proficiency.
 
 **OneDrive example.** In OneDrive, create a 2026 folder. Add folders for Maths, English, Science, Humanities, Health and PE, Technologies and Arts. Inside every subject, create Term 1, Term 2, Term 3 and Term 4. Ask a student to explain why a second-term Science worksheet belongs in `OneDrive → 2026 → Science → Term 2`. Have them find it again from the year folder.
 
 **Word and Outlook.** Have students preserve the text of a notice as they edit, format and proofread it. Ask them to explain why they would keep an editable copy and export a PDF. In the Outlook simulation, ask how they decide who should receive the message and which file to attach. No real email is sent.
 
+**Excel.** In the club survey, Sport leads Music by 12 votes to 11. Ask what should change if one Sport vote belongs to Music. After the correction, Music leads 12 to 11 and the overall total stays the same. Ask students to reopen the simulated **Club votes.xlsx** and check the result. PowerPoint, the Proficiency challenge and Data detective still use separate practice data.
+
 Have students read the instructions and attempt the task. Let them use **Hint** or **Show me** when needed. A learner who used help should retry independently. If they remain stuck, model a similar example, then return control to the learner. Provide normal accessibility adjustments throughout.
 
 ## Observe independent work
 
-Use the same time allowance, task difficulty and access arrangements both times. Use the supplied files outside the game. Give the goal without demonstrating the steps. Offer help when requested and record it.
+Use real Microsoft 365 outside the game. Allow ten minutes per check with the same tools and adjustments both times. Give the goal without demonstrating the steps. Offer help when requested and record it. If you run both pairs, allow another 20 minutes and use separate tallies.
+
+### Option A · Files and Word
 
 **Before lesson 1** — “Find the excursion notice. Create a folder called Events. Change the heading to Museum visit, retain an editable copy and save a PDF called Museum visit in Events. Close and reopen the PDF.”
 
@@ -45,7 +51,19 @@ Check each of four actions separately.
 3. Saved the correct PDF in the requested location.
 4. Reopened and checked the document.
 
-Mark each action **independent**, **prompted**, **not yet** or **not observed**. Normal accessibility tools count as independent use. Count a student as independently completing the task when all four actions are independent. Report incomplete observations separately. Compare only students who attempted both tasks. One week later, give each learner a new fictional download and a brief naming the subject and term. Ask them to move the file into the correct folder under 2026 in their approved practice area, then find and reopen it. Record this delayed check separately.
+### Option B · Excel and PowerPoint
+
+**Before lesson 1** — “Enter votes for Art (7), Drama (11) and Sport (9). Use a formula to total them. Chart the votes and explain which club leads on one slide.”
+
+**After the core** — “Enter counts for bus (12), bike (6) and walking (8). Use a formula to total them. Chart the counts and explain which mode leads on one slide.”
+
+Score the entries, working total formula, chart range excluding the total, matching slide and evidence for the conclusion separately. For the teacher, the results are Drama with 11 of 27 and bus with 12 of 26.
+
+### Record observations
+
+Mark each action **independent**, **prompted**, **not yet** or **not observed**. Normal accessibility tools count as independent use. Independent completion requires all four actions for option A or all five for option B. Report incomplete observations separately. Compare only students who attempted both checks for the same option.
+
+One week later, give each learner a new fictional download and a brief naming the subject and term. Ask them to move the file into the correct folder under 2026 in their approved practice area, then find and reopen it. Record this delayed check separately.
 
 Ask students before and after, “How confident are you that you could complete this task on your own?” Use the same scale from 1 (not yet confident) to 5 (very confident). A student may keep the first rating on paper and report whether it increased, stayed the same or fell. Record how many started at 5.
 
@@ -53,7 +71,7 @@ Ask students before and after, “How confident are you that you could complete 
 
 Students can open the progress report from the skills view or ByteQuest menu and choose **Print or save as PDF**. An optional reflection appears in the printout and disappears from the game when they leave the report. Keep personal details out of the reflection. On shared devices, check whose progress is showing first. Use approved storage for any reports collected.
 
-The report describes activity in one browser profile. Earlier credit reflects prior learning records. Treat completion, XP and certificates as formative information. Use the independent work tasks to judge transfer.
+The report describes activity in one browser profile. Expand a mission to see recorded skills, optional work and independent retries. A student who used help and passed a changed example has demonstrated independence after practice. Earlier credit preserves previous results. Use the real tasks above to judge transfer.
 
 ## Review the pilot
 
@@ -62,7 +80,7 @@ The following targets are provisional. Report counts as well as percentages. Wit
 | Measure | Calculation | Provisional target |
 | --- | --- | --- |
 | Essentials completion | Students completing all eight Essentials missions divided by all participating students | 90% |
-| Independent transfer | Students completing all four follow-up actions independently divided by students observed at both checks | 80% |
+| Independent transfer | Students completing every follow-up action independently divided by students observed at both checks for that option | 80% |
 | Routine help requests | Compare requests per observed student in the two equal-length checks. Divide the fall in rate by the starting rate. If the starting rate is zero, record both rates only. | 30% reduction |
 | Confidence | Students reporting an increase divided by students with both ratings | 80% |
 | Teacher reuse | Teachers answering yes to “Would you run this again?” divided by respondents | 80% |

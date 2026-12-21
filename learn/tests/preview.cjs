@@ -17,6 +17,7 @@ const assert = require("node:assert/strict");
     const original = await p.evaluate(() => localStorage.byteQuestClassroomPreview);
     assert.ok(original);
     for (const [id, selector, index] of [
+      [11,"#xq-pick",0], [11,"#xq-pick",8], [11,"#xq-pick",14],
       [10,"#wq-pick",0], [10,"#wq-pick",8], [10,"#wq-pick",14],
       [4,'.ds-app[data-step="year"]'], [5,'.ds-app[data-step="sort"]'],
       [21,"#pwLessonDistinct"], [14,"#ws-recipient"], [14,"#outlookNew"],
@@ -24,7 +25,8 @@ const assert = require("node:assert/strict");
       await p.reload();
       await p.selectOption("#previewPick",String(id));
       assert.equal(await p.isVisible("#previewPart"),id===10);
-      if (index!=null) await p.selectOption("#previewPart",String(index));
+      assert.equal(await p.isVisible("#previewSheet"),id===11);
+      if (index!=null) await p.selectOption(id===11 ? "#previewSheet" : "#previewPart",String(index));
       if (selector === "#outlookNew") await p.selectOption("#previewMail","inbox");
       await p.click("#previewSample");
       await p.waitForSelector(selector);

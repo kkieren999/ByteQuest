@@ -39,8 +39,9 @@ const academy = (() => {
   const lessonTag = (i) => {
     const b = progressBook();
     const run = b.runs[i + "test"] || b.runs[i + "learn"];
-    if (i === 10 && b.wordStudio?.completed != null && b.wordStudio.completed < 9)
-      return b.wordStudio.completed + " / 9 core";
+    const studio = i === 10 ? b.wordStudio : i === 11 ? b.excelStudio : null;
+    if (studio && studio.completed < 9 && !passedSkill(i))
+      return studio.completed + " / 9 core";
     if ([4, 5].includes(i) && b.driveStudio?.[i] && !b.driveStudio[i].done)
       return "In progress";
     if (run?.review?.total) return checksLeft(run);
@@ -203,11 +204,12 @@ const academy = (() => {
         "All three certificates are ready. Revisit your missions or explore Byte’s Sandbox (Practice PC).";
       action = button("View certificates", "academy.home('awards')");
     } else {
-      body = saved ? resumeText(saved) : t === 2
+      const studio = i === 10 ? b.wordStudio : i === 11 ? b.excelStudio : null;
+      body = saved ? resumeText(saved) : studio ? studio.completed + " of 9 core skills complete. " + catalogue[i][3] : t === 2
         ? "You’ve completed the core missions. Try this optional challenge or revisit your progress report."
         : catalogue[i][3];
       action = button(
-        saved ? "Continue mission" : "Start next mission",
+        saved || studio ? "Continue mission" : "Start next mission",
         `academy.choose(${i})`,
       );
     }
@@ -414,10 +416,11 @@ const academy = (() => {
     if (startBridge(i, () => launch(i, mode, reset, freshCheck))) return;
     b.started = true;
     if (b.reveal === i) delete b.reveal;
-    if ([4, 5, 10].includes(i)) {
+    if ([4, 5, 10, 11].includes(i)) {
       if (dialog.open) dialog.close();
       delete b.last;
       save();
+      if (i === 11) return window.excelStudio.open();
       return i === 10 ? window.wordStudio.open() : window.driveStudio.open(i);
     }
     if (reset && mode === "test") delete b.runs[i + "learn"];
@@ -445,14 +448,17 @@ const academy = (() => {
   window.completeWordCore = () => {
     if (unlocked(10) && progressBook().wordStudio?.completed === 9) finish(10);
   };
-  window.exitWordStudio = () => home("skills", 1);
+  window.exitWordStudio = window.exitExcelStudio = () => home("skills", 1);
+  window.completeExcelCore = () => {
+    if (unlocked(11) && progressBook().excelStudio?.completed === 9) finish(11);
+  };
   window.completeDriveSkill = (id) => {
     if ([4, 5].includes(id) && unlocked(id) && progressBook().driveStudio?.[id]?.done)
       finish(id);
   };
   window.exitDriveStudio = () => home("skills", 0);
   function finish(studioId) {
-    const studio = [4, 5, 10].includes(studioId);
+    const studio = [4, 5, 10, 11].includes(studioId);
     const { i, k } = studio ? { i: studioId } : activity,
       b = progressBook(),
       t = trackOf(i),
@@ -532,7 +538,7 @@ const academy = (() => {
           <details>
             <summary>Levels &amp; safety tips ${icon("ChevronDown", 18)}</summary>
             <div><b>Pace.</b> Work at your own pace. Pause between skills or open your progress report to see what to do next.</div>
-            <div><b>Checks.</b> If you use help, you’ll try a new example on your own at the end. Pass eight missions for Essentials and nine more for Proficiency. Only the nine core Word tasks are required. Mastery is optional and includes four challenges. Completing a pathway unlocks your personalised certificate.</div>
+            <div><b>Checks.</b> If you use help, you’ll try a new example on your own at the end. Pass eight missions for Essentials and nine more for Proficiency. Word and Excel each have nine core tasks and six free optional extensions. Mastery is optional and includes four challenges. Completing a pathway unlocks your personalised certificate.</div>
             <div><b>Stay safe.</b> Files, emails and uploads are simulated. Always use made-up information.</div>
           </details>
           <button onclick="dialog.close(); academy.begin()">Start learning ${icon("ArrowRight", 20)}</button>

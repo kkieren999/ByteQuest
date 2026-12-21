@@ -285,7 +285,7 @@ const practice = (() => {
     // Obsolete simulated PCs cannot be resumed inside the replacement studios.
     // Keep old passes, XP, certificates and files. Only retire their checkpoints.
     for (const [key, run] of Object.entries(book.runs || {})) {
-      if (![3, 4, 5, 6, 10].includes(run?.i)) continue;
+      if (![3, 4, 5, 6, 10, 11].includes(run?.i)) continue;
       delete book.runs[key];
       if (book.last === key) delete book.last;
     }
@@ -296,10 +296,7 @@ const practice = (() => {
       for (const id of ["portal-brief", "portal-file", "portal-calendar", "print-pdf", "portal-safety"])
         delete tasks[id];
     }
-    const word = book.wordStudio;
-    if (word && (!Number.isInteger(word.completed) || word.completed < 0 ||
-        word.completed > 9 || !Array.isArray(word.extensions) || word.extensions.length !== 6 ||
-        word.extensions.some(v => typeof v !== "boolean"))) delete book.wordStudio;
+    skillProgress.migrate(book);
     if (book.driveStudio && typeof book.driveStudio !== "object") delete book.driveStudio;
   }
 

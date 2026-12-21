@@ -22,6 +22,8 @@ const previewStorage = {
     <select id="previewPick" style="${style}" autofocus></select>
     <div id="previewWord"><label for="previewPart">Word task</label>
     <select id="previewPart" style="${style}"></select></div>
+    <div id="previewExcel"><label for="previewSheet">Excel task</label>
+    <select id="previewSheet" style="${style}"></select></div>
     <div id="previewOutlook" hidden><label for="previewMail">Outlook starting point</label>
     <select id="previewMail" style="${style}">
       <option value="share">Choose sharing permissions first</option>
@@ -48,12 +50,19 @@ const previewStorage = {
   const tasks = window.wordStudio.titles;
   add(part,"Core tasks", [0,1,2,3,4,5,6,7,8], i => (i+1) + ". " + tasks[i]);
   add(part,"Optional extensions", [9,10,11,12,13,14], i => (i-8) + ". " + tasks[i]);
-  picker.value = "10";
+  const sheet = pane.querySelector("#previewSheet");
+  const excel = window.excelStudio.titles;
+  add(sheet,"Core tasks",[0,1,2,3,4,5,6,7,8],i => (i+1) + ". " + excel[i]);
+  add(sheet,"Optional extensions",[9,10,11,12,13,14],i => (i-8) + ". " + excel[i]);
+  picker.value = "11";
+  sheet.value = "0";
   part.value = "0";
   picker.onchange = () => {
+    pane.querySelector("#previewExcel").hidden = picker.value !== "11";
     pane.querySelector("#previewWord").hidden = picker.value !== "10";
     pane.querySelector("#previewOutlook").hidden = picker.value !== "14";
   };
+  picker.onchange();
   function enter(sample) {
     pane.close();
     pane.remove();
@@ -69,7 +78,9 @@ const previewStorage = {
     for (const task of window.bridgeTasks)
       if (b.passed[task.i]) (b.bridge ??= {})[task.id] = { passed: true };
     for (let t = 0; t < trackOf(id); t++) b.awards[t] = Date.now();
-    const n = Number(part.value);
+    const n = Number(id === 11 ? sheet.value : part.value);
+    if (id === 11 || b.passed[11])
+      b.excelStudio = {completed: b.passed[11] ? 9 : n < 9 ? n : 0, extensions: Array(6).fill(false)};
     if (id === 10)
       b.wordStudio = { completed: n < 9 ? n : 0, extensions: Array(6).fill(false) };
     if (b.passed[10]) b.wordStudio = { completed: 9, extensions: Array(6).fill(false) };
@@ -80,7 +91,8 @@ const previewStorage = {
     b.started = true;
     save();
     academy.home("skills", trackOf(id));
-    if (id === 10 && n >= 9) window.wordStudio.open(n - 9);
+    if (id === 11 && n >= 9) window.excelStudio.open(n - 9);
+    else if (id === 10 && n >= 9) window.wordStudio.open(n - 9);
     else academy.choose(id);
   }
   pane.addEventListener("cancel", event => { event.preventDefault(); enter(false); });

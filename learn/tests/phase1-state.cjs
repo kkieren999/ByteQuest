@@ -127,7 +127,7 @@ function journey(standalone) {
   run("state.pathways = undefined");
   // Exercise the real lesson constructors and gates right up to desktop rendering.
   run("startPC = session => { window.entered = session; }");
-  run("driveStudio.open = i => window.entered = {i, steps:[1]}; wordStudio.open = () => window.entered = {i:10, steps:[1]}");
+  run("driveStudio.open = i => window.entered = {i, steps:[1]}; excelStudio.open = () => window.entered = {i:11, steps:[1]}; wordStudio.open = () => window.entered = {i:10, steps:[1]}");
   for (const i of run("skillOrder")) {
     assert.equal(run("nextSkill()"),i);
     assert.equal(run("skillOrder.filter(i => !passedSkill(i) && unlocked(i)).join()"),String(i));
@@ -214,7 +214,7 @@ function schoolwork(standalone) {
   storage.clear();
   let session = boot(standalone);
   session.run(`const oldBook=progressBook();
-    for (const i of [3,4,5,6,10]) {
+    for (const i of [3,4,5,6,10,11]) {
       oldBook.passed[i] = true;
       oldBook.runs[i+'test'] = {...freshPC(i),i,mode:'test',step:2};
     }
@@ -223,8 +223,8 @@ function schoolwork(standalone) {
     oldBook.awards[0]=100;
     save();`);
   const reload = boot(standalone).run;
-  assert.equal(reload("courseCount()"),3);
-  assert.equal(reload("pathwayXP(state)"),500);
+  assert.equal(reload("courseCount()"),4);
+  assert.equal(reload("pathwayXP(state)"),600);
   assert.equal(reload("certified(0)"),true);
   assert.equal(reload("progressBook().bridge['account-safety'].passed"),true);
   assert.equal(reload("Object.keys(progressBook().runs).length"),0);
@@ -232,7 +232,7 @@ function schoolwork(standalone) {
   assert.equal(reload("unlocked(3) || unlocked(6)"),false);
   reload("openProgressReport()");
   assert.match(appended.innerHTML,/Earlier credit/);
-  assert.match(appended.innerHTML,/3 of 17 core skills complete/);
+  assert.match(appended.innerHTML,/4 of 17 core skills complete/);
   for (let variant=0;variant<3;variant++) {
     storage.clear();
     const {run} = boot(standalone);
@@ -258,7 +258,9 @@ journey(path.join(learn,"Ctrl-Academy.html"));
 if (process.argv[2]) {
   const prior = JSON.stringify([...storage]);
   let session = boot(process.argv[2]);
-  assert.equal(appended.querySelector("#previewPick").value, "10");
+  assert.equal(appended.querySelector("#previewPick").value, "11");
+  assert.equal(session.run("excelStudio.titles.length"),15);
+  appended.querySelector("#previewPick").value = "10";
   assert.equal(session.run("wordStudio.titles.length"),15);
   session.run("wordStudio.open = (i) => {window.previewPartTest = i;}");
   appended.querySelector("#previewPart").value="14";

@@ -59,8 +59,8 @@ const catalogue = [
   [
     "Microsoft Excel",
     "Table2",
-    8,
-    "Record data, calculate a total and chart a survey.",
+    30,
+    "Compare club votes, build formulas and check a live chart in 9 core tasks. Try 6 optional extensions.",
   ],
   [
     "PowerPoint",
@@ -542,6 +542,7 @@ function rememberTaskStart() {
 function requestSkillHelp() {
   if (!activity || activity.mode === "diagnostic" || demo || !current()) return;
   r.helpStep = r.step;
+  if (activity.mode !== "practice") skillProgress.record(activity.i, r.step, "help");
   $("footer .helpNote").textContent = taskHelpNote();
   if (!$("#restoreTabs")) $("#feedback").textContent = "";
   save();
@@ -675,13 +676,15 @@ function advancePathway() {
   const s = current();
   if (demo || !s?.ok() || activity.finished) return;
   if (activity.mode === "practice") return leaveWindowPractice(true);
+  if (activity.mode !== "diagnostic")
+    skillProgress.record(activity.i, r.step, r.helpStep === r.step ? "retry" : r.review?.total ? "checked" : "pass");
   if (r.review?.total) return completeTaskCheck();
   if (r.review && r.helpStep === r.step) r.review.pending.push(r.review.start);
   delete r.helpStep;
   if (r.step + 1 === activity.steps.length && r.review?.pending.length) {
     const { taught } = progressBook();
-    const earned = !taught[activity.i];
-    taught[activity.i] = true;
+    const earned = !taught[activity.i] && !passedSkill(activity.i);
+    if (earned) taught[activity.i] = true;
     r.review.courseFiles = structuredClone(r.files);
     r.review.total = r.review.pending.length;
     delete r.review.start;
@@ -690,8 +693,11 @@ function advancePathway() {
     return;
   }
   r.step++;
-  if (s.app === "offline" && r.connected && activity.steps[r.step]?.network)
+  if (s.app === "offline" && r.connected && activity.steps[r.step]?.network) {
+    // Connecting directly also demonstrates the second goal.
+    skillProgress.record(activity.i, r.step, "pass");
     r.step++;
+  }
   sel = ["select", "download", "search", "rename"].includes(s.kind)
     ? sel.filter((id) => file(id)?.p === r.loc)
     : [];

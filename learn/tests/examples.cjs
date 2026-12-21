@@ -14,8 +14,6 @@ const { chromium } = require("playwright"),
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
   const click = (s) => p.locator(s).first().click();
-  const action = (id) => click(`[data-do="${id}"]`);
-  const hint = () => click("footer button:first-of-type");
   const row = (id) => `.files [data-id="${id}"]`;
   const check = async (i, step) => {
     await p.waitForFunction(
@@ -29,23 +27,7 @@ const { chromium } = require("playwright"),
     // Unlock the next pathway in this disposable profile to isolate Excel.
     await require("./prerequisites.cjs")(p, 11);
     await p.evaluate(() => academy.choose(11));
-    for (const [n, v] of [5, 12, 7].entries())
-      await p.fill("#ws-B" + (n + 2), String(v));
-    await action("save");
-    await hint();
-    await action("sum");
-    await action("apply");
-    await click("#selectRange");
-    await action("chart");
-    await action("keep");
-    await check(11, 1);
-    assert.match(await p.innerText("#lesson"), /B6/);
-    await p.fill("#ws-B6", "=SUM(B2:B4)");
-    await action("apply");
-    await check(11, 1);
-    await p.fill("#ws-B6", "=SUM(B3:B5)");
-    await action("apply");
-    await p.waitForSelector(".acComplete");
+    await require("./excel-studio.cjs").core(p, true);
     assert.ok(await p.evaluate(() => passedSkill(11)));
     // The repeat example targets Desktop, where the student has already
     // copied Book Review.docx. Test both the preview and the real move.

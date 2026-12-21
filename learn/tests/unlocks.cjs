@@ -105,7 +105,10 @@ const notes = [659, 831, 988, 1319, 1661];
 
     const finish = (id) =>
       p.evaluate((id) => {
-        if (id === 10) {
+        if (id === 11) {
+          progressBook().excelStudio = { completed:9, extensions:Array(6).fill(false) };
+          completeExcelCore();
+        } else if (id === 10) {
           progressBook().wordStudio = { completed:9, extensions:Array(6).fill(false) };
           completeWordCore();
         } else if ([4,5].includes(id)) {

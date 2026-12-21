@@ -5,6 +5,7 @@
   .tally table {width:100%;border-collapse:collapse;margin:1em 0;font-size:15px}
   .tally td,.tally th {padding:10px 6px;border-bottom:1px solid #bbbcc9;text-align:left;vertical-align:bottom}
   .tally th[scope=row] {font-weight:500;width:54%}
+  #data-check:not(:checked) ~ table .data-task, #data-check:checked ~ table .word-task {display:none}
   @media print {
     @page {size:A4;margin:15mm}
     html,body {background:white;color:black;font-size:11pt}
@@ -26,10 +27,11 @@
   </section>
   <div class="body-copy">
     <h2>Start with one class</h2>
-    <p>Start with four 50-minute lessons to trial the 17 core missions and six practice tasks. Track how far students get and allow extra time for OneDrive and Word.</p>
+    <p>Allow six 50-minute lessons to trial the 17 core missions and six practice tasks. This is a planning estimate. Record where students finish each session so they can resume in order.</p>
     <ol>
-      <li><strong>Lessons 1–2 · Digital Essentials.</strong> Use shortcuts, create a 2026 OneDrive folder with four term folders in each subject, sort downloads and practise creating strong passphrases.</li>
-      <li><strong>Lessons 3–4 · Digital Proficiency.</strong> Work through nine core Word skills, interpret data, check sources, practise sharing in Outlook on the web and troubleshoot problems. Six optional Word activities offer extra practice.</li>
+      <li><strong>Lessons 1–2 · Digital Essentials.</strong> Set up OneDrive by year, subject and term, sort downloads and practise creating strong passphrases. Start efficient workflows at the end of lesson 2.</li>
+      <li><strong>Lessons 3–4 · Documents and data.</strong> Edit a notice in Word, calculate club votes in Excel and check the chart after correcting an error. Then try a separate PowerPoint exercise. Word and Excel each have nine core skills and six free extensions.</li>
+      <li><strong>Lessons 5–6 · Complete Digital Proficiency.</strong> Check sources, practise sharing in Outlook on the web, investigate suspicious messages, troubleshoot and complete the challenge.</li>
       <li><strong>After Proficiency · Mastery Challenges.</strong> Offer four optional challenges. Ask students to explain a file recovery, a corrected chart or how they checked an AI claim.</li>
     </ol>
     <p>Students complete missions in order. Ask them to read each instruction and try it first. They can choose help at any point and try a fresh example independently afterwards.</p>
@@ -37,22 +39,36 @@
     <h2>How this fits the curriculum</h2>
     <p>Students practise the <a href="https://www.australiancurriculum.edu.au/curriculum-information/understand-this-general-capability/digital-literacy/">Australian Curriculum Digital Literacy general capability</a> through file management, investigation, communication and safe technology use. Reading a document brief and interpreting a survey chart also give students practical literacy and numeracy experience.</p>
     <h2>Look for independent work</h2>
-    <p>Before and after the program, ask students to edit a new document on a real computer, keep the editable copy, save a PDF and reopen it. Use a different example each time. The downloadable guide includes both prompts and scoring instructions.</p>
-    <p>Students can open a progress report from the skills view or the ByteQuest menu and choose <strong>Print or save as PDF</strong>. Use the report to plan further practice. Record what students did independently on the real computer in the separate tally below.</p>
+    <p>Use real Microsoft 365 before and after the pilot. Ask students to edit and export a document or chart a survey and present a finding. Allow ten minutes each time. The guide includes two comparable prompts and scoring instructions for each option.</p>
+    <p>Students can open their progress report from the missions view or the ByteQuest menu, expand a mission to review skills and retries, and choose <strong>Print or save as PDF</strong>. Use this report to plan practice. Record independent work outside the simulator in the tally below.</p>
     <section class="tally" id="class-tally" aria-labelledby="tally-heading">
       <h2 id="tally-heading">ByteQuest classroom pilot tally</h2>
       <p class="screen-only">Use your browser’s Print command (Ctrl + P) to print just this tally. Keep individual records in your school’s approved systems.</p>
+      <input class="screen-only" type="checkbox" id="data-check">
+      <label class="screen-only" for="data-check">Use the Excel and PowerPoint tally</label>
       <p>Year group __________ &nbsp; Dates __________ &nbsp; Lessons taught _____</p>
-      <p>Use counts only. Compare the same students over equal time periods with comparable documents. Allow normal accessibility tools. Independent completion means all four actions without a teacher prompt.</p>
+      <p>Use counts only. Compare the same students over equal time periods. Allow normal accessibility tools. Count each action completed without a teacher prompt.</p>
       <table>
-        <thead><tr><th scope="col">Observed task</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+        <thead><tr><th scope="col"><span class="word-task">Files and Word</span><span class="data-task">Excel and PowerPoint</span></th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
         <tbody>
           <tr><th scope="row">Students observed at both checks</th><td>_____</td><td>_____</td></tr>
+        </tbody>
+        <tbody class="word-task">
           <tr><th scope="row">Found file and created folder</th><td>_____</td><td>_____</td></tr>
           <tr><th scope="row">Edited heading and kept editable copy</th><td>_____</td><td>_____</td></tr>
           <tr><th scope="row">Saved PDF with correct name and location</th><td>_____</td><td>_____</td></tr>
           <tr><th scope="row">Reopened and checked PDF</th><td>_____</td><td>_____</td></tr>
           <tr><th scope="row">All four actions independent</th><td>_____</td><td>_____</td></tr>
+        </tbody>
+        <tbody class="data-task">
+          <tr><th scope="row">Entered labels and counts accurately</th><td>_____</td><td>_____</td></tr>
+          <tr><th scope="row">Calculated a total with a formula</th><td>_____</td><td>_____</td></tr>
+          <tr><th scope="row">Charted the counts without the total</th><td>_____</td><td>_____</td></tr>
+          <tr><th scope="row">Presented a slide matching the chart</th><td>_____</td><td>_____</td></tr>
+          <tr><th scope="row">Supported the conclusion with data</th><td>_____</td><td>_____</td></tr>
+          <tr><th scope="row">All five actions independent</th><td>_____</td><td>_____</td></tr>
+        </tbody>
+        <tbody>
           <tr><th scope="row">Routine teacher help requests</th><td>_____</td><td>_____</td></tr>
         </tbody>
       </table>

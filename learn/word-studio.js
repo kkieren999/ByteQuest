@@ -436,7 +436,7 @@
     }
   }
   function done(i) {
-    return i<9 ? book.completed>i : book.extensions[i-9];
+    return skillProgress.done(book, i);
   }
   function picker() {
     get("pick").innerHTML = [["Core",0,9],["Optional",9,15]].map(([label,start,end]) =>
@@ -450,8 +450,7 @@
   function help(which) {
     if (ready) return;
     if (!done(index)) {
-      book.assisted[index]=true;
-      if (index < 9) book.usedCoreHelp=true;
+      skillProgress.help(book, index);
       save();
     }
     get("advice").textContent = task()[which];
@@ -462,13 +461,7 @@
     const issue=problem();
     if (issue) return say(issue);
     ready=true;
-    retry=!done(index) && !!book.assisted[index];
-    book.assisted[index]=false;
-    book.alternate[index]=retry && !alt;
-    if (!retry) {
-      if (index<9) book.completed=Math.max(book.completed,index+1);
-      else book.extensions[index-9]=true;
-    }
+    retry=skillProgress.pass(book, index);
     save();
     picker();
     get("app").inert=true;
@@ -544,7 +537,7 @@
     <div class="wq-work">
       <div class="wq-guide">
         <label for="wq-pick">Word skills</label><select id="wq-pick" aria-label="Word skills"></select>
-        <div class="wq-label">${index<9?"CORE "+(i+1)+" OF 9":"OPTIONAL "+(i-8)+" OF 6"} · ${done(i)?"REPLAY":alt?"NEW EXAMPLE":"YOUR TURN"}</div>
+        <div class="wq-label">${index<9?"CORE "+(i+1)+" OF 9":"OPTIONAL "+(i-8)+" OF 6"} · ${done(i)?"REPLAY":book.retries[i]?"NEW EXAMPLE":"YOUR TURN"}</div>
         <h2 id="wq-heading" tabindex="-1">${names[i]}</h2>
         <p>${esc(task()[0])}</p>
         <div class="wq-support" id="wq-tools-row">
@@ -585,11 +578,7 @@
       window.completeWordCore();
       return;
     }
-    book=b.wordStudio ??= {};
-    if (!Number.isInteger(book.completed) || book.completed<0 || book.completed>9)
-      book.completed=0;
-    for (const key of ["extensions","alternate","assisted"])
-      book[key]=Array.from({length:key==="extensions"?6:15},(_,i)=>book[key]?.[i]===true);
+    book=skillProgress.open(10);
     dialog=document.createElement("dialog");
     dialog.id="wordStudio";
     dialog.setAttribute("aria-labelledby","wq-heading");

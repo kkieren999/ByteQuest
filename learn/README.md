@@ -10,6 +10,7 @@ The sequence contains 17 core missions and four optional Mastery Challenges. The
 
 - **OneDrive and Downloads.** Students create folders, name, move and find files, keep a copy and check sync status. Organise OneDrive by year, then subject, then term. For example, use `OneDrive → 2026 → English → Term 3`. Every subject gets all four terms. Downloads asks students to file new material in the appropriate folder.
 - **Microsoft Word.** Nine core skills cover editing, fonts, text emphasis, alignment, headings, lists, images, proofreading and saving with a PDF export. Optional practice covers spacing, tables, headers and footers with page numbers, breaks and margins, a table of contents, and comments and tracked changes.
+- **Microsoft Excel (mission 11).** Compare club requests from two classes. The nine core skills cover worksheet navigation, data entry, formatting, formulas, AutoFill, SUM and AVERAGE, sorting and filtering, charts, and checking and saving a corrected result. Six free extensions cover summary statistics, percentages with a fixed reference, conditional formatting, IF, dropdown lists and chart choice.
 - **Email & sharing.** Learners select the access a recipient needs and practise composing a message with an attachment in a simulation of Outlook on the web. No real email is sent.
 - **Create a secure password.** Learn how length, unpredictability and unique passphrases protect accounts. Practise with invented examples.
 - **Windows & multitasking.** Complete 13 required tasks. Once the mission unlocks, open the ByteQuest menu, choose **Skill practice** and expand **Optional windows and tabs** to try five extra tasks without changing progress.
@@ -19,10 +20,10 @@ The sequence contains 17 core missions and four optional Mastery Challenges. The
 Build a separate test copy from this directory using the following command.
 
 ```sh
-python3 build.py --preview ../ByteQuest-Phase-1-Preview.html
+python3 build.py --preview ../../ByteQuest-Phase-2-Preview.html
 ```
 
-Open the generated file in a desktop browser. The student journey uses a separate preview save. Sample missions use temporary progress that clears on refresh. The test chooser only exists in the preview. Keep generated previews out of the published site.
+Open the generated file in a desktop browser. The teacher preview starts with Excel selected. Pick a core skill or an optional extension in the task list, or switch to Word to try its 15 tasks. Sample missions use temporary progress that clears on refresh. The student journey uses a separate preview save. The test chooser only exists in the preview. Keep generated previews out of the published site.
 
 The following checks use Node without installing packages. The state checks use simulated DOM controls and cover both linked scripts and the standalone build. Passing these tests does not qualify layout or PDF output.
 
@@ -31,7 +32,9 @@ python3 build.py
 node tests/lab-scenarios.cjs
 node tests/marking.cjs
 node tests/password-rules.cjs
-node tests/phase1-state.cjs ../ByteQuest-Phase-1-Preview.html
+node tests/phase1-state.cjs ../../ByteQuest-Phase-2-Preview.html
+node tests/skill-progress.cjs
+node tests/excel-engine.cjs
 node tests/password-engine.cjs
 ```
 
@@ -64,15 +67,15 @@ Run `node tests/rewards.cjs` with the development server running to exercise pur
 2. Complete the numbered missions in order. Future cards show a lock and the skill needed first. Completed skills stay open for practice. When students use **Hint** or **Show me**, a follow-up check asks them to complete the task independently. Earlier earned credits remain visible.
 3. Complete six integrated practice tasks as they appear. Edit a heading, capture a safe screenshot, protect account information, adjust text size and contrast, plan a focus session and check an AI draft against a source.
 4. Return to **Home** to resume. **Sandbox** opens the separate Practice PC. In **Achievements**, review progress and earned certificates. All core skills and optional challenges are free.
-5. Open the progress report from the skills view or ByteQuest menu. Choose **Print or save as PDF**. An optional reflection appears in the printed copy and is discarded when the report closes. Keep identifying details out of reflections.
+5. Open the progress report from the skills view or ByteQuest menu. Expand a mission to review recorded skills and independent retries. **Print or save as PDF** includes recorded details and an optional reflection. The reflection is discarded when the report closes. Keep identifying details out of reflections.
 
 | Learning sequence | What students do | Pilot plan |
 | --- | --- | --- |
 | Digital Essentials · 8 missions | Manage the laptop, switch windows, organise files in OneDrive, sort downloads, recover work and practise account safety. | Lessons 1–2 |
-| Digital Proficiency · 9 missions | Edit documents, work with data and charts, present findings, check sources, communicate safely and solve technical problems. | Lessons 3–4 |
+| Digital Proficiency · 9 missions | Practise efficient workflows, edit documents, investigate club votes, present findings, check sources, communicate safely and solve technical problems. | End of lesson 2 to lesson 6 |
 | Mastery Challenges · 4 optional challenges | Organise archives, correct a spreadsheet, check an AI claim and practise advanced multitasking. | After Proficiency |
 
-Treat four 50-minute lessons as a trial window. Record the time students need, particularly for OneDrive and Word, and allow extra lessons if necessary. Use the [pilot guide](../docs/pilot-guide.md) to observe independent transfer before and after practice. Reports reflect one browser profile. Use a fresh document outside the simulator for classroom evidence.
+Allow six 50-minute lessons as a planning estimate for the Phase 2A and 2B trial. Record the time students need, particularly for OneDrive, Word and Excel. Reports reflect one browser profile. Use the [pilot guide](../docs/pilot-guide.md) to compare independent work in real Microsoft 365 before and after the pilot.
 
 The Windows environment and school software are simulations. The activities offer the controls needed for practice. They do not connect to real apps or accounts. Use the supplied practice data.
 
@@ -84,8 +87,8 @@ Choose **ByteQuest menu → Computer Basics** for optional two-minute practice w
 
 - Byte gives feedback on an error, such as moving a file when the task asks for a copy. Using **Hint**, **Show steps** or **Show me** can lead to a fresh check. A second mistake can highlight the relevant control.
 - Some completed files carry over between activities. Challenges and quick checks can supply their own examples. The OneDrive status, Wi-Fi connection and email are simulated.
-- Office drafts appear in Documents on Save. Open the current project from Explorer to return to editing. Look for **Clubs.xlsx** during practice, **Challenge Clubs.xlsx** in Proficiency and **Corrected Clubs.xlsx** in Data detective. Selecting a calculated cell shows its result and the formula bar. F2 or double-click edits the formula.
-- In Word, students work through nine core skills. The six free extensions are optional. In Excel, they can use the formula bar, AutoSum, absolute cell references or additions in a different order. They select labels and values before inserting a chart.
+- In mission 11, save and reopen **Club votes.xlsx** in the Excel simulation. Check that a change to an input updates its calculated total, mean and chart. Double-click a cell or press F2 to edit it. This exercise supports a limited set of formulas. The workbook and drafts stay in local browser storage, so use only fictional data.
+- PowerPoint (12), the Proficiency challenge (17) and Data detective (19) still use separate preset exercises. Their practice files are **Clubs.xlsx**, **Challenge Clubs.xlsx** and **Corrected Clubs.xlsx** respectively. They do not import the results from mission 11.
 - For the Proficiency challenge students save a workbook, insert its chart into a presentation, check both slides, save the deck and attach it to an Outlook draft. The finding must identify the winner and vote count. Entering a club and its vote count in the sentence builder updates the slide immediately. **From Beginning** starts at slide 1. **From Current Slide** starts at the selected slide. Outlook accepts a short request about the work or a message explaining the attachment. **Build message** lets students assemble a greeting, work type and request. The checks cover structure, recipient, subject and the attached file. They can miss valid wording or accept an awkward message. Read the message with the student to assess the quality of their writing.
 - Mastery lets students choose the order of their archive folders and sorting, correct a survey error and explain the change in the winning club, and check Glitch’s claim against a source. Productivity power user remains a separate optional challenge.
 
@@ -140,6 +143,8 @@ Practice PC gives each browser profile a separate desktop. Try creating a text d
 The technique on the lesson card is a suggestion. Use the toolbar, a context menu, drag and drop, Ctrl-drag to copy, or the keyboard. Click the blank part of the path bar to enter a path such as `Documents\Year 7`, use the search field, or right-click a file for its context menu. The + button opens another simulated tab. Cut or copy before switching tabs, or right-click a destination folder to paste into it.
 
 ## Tests
+
+With the development server running, use `node tests/excel-studio.cjs` to check the Excel simulation. Run `node tests/preview.cjs ../../ByteQuest-Phase-2-Preview.html` to check the isolated teacher copy.
 
 Run `node tests/unlocks.cjs` to check skill order across all three pathways, card reveals, sound, reduced motion and replays. Run `node tests/certificates.cjs` to exercise all three locked and earned certificate levels, live previews, PDF downloads and name privacy. Set `STANDALONE=1` to test the offline copy. Isolated lesson tests use `tests/prerequisites.cjs` to start with the required skills complete.
 

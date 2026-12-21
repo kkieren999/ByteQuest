@@ -211,8 +211,15 @@
     run.filed = [];
     run.sync = 0;
   }
+  function recordStep(event) {
+    if (run.replay) return;
+    // One shared check revisits the three folder-building steps together.
+    const steps = task() === "structure" ? [0, 1, 2] : [base.indexOf(task())];
+    for (const i of steps) skillProgress.record(run.id, i, event);
+  }
   function advance() {
     const previous = task();
+    recordStep(run.helped ? "retry" : checking() ? "checked" : "pass");
     if (previous === "structure") {
       run.year = true;
       run.folders = subjects.map(() => [...terms]);
@@ -596,6 +603,7 @@
     if (cmd === "exit") return end(false);
     if (cmd === "steps" || cmd === "hint") {
       run.usedHelp = run.helped = true;
+      recordStep("help");
       guidance = describe()[cmd === "hint" ? 2 : 3];
       const advice = get(".ds-advice");
       advice.textContent = guidance + " Then try a fresh example on your own.";
