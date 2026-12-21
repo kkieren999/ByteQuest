@@ -31,13 +31,14 @@ async function begin(page, id, variation = 0) {
   assert.equal(c.variation, variation);
   await dc(page, "source").selectOption("latest");
   if (id === 17) {
-    await dc(page, "folder").selectOption("Health / Term 3");
+    await dc(page, "folder").selectOption("Health and PE / Term 3");
   } else {
     await dc(page, "old").selectOption(c.oldWinner);
     await dc(page, "score").fill(String(c.oldTotal));
   }
   if (!c.seed && !variation) await capture(page, id === 17 ? "brief" : "investigation");
   await dc(page, "start").click();
+  if (id === 17 && !c.seed && !variation) await capture(page, "workspace");
   return c;
 }
 
@@ -78,6 +79,14 @@ async function workbook(page, c, changeChart = false) {
     await excel.locator("#xc-title").fill("Wellbeing Day votes");
     await excel.locator("#xc-apply").click();
   }
+  if (c.id === 19 && c.variation === 5) {
+    await edit("E2", "=D2/$D$7");
+    await enter(".xg-name", "E2:E6");
+    await excel.locator("[data-x=fill]").click();
+    await enter(".xg-name", "E2:E6");
+    await excel.locator("#xq-format").selectOption("percent");
+    assert.match(await cell("E6").innerText(), /%/);
+  }
   await excel.locator(".xc-plot svg").waitFor();
   for (const [i, [, b, d]] of c.rows.entries())
     assert.equal(Number(await cell("D" + (i + 2)).innerText()), b + d);
@@ -88,6 +97,8 @@ async function workbook(page, c, changeChart = false) {
 
 function statement(c) {
   const [winner] = c.winners;
+  if (c.id === 17 && c.variation === 3)
+    return c.winners.join(" and ") + " tied with " + c.total + " votes each. I suggest a run-off.";
   if (c.id === 17) return "I recommend " + winner + " because it led with " + c.total + " votes.";
   const impact = winner === c.oldWinner ? "stayed the same" : "changed";
   return "Originally " + c.oldWinner + " led with " + c.oldTotal + " points. Now " +
@@ -110,6 +121,8 @@ async function deck(page, c, refresh = false) {
   assert.equal(await ppt.locator("#pq-version").isVisible(), false);
   const labels = await ppt.locator("#pq-chart-data").innerText();
   for (const [name, a, b] of c.rows) assert.ok(labels.includes(name + " " + (a + b)), labels);
+  if (c.id === 17 && c.variation === 5)
+    await ppt.locator("#pq-notes").fill(c.winners[0] + " received the most votes with " + c.total + " votes.");
   await ppt.locator('[data-slide="1"]').click();
   await ppt.locator("#pq-text").fill(statement(c));
   if (c.id === 19 && !c.variation) await capture(page, "slides");
@@ -125,7 +138,7 @@ async function deliver(page, c, revise = false, access = "attachment") {
     await field("removeAttach").click();
   } else {
     await field("outlookNew").click();
-    await field("ws-to").fill("coordinator@school.example");
+    await field("ws-to").fill(c.variation === 1 ? "council@school.example" : "coordinator@school.example");
     await field("ws-subject").fill("Wellbeing Day proposal");
     await field("ws-body").fill(c.variation === 2
       ? "Hello, please review my linked slides for Wellbeing Day. Thank you."
@@ -144,7 +157,7 @@ async function deliver(page, c, revise = false, access = "attachment") {
 async function finish(page, c, shouldPass = true) {
   await dc(page, "check").click();
   assert.ok(await dc(page, "next").isVisible(),
-    "Mission " + c.id + " failed. " + (await dc(page, "errors").allTextContents()).join(" "));
+    "Mission " + c.id + ", case " + c.variation + " failed. " + (await dc(page, "errors").allTextContents()).join(" "));
   await dc(page, "next").click();
   if (shouldPass) await page.waitForFunction(id => passedSkill(id), c.id);
 }
@@ -159,8 +172,16 @@ async function reject(page, c, reason) {
 // Shared by the full journey and classroom regression suites.
 async function core(page, id, variation = 0) {
   const c = await begin(page, id, variation);
-  await workbook(page, c);
+  if (id === 17 && variation === 4) {
+    // First save uses only the figures available before the late count.
+    await workbook(page, {...c, rows:c.earlier});
+    assert.match(await dc(page, "errors").innerText(), /two votes arrived/i);
+    const first = (await attempt(page)).version;
+    await workbook(page, c);
+    assert.ok((await attempt(page)).version > first);
+  } else await workbook(page, c);
   await deck(page, c);
+  if (id === 17 && variation === 6) await dc(page, "spoke").check();
   if (id === 17) await deliver(page, c, false, variation === 2 ? "view" : "attachment");
   else {
     await dc(page, "cause").selectOption(c.cause);
@@ -168,6 +189,17 @@ async function core(page, id, variation = 0) {
   }
   await finish(page, c);
   return c;
+}
+
+// Each offline run samples one variation per challenge. In the hosted suite
+// complete the other ten and confirm that the report distinguishes 9 + 6.
+async function remainingCases(page, id, done) {
+  if (process.env.STANDALONE) return;
+  for (let v = 1; v <= 6; v++) if (v !== done) await core(page, id, v);
+  const rows = await page.evaluate(id => skillProgress.rows(progressBook(), id), id);
+  assert.equal(rows.length, 15);
+  assert.ok(rows.every((row, i) => row.passed && !!row.optional === (i >= 9)));
+  console.log("Verified all six optional cases and nine core checks for mission", id);
 }
 
 async function proficiency(page) {
@@ -208,6 +240,7 @@ async function proficiency(page) {
   assert.ok(await page.evaluate(() => certified(1) && unlocked(18)));
   await launch(page, 17);
   await core(page, 17, 2);
+  await remainingCases(page, 17, 2);
   await dc(page, "exit").click();
   assert.equal(await xp(page), before + 100);
 }
@@ -237,6 +270,7 @@ async function detective(page) {
   const optional = await core(page, 19, 6);
   assert.equal(optional.oldWinner, optional.winners[0]);
   assert.notEqual(optional.oldTotal, optional.total);
+  await remainingCases(page, 19, 6);
   assert.equal(await xp(page), before + 100);
   await dc(page, "exit").click();
   await launch(page, 19);

@@ -18,7 +18,7 @@ function complete(c) {
     w.score = String(c.oldTotal);
     w.cause = c.cause;
     w.subtotal = String(c.rows.reduce((sum, [,a,b]) => sum+a+b, 0));
-  } else w.folder = "Health / Term 3";
+  } else w.folder = "Health and PE / Term 3";
   assert.equal(M.initial(c,w),"");
   w.started = true;
 
@@ -120,7 +120,7 @@ for (const c of [pitch,sport]) {
   assert.notEqual(w.earlier.values[0],prior.values[0]);
 }
 
-reject(pitch,4,w => { w.folder = "Health / Term 2"; });
+reject(pitch,4,w => { w.folder = "Health and PE / Term 2"; });
 reject(pitch,4,w => { w.savedFolder = "Maths / Term 3"; });
 reject(pitch,7,w => { w.sent.subject = "Hello"; });
 for (const key of ["to","cc","bcc"]) reject(pitch,8,w => { w.sent[key] = "council@school.example"; });

@@ -2,7 +2,7 @@
 // work in any order. The nine checks run together against the saved files.
 window.dataChallenge = (() => {
   const M=ChallengeModel, D=ChallengeData;
-  let panel, ledger, c, w, id, v, sports, help;
+  let panel, ledger, c, w, id, v, sports;
   const get = name => panel.querySelector("#dc-"+name);
   const title = () => sports?"House sports":"Wellbeing Day";
   const oral = () => !sports && v===6;
@@ -10,6 +10,7 @@ window.dataChallenge = (() => {
   const sourceRows = () => w.source==="earlier" || (late() && !w.saved) ? c.earlier : c.rows;
   const address = () => M.destination(c)[1];
   const method = () => M.access(c)==="view"?"a view-only link for this recipient":"an attached copy";
+  const folders = ["English / Term 3","Health and PE / Term 2",M.folder,"Maths / Term 3"].map(x=>[x,x]);
   const logged = key => ledger.credit[key] ? "✓ " : "";
   function persist() {
     save();
@@ -30,7 +31,7 @@ window.dataChallenge = (() => {
   }
   function table(caption) {
     return `<table>${caption?`<caption>${esc(caption)}</caption>`:""}<thead><tr>${c.headers.slice(0,3).map(x=>`<th scope="col">${esc(x)}</th>`).join("")}</tr></thead>
-      <tbody>${sourceRows().map(([name,a,b])=>`<tr><th scope="row">${esc(name)}</th><td>${a}</td><td>${b}</td></tr>`).join("")}</tbody></table>`;
+      <tbody>${sourceRows().map(([name,a,b])=>`<tr><th scope="row">${esc(name)}</th><td>${w.source?a:"–"}</td><td>${w.source?b:"–"}</td></tr>`).join("")}</tbody></table>`;
   }
   function excelBrief() {
     if (sports) return "Check the two event scores and each house total. Each event counts once. Preserve correct scores and formulas. Save the verified workbook."+
@@ -62,7 +63,7 @@ window.dataChallenge = (() => {
         select("source","Source record",c.seed%2?dates.reverse():dates,w.source,"Select a dated record")}
       ${table("")}
       <div class="dc-footnote">${sports?"Original announcement<br>"+announcement():
-        late() && w.saved?"Two late votes arrived. Update the files before sending.":"OneDrive → 2026 → Health → Term 3"}</div>
+        late() && w.saved?"Two late votes arrived. Update the files before sending.":"OneDrive → 2026 → Health and PE → Term 3"}</div>
     </section>`;
   }
   function plan() {
@@ -71,8 +72,8 @@ window.dataChallenge = (() => {
        <div class="dc-fields">${select("old","Announced winner",c.rows.map(([n])=>[n,n]),w.old)}
        ${number("score","Announced points",w.score)}</div>
        <p>Check each score and formula against the original. The mistake might be in the slides alone.</p>`:
-       `<p>Find the final tally. Save your calculation and labelled chart in the Health folder for Term 3. Use the results to support your recommendation.</p>
-        ${select("folder","Workbook location · OneDrive / 2026",["English / Term 3","Health / Term 2",M.folder,"Maths / Term 3"].map(x=>[x,x]),w.folder)}
+       `<p>Find the final tally. Save your calculation and labelled chart in the Health and PE folder for Term 3. Use the results to support your recommendation.</p>
+        ${select("folder","Workbook location · OneDrive / 2026",folders,w.folder)}
         <p class="dc-to">${icon("Mail",18)} ${address()} · ${M.access(c)==="view"?"View only":"Attachment"}</p>`}
       <button class="dc-action" id="dc-start">Open workspace ${icon("ArrowRight")}</button></section>`;
   }
@@ -82,7 +83,7 @@ window.dataChallenge = (() => {
       <span class="dc-state ${warn?"dc-alert":""}">${esc(state)}</span>${icon("ChevronRight",17)}</button>`;
   }
   function workspace() {
-    const dirty=w.saved&&!M.same(w.book,w.saved), changed=w.savedDeck&&!M.same(w.deck,w.savedDeck);
+    const dirty=w.saved&&(!M.same(w.book,w.saved)||(!sports&&w.folder!==w.savedFolder)), changed=w.savedDeck&&!M.same(w.deck,w.savedDeck);
     const chart=w.deck.slides.find(s=>s.layout==="evidence")?.chart;
     const outdated=chart && !PptSource.same(chart,M.sources(c,w)[0]);
     const email=w.sent?.attachment;
@@ -95,13 +96,14 @@ window.dataChallenge = (() => {
       </div>
       ${sports?`<div class="dc-fields">${select("cause","Cause of the error",[["entry","Copied score"],["formula","Total formula"],["chart","Old slide chart"]],w.cause)}
         ${number("subtotal","Points across all houses",w.subtotal)}</div>`:
-        `<div class="dc-location">${select("folder","Save workbook to",["English / Term 3","Health / Term 2",M.folder,"Maths / Term 3"].map(x=>[x,x]),w.folder)}</div>`}
+        `<div class="dc-location">${select("folder","Save workbook to",folders,w.folder)}</div>`}
       ${oral()?`<label class="dc-spoke"><input id="dc-spoke" type="checkbox" ${w.spoke?"checked":""} ${w.savedDeck?"":"disabled"}> I gave my one-minute pitch in person.</label>`:""}
       <button class="dc-action" id="dc-check">${icon("CheckCircle2")} Check my work</button></section>`;
   }
   function showHelp(demo) {
     w.helped=true;
-    help=demo?2:1;
+    get("errors").hidden=true;
+    if (!v) panel.querySelector(".dc-banner .dc-overline").textContent=catalogue[id][0]+" · Practice round";
     const tip = sports ? "Compare the score sheet with columns B and C, then inspect the formula behind each total in D. If the workbook is correct, check when the slide was updated." :
       "Compare the two class columns with the signed tally. Each total needs both class counts. Does your chart show all five activities and their totals?";
     const example=sports?
@@ -112,7 +114,7 @@ window.dataChallenge = (() => {
       ${demo?`<p>On the first slide, choose Insert → Excel chart or Refresh. Write the conclusion on slide 2 and save. ${sports?"":"In Outlook choose New mail, add the recipient, write your message and attach the presentation. Match the sharing rule."}</p>`:""}
       <small>Complete this example, then try a different one independently.</small>`;
     get("advice").hidden=false;
-    get("hide").onclick=()=>{ help=0; get("advice").hidden=true; get(demo?"show":"hint").focus(); };
+    get("hide").onclick=()=>{ get("advice").hidden=true; get(demo?"show":"hint").focus(); };
     get("advice").focus();
     persist();
   }
@@ -124,7 +126,6 @@ window.dataChallenge = (() => {
     box.focus();box.scrollIntoView({block:"nearest"});
   }
   function draw(focus="heading") {
-    help=0;
     const options=M.variations[id].map((t,i)=>[i,logged(i)+(i?"Extra "+i+" · ":"Main case · ")+t]);
     panel.innerHTML=`<div class="dc-bar">
       <strong><img src="assets/mascots/click.png" alt="">Byte<span>Quest</span></strong>
@@ -157,6 +158,12 @@ window.dataChallenge = (() => {
         w[key]=key==="spoke"?field.checked:field.value;
         get("errors").hidden=true;
         if (key==="source") panel.querySelector(".dc-record table").outerHTML=table("");
+        if (key==="folder" && w.started && w.saved) {
+          const dirty=w.folder!==w.savedFolder || !M.same(w.book,w.saved);
+          const badge=get("excel").querySelector(".dc-state");
+          badge.textContent=dirty?"Unsaved edits":"Saved · v"+w.version;
+          badge.classList.toggle("dc-alert",dirty);
+        }
         persist();
       };
     }
@@ -230,6 +237,9 @@ window.dataChallenge = (() => {
       w.attempts=(w.attempts||0)+1;
       persist();
       const notes=issues.map(row=>row.message);
+      if (!w.saved) {
+        notes.splice(0,notes.length,"First, save your work in Excel. You can check the chart, slides and other evidence together when ready.");
+      }
       if (w.attempts>=3) notes.push("If you are stuck, ask your teacher to look at the brief with you.");
       return feedback(notes);
     }
@@ -266,7 +276,7 @@ window.dataChallenge = (() => {
     const b=progressBook(), shelf=b.shelf??={};
     const saved=(name,version,data,n)=>({id:id*100+n,name,version,p:"docs",lessonDoc:true,modified:Date.now(),...data});
     const files=[
-      saved(c.bookName,w.version,{workbook:w.saved,folder:sports?"Sports":w.savedFolder},1),
+      saved(c.bookName,w.version,{workbook:w.saved,p:"cloud",folder:"OneDrive / 2026 / "+(sports?M.folder:w.savedFolder)},1),
       saved(c.deckName,w.deckVersion,{deck:w.savedDeck},2),
     ];
     // The challenge uses its own virtual folder. Do not copy other missions’

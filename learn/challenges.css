@@ -91,7 +91,8 @@ dialog#dataChallenge {
   #dataChallenge .dc-banner h2 {font-size:25px;margin:1px 0 3px}
   #dataChallenge .dc-banner p {font-size:14px}
   #dataChallenge .dc-main {gap:14px}
-  #dataChallenge .dc-main>section {padding:13px 18px;gap:9px}
+  #dataChallenge .dc-main>section {padding:12px 18px;gap:8px}
+  #dataChallenge .dc-footnote {font-size:13px;line-height:1.35}
   #dataChallenge h3 {font-size:21px}
   #dataChallenge :is(th,td) {font-size:14px;padding:4px 11px}
   #dataChallenge .dc-file {padding:6px 10px}

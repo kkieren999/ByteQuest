@@ -20,6 +20,8 @@ const previewStorage = {
     <p>Choose a starting point. Refresh to return here and discard the sample results. Use fictional details throughout.</p>
     <label for="previewPick">Mission</label>
     <select id="previewPick" style="${style}" autofocus></select>
+    <div id="previewCases"><label for="previewCase">Case</label>
+    <select id="previewCase" style="${style}"></select></div>
     <div id="previewWord"><label for="previewPart">Word task</label>
     <select id="previewPart" style="${style}"></select></div>
     <div id="previewExcel"><label for="previewSheet">Excel task</label>
@@ -60,7 +62,15 @@ const previewStorage = {
     menu.value = "0";
   }
   picker.value = "17";
+  const cases=pane.querySelector("#previewCase");
   picker.onchange = () => {
+    const names=ChallengeModel.variations[picker.value];
+    pane.querySelector("#previewCases").hidden=!names;
+    if (names) {
+      cases.replaceChildren(...names.map((name,i)=>new Option(
+        (i ? "Extra " + i : "Main case") + " · " + name,String(i))));
+      cases.value="0";
+    }
     pane.querySelector("#previewSlides").hidden = picker.value !== "12";
     pane.querySelector("#previewExcel").hidden = picker.value !== "11";
     pane.querySelector("#previewWord").hidden = picker.value !== "10";
@@ -75,6 +85,7 @@ const previewStorage = {
     if (!sample) return;
     const id = Number(picker.value);
     const b = progressBook();
+    if ([17,19].includes(id)) (b.challenges??={})[id]={active:Number(cases.value)};
     for (const prev of skillOrder.slice(0, skillOrder.indexOf(id))) {
       b.passed[prev] = true;
       if ([1, 9].includes(prev)) (b.workspacePassed ??= {})[prev] = true;

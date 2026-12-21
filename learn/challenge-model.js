@@ -4,7 +4,7 @@ window.ChallengeModel = (() => {
   const data = ChallengeData, writing = ChallengeWriting;
   const clone = v => structuredClone(v);
   const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
-  const folder = "Health / Term 3";
+  const folder = "Health and PE / Term 3";
   const variations = {
     17: ["Wellbeing Day", "Pitch to students", "Share a view-only link", "Settle a tie", "Include late votes", "Describe the chart", "Give a one-minute pitch"],
     19: ["House sports", "Missing event", "Double counting", "Genuine outlier", "Old chart", "Share of all points", "Same winner"],
@@ -101,7 +101,7 @@ window.ChallengeModel = (() => {
       [inputs,"Check each class count against the final record. Keep each vote with its activity."],
       [formulas,formulaIssue],
       [chart,chartAdvice],
-      [bookReady && w.folder===folder && w.savedFolder===folder,!bookReady?savedIssue:"Save the workbook in OneDrive → 2026 → Health → Term 3."],
+      [bookReady && w.folder===folder && w.savedFolder===folder,!bookReady?savedIssue:"Save the workbook in OneDrive → 2026 → Health and PE → Term 3."],
       [!chartIssue,chartIssue],
       [claim && (v!==5 || writing.description(c,evidence?.notes)) && (v!==6 || w.spoke),
         !claim ? (v===3?"Name both tied activities, their votes and a fair next step, such as a run-off.":
