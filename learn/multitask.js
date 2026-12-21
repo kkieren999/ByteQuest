@@ -5,15 +5,10 @@ const multiCourses = {
     "tab",
     "maximise",
     "restore",
-    "resize",
     "new",
-    "moveTab",
     "closeTab",
-    "detach",
-    "research",
     "notes",
     "pair",
-    "divider",
     "transfer",
     "saveNotes",
   ],
@@ -41,6 +36,40 @@ const multiCourses = {
 };
 function multiCourse(course) {
   return multiCourses[course].map((id) => multiStep(id));
+}
+// Original zero-based positions also let older saves skip the optional drills.
+const windowExtras = { resize: 7, moveTab: 9, detach: 11, research: 12, divider: 15 };
+function windowPracticeMenu(el) {
+  if (!unlocked(1)) return;
+  el.insertAdjacentHTML("beforeend", `<details id="windowPractice">
+    <summary>Optional windows and tabs</summary>
+    <p role="status">Choose a task to practise. Each opens a fresh desktop and leaves your mission progress and XP unchanged.</p>
+    ${Object.keys(windowExtras).map(id =>
+      `<button class="choice" data-window-practice="${id}" onclick="this.closest('dialog').close(); startWindowPractice('${id}')">${icon("LayoutGrid", 17)} ${multiStep(id).title}</button>`
+    ).join("")}
+  </details>`);
+}
+function startWindowPractice(id, variant = 0) {
+  if (!unlocked(1) || !Object.hasOwn(windowExtras, id)) return;
+  // This short-lived desktop is never registered in the progress book.
+  const run = { ...freshPC(1), i: 1, mode: "practice" };
+  startPC({ i: 1, mode: run.mode, steps: [multiStep(id, variant)], run });
+}
+function leaveWindowPractice(done = false) {
+  const step = current();
+  if (demo || activity?.mode !== "practice") return;
+  activity.finished = true;
+  academy.home();
+  openBridgeLibrary();
+  const list = $(".bqBridge[open] #windowPractice");
+  list.open = true;
+  const button = list.querySelector(`[data-window-practice="${step.multi}"]`);
+  if (done) {
+    list.querySelector("[role=status]").textContent =
+      "Well done! You completed “" + step.title + "”. Try another task or close practice.";
+    chime("open");
+  }
+  (done && button.nextElementSibling || button).focus();
 }
 const scenarios = [
   ["reef", "ocean", "forest", "river", "Library"],
@@ -665,7 +694,7 @@ function prepareMulti(info, watch = false) {
     !watch &&
     !resume &&
     !r.review?.total &&
-    chain.indexOf(id) > 0 &&
+    chain?.indexOf(id) > 0 &&
     chain[chain.indexOf(id) - 1] === pc.layout.scene;
   wm.dismiss();
   if (!carry) {
@@ -819,6 +848,9 @@ function prepareMulti(info, watch = false) {
   } else {
     // Preserve the actual tab objects, document and window geometry while the
     // activity continues. Only stage a change the next challenge describes.
+    // Closing the library can leave the new article active. Return to the
+    // required source without relying on the optional detach/rejoin drills.
+    if (id === "notes" || id === "transfer") ensureEdge([a]);
     if (id === "recover") {
       const index = pc.tabs.findIndex((t) => web.page(t) === a);
       web.select("browser", index, true);

@@ -637,6 +637,7 @@ function pdfBody(f) {
 function receiptCheck() {
   const receipt = r.receipt || "FR-709";
   const choices = [
+    reportName() + " draft.pdf · Submitted",
     reportName() + ".docx · Submitted",
     reportName() + ".pdf · Draft",
   ];
@@ -647,7 +648,7 @@ function receiptCheck() {
       "</button>",
   );
   buttons.splice(
-    (Number(receipt.slice(-1)) + (r.variant || 0)) % 3,
+    (Number(receipt.slice(-1)) + (r.variant || 0)) % (buttons.length + 1),
     0,
     `<button id="confirmReceipt" onclick="progressAssignment()">${reportName()}.pdf · Submitted</button>`,
   );
@@ -656,7 +657,7 @@ function receiptCheck() {
 function checkReceiptAgain() {
   correction(
     "Check your receipt",
-    "Read the status above the title and the file ending beside the attachment.",
+    "Check the whole filename beside the attachment. A submitted draft or a Word file is still the wrong copy. Read the status above the title.",
   );
 }
 function resourceName(id) {
@@ -672,25 +673,38 @@ function schoolPage(i) {
     submit = i >= 5;
   const id = assignment ? 90 : 9,
     label = resourceName(id);
-  const resource = `<button class="edgeResource" id="${assignment ? "getTemplate" : "getCells"}" onclick="downloadFile(${id})">${assignment ? img("winWord") : icon("FileText", 22, "#ce332b")} ${label}<span class="space"></span>${icon(file(id) ? "FolderOpen" : "Download")} ${file(id) ? "Show in folder" : "Download"}</button>${file(id) && lab ? '<button class="dlLink" id="downloadAgain" onclick="downloadAgain(' + id + ')">Download again</button>' : ""}`;
+  const brief = !assignment && current()?.resource;
+  const resourceIcon = (filename) => {
+    const [, symbol, colour] = type({ name: filename });
+    return colour ? icon(symbol, 22, colour) : img(symbol);
+  };
+  const resource = `<button class="edgeResource" id="${assignment ? "getTemplate" : "getCells"}" onclick="downloadFile(${id})">${resourceIcon(label)} ${label}<span class="space"></span>${icon(file(id) ? "FolderOpen" : "Download")} ${file(id) ? "Show in folder" : "Download"}</button>${file(id) && lab ? '<button class="dlLink" id="downloadAgain" onclick="downloadAgain(' + id + ')">Download again</button>' : ""}`;
+  const alternative = assignment ? "Field Notes.docx" : brief?.other[0] || "Cells.pdf";
   const other =
-    (current()?.template || current()?.worksheet) && (i === 0 || i === -1)
-      ? `<button class="edgeResource" onclick="correction('Check the file name','Look for ${label}.')">${assignment ? img("winWord") : icon("FileText", 22, "#ce332b")} ${assignment ? "Field Notes.docx" : "Cells.pdf"}<span class="space"></span>${icon("Download")} Download</button>`
+    label !== alternative && (i === 0 || i === -1)
+      ? `<button class="edgeResource" onclick="correction('Check the file name','Look for ${label}.')">${resourceIcon(alternative)} ${alternative}<span class="space"></span>${icon("Download")} Download</button>`
       : "";
-  const otherDraft =
-    i === 6 && current()?.report
-      ? `<div class="attached">${icon("FileText")} Reef Report.pdf</div><button onclick="correction('Check the draft','Find the draft named in your task.')">Submit</button>`
-      : "";
+  const otherName = current()?.report ? "Reef Report.pdf" : "Reef Report draft.pdf";
+  const otherDraft = i === 6
+    ? `<div class="attached">${icon("FileText")} ${otherName}</div><button aria-label="Submit ${otherName}" onclick="correction('Check the draft','Check the full name. Choose ${reportName()}.pdf to submit the final copy.')">Submit</button>`
+    : "";
   const draft =
     i < 6
       ? ""
-      : `<div class="attached">${glyph(92)} ${reportName()}.pdf</div>${i === 6 ? '<button id="handIn" onclick="progressAssignment()">Submit</button>' : i === 7 ? receiptCheck() : ""}`;
+      : `<div class="attached">${glyph(92)} ${reportName()}.pdf</div>${i === 6 ? `<button id="handIn" aria-label="Submit ${reportName()}.pdf" onclick="progressAssignment()">Submit</button>` : i === 7 ? receiptCheck() : ""}`;
   const choices = (extra, correct) =>
     r.variant === 2 ? correct + extra : extra + correct;
-  return `<div class="siteBar">${icon("BookOpen")} School portal <span>Year 7 &nbsp; / &nbsp; Science</span></div><div class="siteBody"><section class="sheet">
+  const details = assignment
+    ? `Keep your editable Word file in OneDrive. Submit only <b>${reportName()}.pdf</b>.`
+    : brief
+      ? `${brief.job} Download the resource and move it to ${current().destination}.`
+      : current()?.worksheet
+        ? "New task · Download the named worksheet and select it in Downloads."
+        : "Download the worksheet, then move it to Documents.";
+  return `<div class="siteBar">${icon("BookOpen")} School portal <span>Year 7 &nbsp; / &nbsp; ${brief?.subject || "Science"}</span></div><div class="siteBody"><section class="sheet">
  <label>${submit ? (i === 7 ? "✓ Submitted" : i === 6 ? "Draft · Not submitted" : "Awaiting upload") : "Class materials"}</label>
- <h2>${assignment ? "Life on the reef" : "Cells and living things"}</h2>
- <p>${submit ? "Hand in one PDF of your field report." : assignment ? "Download the worksheet and save your own copy in OneDrive." : "Download the worksheet, then move it to Documents."}</p>
+ <h2>${assignment ? "Life on the reef" : brief?.assignment || (current()?.worksheet ? "Science worksheet" : "Cells and living things")}</h2>
+ <p>${details}</p>
  ${!submit ? choices(other, resource) : i === 5 ? '<button id="attach" onclick="pickUpload()">' + icon("Paperclip") + " Attach file</button>" : choices(otherDraft, draft)}
  </section></div>`;
 }

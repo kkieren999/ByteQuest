@@ -10,7 +10,7 @@ Students now start at Laptop basics and have one next unfinished skill across bo
 
 | Student sequence | Skills | Pilot estimate |
 | --- | --- | --- |
-| Digital Essentials | 1. Laptop basics · 2. Windows & multitasking · 3. Keyboard & mouse · 4. Files & folders · 5. OneDrive · 6. Downloads · 7. Save & submit · 8. Safety & recovery · 9. Create a secure password · 10. Essentials challenge | Lessons 1–2 |
+| Digital Essentials | 1. Laptop basics · 2. Windows & multitasking · 3. Keyboard & mouse · 4. Files & folders · 5. OneDrive · 6. School portal & downloads · 7. Save & submit · 8. Safety & recovery · 9. Create a secure password · 10. Essentials challenge | Lessons 1–2 |
 | Digital Proficiency | 11. Efficient workflows · 12. Microsoft Word · 13. Microsoft Excel · 14. PowerPoint · 15. Research & references · 16. Email & sharing · 17. Cybersecurity · 18. Troubleshooting · 19. Proficiency challenge | Lessons 3–4 |
 | Mastery Challenges | 20. Archive rescue · 21. Data detective · 22. Glitch’s last trick · 23. Productivity power user | Optional lessons 5–6 |
 
@@ -52,4 +52,4 @@ Use the [teacher guide](pilot-guide.md) and printable Educators tally. Record a 
 5. Use a separate test browser profile to check existing saves, blocked storage and reset behaviour. The teacher preview isolates its own data. Its sample records disappear on refresh.
 6. Review the landing pages, teacher guide and printed tally. Record the browser, mission, expected outcome and actual result for any problem. Keep student identifiers out of issue reports.
 
-The development branch is for review. Leave the live release unchanged until the teacher has tested the build. Check rights to the existing software and artwork, employment terms and school approval separately before a wider rollout.
+Test changes on the development branch before release to the live site. Check rights to the existing software and artwork, employment terms and school approval separately before a wider rollout.

@@ -2,7 +2,7 @@
 // No account lookup, credentials, remote writes or personal certificate names.
 const practice = (() => {
   const key = "ctrlAcademyWeek";
-  const fresh = () => ({ m: 0, runs: [], earned: [], pathVersion: 1 });
+  const fresh = () => ({ m: 0, runs: [], earned: [], pathVersion: 1, windowTasks: 2 });
   const preferences = [
     "muted",
     "volume",
@@ -96,6 +96,10 @@ const practice = (() => {
         try {
           const stored = JSON.parse(last);
           validateState(stored);
+          if (!stored.windowTasks) {
+            migrateWindowTasks(stored.pathways);
+            stored.windowTasks = 2;
+          }
           // A damaged optional reward field should never block lesson recovery.
           for (const field of ["wishes", "setups"])
             if (!Array.isArray(stored[field])) delete stored[field];
@@ -233,6 +237,48 @@ const practice = (() => {
       location.reload();
     };
   }
+  // Version 1 had 18 numbered tasks. Validate against the original bounds,
+  // then remap the current desktop and each independent retry exactly once.
+  function migrateWindowTasks(book) {
+    if (!book) return;
+    const removed = Object.values(windowExtras);
+    const index = n => n - removed.filter(old => old < n).length;
+    function remap(pc) {
+      if (removed.includes(pc.step)) delete pc.work.resume;
+      pc.step = index(pc.step);
+      if (removed.includes(pc.helpStep)) delete pc.helpStep;
+      else if (Number.isInteger(pc.helpStep)) pc.helpStep = index(pc.helpStep);
+    }
+    for (const key of ["1test", "1learn"]) {
+      const run = book.runs[key];
+      if (!run) continue;
+      const { review } = run;
+      const skip = removed.includes(run.step);
+      remap(run);
+      if (!review) continue;
+      if (review.start) remap(review.start);
+      const count = review.pending.length;
+      review.pending = review.pending.filter(pc => !removed.includes(pc.step));
+      review.pending.forEach(remap);
+      if (!review.total) continue;
+      // A student whose only remaining rechecks were optional has already
+      // demonstrated every required task without help.
+      if (!review.pending.length) {
+        book.passed[1] = true;
+        book.workspacePassed = { ...book.workspacePassed, 1: true };
+        delete book.runs[key];
+        if (book.last === key) delete book.last;
+        continue;
+      }
+      const steps = courseSteps(1, run.mode);
+      review.total = Math.min(steps.length, review.total - count + review.pending.length);
+      if (skip) {
+        const next = { ...structuredClone(review.pending[0]), review };
+        installCheck(next, steps, true);
+        book.runs[key] = next;
+      }
+    }
+  }
   function validateState(s) {
     const reject = () => {
       throw new Error("Invalid practice save");
@@ -302,10 +348,13 @@ const practice = (() => {
           !["diagnostic", "learn", "test"].includes(run.mode) ||
           key !== run.i + run.mode ||
           !run.work ||
-          typeof run.work !== "object" ||
-          run.step >= courseSteps(run.i, run.mode).length
+          typeof run.work !== "object"
         )
           reject();
+        let length = courseSteps(run.i, run.mode).length;
+        if (!s.windowTasks && run.i === 1 && run.mode !== "diagnostic")
+          length += Object.keys(windowExtras).length;
+        if (run.step >= length) reject();
         if (
           run.variant != null &&
           (!run.review?.total || ![1, 2].includes(run.variant))
@@ -313,7 +362,6 @@ const practice = (() => {
           reject();
         if (!run.review) continue;
         const { pending, total, start } = run.review;
-        const length = courseSteps(run.i, run.mode).length;
         if (
           run.mode === "diagnostic" ||
           !Array.isArray(pending) ||

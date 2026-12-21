@@ -1,0 +1,42 @@
+name: ByteQuest classroom checks
+on:
+  push:
+    branches: [dev/phase-1-digital-readiness]
+    paths: ['learn/**', '.github/workflows/learn-checks.yml']
+permissions:
+  contents: read
+jobs:
+  game:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: learn
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and check the standalone copy and saved progress
+        run: |
+          python3 build.py
+          git diff --exit-code --stat -- Ctrl-Academy.html
+          python3 build.py --preview "$RUNNER_TEMP/teacher.html"
+          node tests/phase1-state.cjs "$RUNNER_TEMP/teacher.html"
+          node tests/lab-scenarios.cjs
+          node tests/word-notice.cjs
+          node tests/password-rules.cjs
+          node tests/marking.cjs
+      - name: Check the classroom workflows in Chrome
+        run: |
+          npm install --ignore-scripts --no-save --no-package-lock playwright@1.56.1
+          export CHROMIUM="$(command -v google-chrome)"
+          export URL=http://127.0.0.1:3000/
+          python3 -m http.server 3000 --bind 127.0.0.1 > "$RUNNER_TEMP/bytequest.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl -fsS --retry 5 --retry-connrefused "$URL" -o /dev/null
+          node tests/phase1-browser.cjs
+          STANDALONE=1 node tests/phase1-browser.cjs
+          node tests/pathways.cjs
+          node tests/password.cjs
+          node tests/rechecks.cjs

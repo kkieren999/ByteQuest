@@ -64,6 +64,8 @@ function coursePC(i) {
   // Some later challenges and their checks deliberately use a fresh set.
   if (!run.freshSet && i > 3 && book.shelf?.[3]?.some((f) => f.id === 2))
     run.files = run.files.filter((f) => f.id !== 2);
+  // Freeze the approved resource for this run, including a reload mid-download.
+  if (i === 5) run.portalVariant = book.bridge?.["portal-file"]?.variant || 0;
   if (i === 4) run.cloudId = run.files.some((f) => f.id === 2) ? 2 : 7;
   return run;
 }
@@ -147,7 +149,7 @@ function courseAdvice(s) {
     if (r.step === 2)
       return cue(
         "#saveDoc",
-        "The formatting is ready. Press Ctrl + S to save the report.",
+        "The formatting is ready. Choose Save or press Ctrl + S to save your document.",
       );
   }
   if (s.network) {

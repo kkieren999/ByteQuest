@@ -45,6 +45,9 @@ const { chromium } = require("playwright");
           for (let t = 0; t < trackOf(i); t++) book.awards[t] ??= Date.now();
           save();
           const steps = courseSteps(i, "test");
+          const required = steps.length;
+          if (i === 1)
+            steps.push(...Object.keys(windowExtras).map(id => multiStep(id)));
           for (let n = 0; n < steps.length; n++) {
             const task = steps[n];
             if (!task.multi) continue;
@@ -55,8 +58,11 @@ const { chromium } = require("playwright");
                 original.alternate = v === 2;
                 run.review = { pending: [original], total: 1 };
               }
-              progressBook().runs[i + "test"] = run;
-              academy.launch(i, "test", false, !!v);
+              if (n >= required) startWindowPractice(task.multi, v);
+              else {
+                progressBook().runs[i + "test"] = run;
+                academy.launch(i, "test", false, !!v);
+              }
               // A learner can leave a caret in Notepad, then bring Edge or
               // Word forward with the taskbar before asking for help.
               if (task.multi === "four") {

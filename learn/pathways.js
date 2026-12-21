@@ -31,7 +31,7 @@ const catalogue = [
     "Keep a cloud copy, check its sync status and find it again.",
   ],
   [
-    "Downloads",
+    "School portal & downloads",
     "Download",
     8,
     "Find an assignment in the school portal, choose a resource and organise your download.",
@@ -40,7 +40,7 @@ const catalogue = [
     "Save & submit",
     "ClipboardCheck",
     10,
-    "Print to PDF, act on feedback, plan a deadline and submit a Word assignment.",
+    "Keep the Word file, submit only the PDF and check the filename and status on your receipt.",
   ],
   [
     "Safety & recovery",
@@ -64,7 +64,7 @@ const catalogue = [
     "Microsoft Word",
     "FileText",
     8,
-    "Edit, format and save a short report in Word.",
+    "Update a notice heading in Word, keep the message intact and save.",
   ],
   [
     "Microsoft Excel",
@@ -88,7 +88,7 @@ const catalogue = [
     "Email & sharing",
     "Mail",
     5,
-    "Choose access, attach work and send a school email.",
+    "Decide who can edit, who can read and when to send a separate copy.",
   ],
   [
     "Cybersecurity",
@@ -305,24 +305,36 @@ function networkPanel(f) {
     report();
   };
 }
-function reportLine(title) {
-  return (
-    {
-      "Weather journal": "Clouds covered the sky.",
-      "Ocean wildlife": "We saw a dolphin.",
-      "Science report": "The seeds grew quickly.",
-    }[title] || "We spotted a turtle."
-  );
+const wordNotices = [
+  { title: "Reef survey", filename: "Fieldwork.docx", sentence: "Meet at the lab at 9 am." },
+  { title: "Weather journal", filename: "Weather.docx", sentence: "Bring a pencil on Tuesday." },
+  { title: "Ocean wildlife", filename: "Oceans.docx", sentence: "Join us in Room 8 at lunch." },
+];
+function noticeFile({ filename, sentence }) {
+  return {
+    name: filename,
+    p: "docs",
+    notice: true,
+    content: "Class notice\n" + sentence,
+    rich: "Class notice<div>" + esc(sentence) + "</div>",
+  };
 }
-function wordTasks(
-  test,
-  title = test ? "Reef survey" : "Science report",
-  filename = "Fieldwork.docx",
-) {
-  const sentence = reportLine(title);
-  const full = title + "\n" + sentence;
-  const matchText = (text) =>
-    studyText(text).replace(/\n+/g, "\n") === studyText(full);
+function wordTasks(test, variant = 0, run) {
+  const brief = { ...wordNotices[variant] };
+  if (!test && !variant) brief.title = "Science report";
+  const { title, filename } = brief;
+  // A learner already formatting or saving the old report can finish that text.
+  const doc = run?.files?.find((f) => f.id === 0);
+  if (run?.step && !doc?.notice && (!variant || doc?.name === filename))
+    brief.sentence = [
+      test ? "We spotted a turtle." : "The seeds grew quickly.",
+      "Clouds covered the sky.",
+      "We saw a dolphin.",
+    ][variant];
+  const { sentence } = brief;
+  const matchText = (text) => text === title + "\n" + sentence;
+  const body = "<div>" + esc(sentence) + "</div>";
+  const formatted = "<b>" + esc(title) + "</b>" + body;
   const returnToWord = () => {
     if (pc.word?.id !== 0) openWord(0, true);
     else {
@@ -333,7 +345,7 @@ function wordTasks(
   const base = {
     kind: "skill",
     word: true,
-    brief: { title, filename, sentence },
+    brief,
     where: () => r.loc,
     focus: "#observation",
   };
@@ -341,21 +353,21 @@ function wordTasks(
   return [
     {
       ...base,
-      title: "Write a short report",
-      body: `Replace the text with <b>${title}</b>. Press Enter and type <b>${sentence}</b> on the next line.`,
-      tip: "Click the page, press Ctrl + A, type the title, press Enter and type the sentence.",
+      title: "Update the notice",
+      body: `Change only the first line to <b>${title}</b>. Keep the message underneath exactly as it is.`,
+      tip: "Drag across just the first line, or click in the document and press Ctrl + Home then Shift + End. Type the new heading.",
       ok: matches,
       async show({ click, show }) {
         returnToWord();
-        await click("#observation", "Click inside the page.", () => {});
-        await show("Select the text.", ["Ctrl", "A"]);
-        $("#observation").textContent = title;
-        await show("Type " + title + ".", ["Shift", title[0]]);
-        await show("Start a new paragraph.", ["Enter"]);
-        $("#observation").innerHTML =
-          esc(title) + "<div>" + esc(sentence) + "</div>";
+        const ed = $("#observation");
+        ed.innerHTML = noticeFile(brief).rich;
+        await click("#observation", "Click inside the notice.", () => {});
+        await show("Move to the start of the notice.", ["Ctrl", "Home"]);
+        ed.innerHTML = '<span class="selectedHeading">Class notice</span>' + body;
+        await show("Select just the first line.", ["Shift", "End"]);
+        ed.innerHTML = esc(title) + body;
         wordChanged();
-        await show("Type " + sentence, ["Shift", sentence[0]]);
+        await show("Type " + title + ". The message stays the same.");
       },
     },
     {
@@ -372,16 +384,13 @@ function wordTasks(
         $("#observation").innerHTML =
           "<span class='selectedHeading'>" +
           esc(title) +
-          "</span><div>" +
-          esc(sentence) +
-          "</div>";
-        await show("Select only the title. Leave the report sentence alone.", [
+          "</span>" + body;
+        await show("Select only the title. Leave the second line alone.", [
           "Shift",
           "End",
         ]);
         await click('.wordRibbon [data-command="bold"]', "Choose Bold.", () => {
-          $("#observation").innerHTML =
-            "<b>" + title + "</b><div>" + sentence + "</div>";
+          $("#observation").innerHTML = formatted;
           wordChanged();
         });
       },
@@ -389,14 +398,13 @@ function wordTasks(
     {
       ...base,
       title: "Save your document",
-      body: `Save the formatted title in <b>${filename}</b>.`,
+      body: `Save <b>${filename}</b> with only the heading bold and the original message unchanged.`,
       tip: "Click the Save icon at the top of Word or press Ctrl + S.",
       focus: "#saveDoc",
-      ok: () => hasBoldTitle(file(0).rich, title) && matchText(file(0).content),
+      ok: () => matchText(file(0)?.content) && hasBoldTitle(file(0).rich, title),
       async show({ click }) {
         returnToWord();
-        $("#observation").innerHTML =
-          "<b>" + title + "</b><div>" + sentence + "</div>";
+        $("#observation").innerHTML = formatted;
         wordChanged();
         await click("#saveDoc", "Save your changes.", () => saveReport());
       },
@@ -427,11 +435,11 @@ function hasBoldTitle(rich, title) {
 }
 function reportAdvice(s) {
   const { title, sentence } = s.brief;
-  const lines = studyText(pc.word.text).split(/\n+/);
-  if (lines[0] !== studyText(title))
-    return "Check the first line. It should say “" + title + "”.";
-  if (lines[1] !== studyText(sentence) || lines.length !== 2)
-    return "Keep just two lines. On the second line type “" + sentence + "”";
+  const lines = pc.word.text.split("\n");
+  if (lines[1] !== sentence || lines.length !== 2)
+    return "Use Undo (Ctrl + Z) or restore the original second line exactly. It should say “" + sentence + "”";
+  if (lines[0] !== title)
+    return "Select only the first line by dragging or pressing Ctrl + Home then Shift + End. Type “" + title + "”";
   if (r.step === 0) return "";
   const fmt = headingFormatting(pc.word.rich, title);
   if (fmt.boldBody)
@@ -573,27 +581,41 @@ function courseSteps(i, mode, run) {
         checkFile(),
         ...workshopSteps("cloud", test, false, 0, id),
       ];
-    case 5:
+    case 5: {
+      // Complete an older Cells download in place. For a new attempt use
+      // the resource chosen in the portal, including any independent retry.
+      const legacy = run?.files?.some(f => f.id === 9 && f.name === "Cells.pdf");
+      const resource = legacy ? null : portalResource(run?.portalVariant);
+      const worksheet = resource?.file || "Cells.pdf";
+      const destination = test ? "Documents" : "Desktop";
+      const instruction = `Open <b>Microsoft Edge</b>. Download <b>${worksheet}</b> from the school portal and select it in Downloads.`;
       return [
-        goal(
-          download,
-          "Download Cells.pdf from the school portal in Edge. Select it in Downloads.",
-        ),
-        move([9], test ? "docs" : "desktop", test ? "Documents" : "Desktop"),
+        {
+          ...download, resource, worksheet, destination,
+          title: "Download your resource",
+          body: instruction, objective: instruction,
+          tip: `In Edge, choose ${worksheet}. Click Show in folder to select it in Downloads.`,
+        },
+        {
+          ...move([9], test ? "docs" : "desktop", destination),
+          resource, worksheet, destination,
+          body: `Move <b>${worksheet}</b> into <b>${destination}</b>.`,
+        },
       ];
+    }
     case 6:
       return assignmentSteps().map((s, j) =>
         goal(
           s,
           [
-            "Open Microsoft Edge and get Field Notes.docx from the school portal.",
+            "New assignment · Open Edge and get Field Notes.docx. Keep a Word copy and submit only the PDF.",
             "Open Field Notes.docx from Edge or Downloads.",
             "Use Save As to save Reef Report in OneDrive. Leave the blank template in Downloads.",
             "Type just the word Turtle under Observation. Save your change.",
             "Publish Reef Report.pdf to OneDrive. A PDF keeps the layout for your teacher. Keep your editable Word file too.",
             "Return to the assignment in Edge. Attach your PDF. Attaching it makes a draft.",
-            "Submit your work to the school portal.",
-            "Match the filename and status. The receipt is proof you handed in this copy.",
+            "Submit the draft with Reef Report.pdf attached. Check the complete filename first.",
+            "Verify the exact filename and the Submitted status on the receipt.",
           ][j],
         ),
       );
@@ -666,7 +688,7 @@ function courseSteps(i, mode, run) {
         ...multiCourse("proficiency"),
       ];
     case 10:
-      return wordTasks(test);
+      return wordTasks(test, 0, run);
     case 11:
       return workshopSteps("excel", test);
     case 12:
@@ -715,12 +737,7 @@ function courseSteps(i, mode, run) {
 }
 function freshPC(i) {
   const files = sample.map((name, id) => ({ id, name, p: "down" }));
-  if (i === 10)
-    Object.assign(files[0], {
-      name: "Fieldwork.docx",
-      p: "docs",
-      content: "Add your report title here",
-    });
+  if (i === 10) Object.assign(files[0], noticeFile(wordNotices[0]));
   if ([7, 8].includes(i)) Object.assign(files[5], { p: "bin", prev: "down" });
   if (i === 8) Object.assign(files[5], { name: "Map Notes.txt", prev: "docs" });
   return {
@@ -748,8 +765,11 @@ function previousHelpCheckpoint() {
     delete base.work.chart;
     for (const input of task.inputs) delete base.work[input];
   } else if (task.word) {
-    const text = mode === "learn" ? "Science report" : "Reef survey";
-    base.wordDraft = { text, rich: text };
+    const { title, sentence } = task.brief;
+    base.wordDraft = {
+      text: title + "\n" + sentence,
+      rich: esc(title) + "<div>" + esc(sentence) + "</div>",
+    };
   } else if (task.kind === "assignment") {
     base.phase = task.phase;
     for (const id of [90, 91, 92].slice(0, Math.ceil(task.phase / 2))) {
@@ -799,6 +819,7 @@ function requestSkillHelp() {
   save();
 }
 function taskHelpNote() {
+  if (activity.mode === "practice") return "Try it as often as you like. Use help any time.";
   if (r.helpStep === r.step)
     return "You’ll try a new example of this task on your own.";
   if (r.review.total) return "Complete this task without help to tick it off.";
@@ -851,17 +872,24 @@ function pathwayLesson() {
   else if ($("#studio").firstChild) minimiseApp("studio", true);
   if (s.word) {
     const firstOpen = !pc.tabs.length && !pc.word;
-    // Earlier saves used the shared sample document for this exercise.
-    if (firstOpen && file(0)?.name === sample[0]) {
-      file(0).name = s.brief.filename;
-      file(0).content ??= "Add your report title here";
+    // Migrate untouched templates only. Preserve edits, including unfinished drafts.
+    if (firstOpen && file(0) && !file(0).notice) {
+      const doc = file(0);
+      if (doc.name === sample[0]) doc.name = s.brief.filename;
+      const placeholders = [
+        "Add your report title here",
+        "How do sea animals live?",
+        "How do clouds form?",
+      ];
+      if (!r.step && (!doc.content || placeholders.includes(doc.content)))
+        Object.assign(doc, noticeFile(s.brief));
     }
     if (firstOpen) web.open("browser", "brief");
     if (pc.word?.id !== 0) {
       openWord(0, true);
       if (r.wordDraft) {
         if (
-          r.step > 0 &&
+          !file(0).notice && r.step > 0 &&
           studyText(r.wordDraft.text) === studyText(s.brief.title)
         ) {
           r.wordDraft.text += "\n" + s.brief.sentence;
@@ -891,28 +919,31 @@ function pathwayLesson() {
     body +=
       "<br><small>New practice files for this challenge. Your previous work is safe.</small>";
   const checking = !!r.review?.total;
+  const optional = mode === "practice";
   const total = checking ? r.review.total : steps.length;
   const position = checking ? total - r.review.pending.length : r.step;
   const milestone =
     i === 1 && !checking
       ? position < 4
         ? "1 · File Explorer"
-        : position < 8
+        : position < 7
           ? "2 · Windows"
-          : position < 14
+          : position < 9
             ? "3 · Edge tabs"
             : "4 · Work side by side"
       : "";
-  const label =
-    milestone ||
-    tracks[trackOf(i)];
+  const label = optional ? "Optional practice" : milestone || tracks[trackOf(i)];
   $("#lesson").innerHTML =
     `<div id="hero">${rewardArt.buddy(skillMascot(i))}<div><label>${label}</label><h1>${catalogue[i][0]}</h1></div></div>
- <div class="between">${checking ? "Quick check" : "Task"} ${position + 1} of ${total}<span class="points">${icon("Zap", 15)} 100 XP per skill</span></div>
+ <div class="between">${checking ? "Quick check" : "Task"} ${position + 1} of ${total}<span class="points">${optional ? "No XP" : icon("Zap", 15) + " 100 XP per skill"}</span></div>
  <div id="progress">${Array.from({ length: total }, (_, j) => '<i class="' + (j <= position ? "on" : "") + '"></i>').join("")}</div>
  ${checking ? `<div class="checkIntro">${icon("RotateCcw", 16)} Your turn${r.variant ? " · New example" : ""}</div>` : ""}
  <h2>${s.title}</h2><p>${body}</p>`;
   $("footer").innerHTML = `<small class="helpNote">${taskHelpNote()}</small><button id="taskHint" onmousedown="event.preventDefault()" onclick="hint(true)">${icon("Lightbulb")} Hint</button><button class="primary" onmousedown="event.preventDefault()" onclick="guide()">${icon("Play")} Show me</button><button class="reset" onclick="restart()">${checking ? "Restart this check" : "Restart this skill"}</button>`;
+  if (optional) {
+    $("footer .reset").textContent = "Back to practice";
+    $("footer .reset").onclick = () => leaveWindowPractice();
+  }
   if (s.multi) multiControls(s);
   $("#feedback").removeAttribute("role");
   $("#feedback").textContent = "";
@@ -958,6 +989,7 @@ function checkFeedback(title, msg, wrong = true) {
 function advancePathway() {
   const s = current();
   if (demo || !s?.ok() || activity.finished) return;
+  if (activity.mode === "practice") return leaveWindowPractice(true);
   if (r.review?.total) return completeTaskCheck();
   if (r.review && r.helpStep === r.step) r.review.pending.push(r.review.start);
   delete r.helpStep;
@@ -1031,14 +1063,14 @@ const assignmentInfo = [
   ],
   [
     "Hand it in",
-    "Check the attached filename, then press <b>Submit</b>.",
+    "Find the draft with <b>Reef Report.pdf</b> attached, then press its <b>Submit</b> button.",
     "Uploading is only the first part. Look for a submission receipt.",
     "#handIn",
   ],
   [
     "Check the receipt",
     "Read the <b>receipt</b>. Which filename and status does it confirm?",
-    "A receipt is evidence that the portal accepted your work.",
+    "Check the whole filename, including .pdf. Make sure the portal says Submitted, not Draft.",
     "#confirmReceipt",
   ],
 ];

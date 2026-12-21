@@ -89,7 +89,7 @@ function exercise(task, variant) {
   if (task.id === "portal-brief" || task.id === "portal-file") {
     const target = task.id === "portal-brief"
       ? ["Science · Water survey", "Humanities · Local history", "Mathematics · Class poll"]
-      : ["Download River report.docx", "Download Town hall.png", "Download Vote counts.xlsx"];
+      : ["Choose River report.docx", "Choose Town hall.png", "Choose Vote counts.xlsx"];
     buttons()[0].onclick();
     assert.equal(buttons().length, 3);
     for (const btn of buttons()) if (btn.textContent !== target[variant]) result(false, btn.onclick);

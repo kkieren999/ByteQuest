@@ -721,7 +721,7 @@ function saveReport(after) {
       const advice = reportAdvice(current());
       if (advice) {
         savedWithIssue = true;
-        correction("Check your report", "Draft saved. " + advice);
+        correction("Check your document", "Draft saved. " + advice);
       }
     }
     report();

@@ -112,14 +112,12 @@ const { chromium } = require("playwright");
     assert.match(await p.innerText("#cue"), /taskbar/);
     await click(edge);
     await p.dblclick(".webHandle");
-    await stage("resize");
-    await drag("#browser [data-edge=se]", -9, 0);
     await stage("new");
     await click(".webPlus");
     await resume();
     assert.equal(await p.evaluate(() => web.currentPage("browser")), "new");
     await click('[data-link="forest"]');
-    await stage("moveTab");
+    await stage("closeTab");
     await click("#multiRetry");
     assert.deepEqual(await p.evaluate(() => pc.tabs.map(web.page)), [
       "ocean",
@@ -137,16 +135,16 @@ const { chromium } = require("playwright");
     await click('#menu [title="Reopen closed tab"]');
     assert.equal(await p.innerText("#feedback"), "");
     await click(close("library"));
-    await stage("detach");
+    await stage("notes");
     console.log(
       "Tab protection, recovery, window size, task reset and desktop resume passed",
     );
     await start("pair");
     await layout(1, "wide");
     await click('[data-window="office"]');
-    await stage("divider");
+    await stage("transfer");
     await resume();
-    await stage("divider");
+    await stage("transfer");
     assert.ok(
       await p.evaluate(
         () => $("#browser").offsetWidth > $("#office").offsetWidth * 1.8,
@@ -154,9 +152,7 @@ const { chromium } = require("playwright");
     );
     await drag("#wmDivider", -171, 0);
     await stage("transfer");
-    await start("divider");
-    await drag("#wmDivider", -8, 0);
-    await stage("transfer");
+    await start("transfer");
     await copyPart(9);
     await resume();
     await stage("transfer");

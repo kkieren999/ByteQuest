@@ -4,6 +4,12 @@ A free Windows 11 and Microsoft 365 learning simulator for Australian schools. U
 
 Run `python3 build.py` from this directory to generate a standalone copy named `Ctrl-Academy.html`. Regenerate it after any source change. Browser file storage behaves differently from hosted storage.
 
+## Phase 1.5B
+
+The 23 mission IDs, storage key and sequential progression are unchanged. Windows & multitasking now has 13 required tasks. Once it unlocks, open the ByteQuest menu, choose **Skill practice** and expand **Optional windows and tabs** to practise the other five without affecting progress. Older saves resume at the next required task.
+
+The portal now carries the chosen file into Edge. Students keep a Word copy, submit the final PDF and match its full name and status. The Word notice exercise preserves body text. PowerPoint accepts checked poll totals and email accepts additional ways of giving a purpose. Sharing prompts ask learners to choose the least access needed for the scenario.
+
 ## Phase 1 review
 
 Build a separate test copy from this directory using the following command.
@@ -19,6 +25,9 @@ The following checks use Node without installing packages. The state checks use 
 ```sh
 python3 build.py
 node tests/lab-scenarios.cjs
+node tests/marking.cjs
+node tests/password-rules.cjs
+node tests/word-notice.cjs
 node tests/phase1-state.cjs ../ByteQuest-Phase-1-Preview.html
 node tests/password-engine.cjs
 ```
@@ -92,7 +101,7 @@ Choose **ByteQuest menu → Computer Basics** for optional two-minute practice w
 
 In **Missions → Digital Essentials → Create a secure password**, students work on a fictional account in a simulated Edge window. Use made-up examples only. ByteQuest never asks for a current password or changes an account. **Show me** types an invented example on a separate screen. If students use help, their quick check changes the student and adds a practice word. The extra word is only for that exercise. Previously earned qualifications are preserved.
 
-The simulation uses [Kelvin Grove State College’s student IT guidance](https://kelvingrovesc.eq.edu.au/facilities/computers-and-technology/emails-software-and-it-information-for-students) for the 8-character minimum, three out of four character types and the last 13 passwords, plus [the school FAQ](https://kelvingrovesc.eq.edu.au/facilities/computers-and-technology/frequently-asked-questions) for common strings to avoid. Encourage 14 or more characters and all four types. The practice checker looks for three consecutive characters from a fictional name or username, a birth year or a day and month. The activity also flags repeated patterns and common letter and number sequences as practice safeguards. The school’s live system may apply different checks. The history rule is explained only.
+ByteQuest Academy is fictional. In line with [the Australian Signals Directorate’s guidance](https://www.cyber.gov.au/publication/personal-cyber-security-handbook/use-unique-and-strong-passwords-where-the-use-of-passkeys-is-unavailable), use a different, unpredictable passphrase of at least 15 characters for each account when passwords are used. Follow school rules for real accounts. Practise with made-up words only. The exercise checks for three unrelated words and flags recognisable details from a fictional profile, repeated patterns and common sequences. It cannot verify real-world uniqueness.
 
 Only progress is recorded. The app keeps entries in the two temporary inputs, blocks clipboard transfers and clears them on completion, close, restart or leaving the activity. It never stores or sends password text. The normal progress save does not include those entries.
 

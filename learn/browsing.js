@@ -543,10 +543,10 @@ const web = (() => {
       return `<div class="schoolWeb" data-course="${current().app}">${current().screen()}</div>`;
 
     if (key === "brief" && current()?.brief) {
-      const { title, filename } = current().brief;
+      const { title, filename, sentence } = current().brief;
       return `<div class="webArticle" style="--subject:#335991"><div class="webBanner">${icon("BookOpen", 19)} Year 7 · Word assignment</div><article><small>CLASS INSTRUCTIONS</small><h2>Edit a document</h2>
      <p>Use the Word window beside this page.</p><ol>
-     <li>Replace the existing text with <b>${esc(title)}</b>. Press Enter and add “${esc(current().brief.sentence)}”</li><li>Make only the title bold.</li><li>Save the changes to <b>${esc(filename)}</b>.</li></ol>
+     <li>Change the heading to <b>${esc(title)}</b>. Keep the original message “${esc(sentence)}”</li><li>Make only the heading bold.</li><li>Save the changes to <b>${esc(filename)}</b>.</li></ol>
      </article></div>`;
     }
     if (pages[key]) return article(key);

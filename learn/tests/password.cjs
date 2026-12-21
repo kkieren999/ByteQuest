@@ -100,40 +100,15 @@ const assert = require("node:assert/strict");
       await p.innerText("#pwWarning"),
       /Never enter a real password/,
     );
-    assert.match(await p.innerText(".pwHistory"), /13 passwords/);
+    assert.match(await p.innerText(".pwBrand"), /Fictional school/);
+    assert.match(await p.innerText(".pwHistory"), /unique, unpredictable/);
+    assert.match(await p.innerText(".pwHistory"), /school’s rules/);
+    assert.match(await p.innerText("#pwRules"), /At least 15 characters/);
+    assert.equal(await p.evaluate(() => {
+      const page = document.querySelector(".pwPage");
+      return page.scrollWidth <= page.clientWidth;
+    }), true);
     assert.equal(await p.evaluate(() => unlocked(8)), false);
-    // Try all four choices of three categories and all practice exclusions.
-    const checks = await p.evaluate(() => {
-      const passes = (s) =>
-        passwordChecks(s, s, practiceStudents[0]).checks.every(([ok]) => ok);
-      return [
-        "PlumPie5",
-        "PlumPie!",
-        "plumpie5!",
-        "PLUMPIE5!",
-        "Plum777",
-        "justletters",
-        "alllower",
-        "Plum Pie",
-        "mCheN47!!",
-        "Maya!Pie7",
-        "TreeCHEN58",
-        "Plum16042013!",
-        "Mch5!Tree",
-        "notPASSWORD4!",
-        "QwErTyUiOp9!",
-        "1234567890Ab",
-        "ABC123!!",
-        "Qwerty12!",
-      ].map(passes);
-    });
-    assert.deepEqual(checks, [
-      true,
-      true,
-      true,
-      true,
-      ...Array(14).fill(false),
-    ]);
     // No app requests should result from typing, checking or revealing text.
     await p.waitForLoadState("networkidle");
     p.on("request", (request) =>
@@ -142,8 +117,13 @@ const assert = require("node:assert/strict");
     await p.fill(first, "apple");
     assert.equal(await p.locator("#pwRules .missing").count(), 2);
     await click(submit);
-    assert.match(await p.innerText("#pwMessage"), /at least 8/i);
-    await p.fill(first, "MayaSoda7!");
+    assert.match(await p.innerText("#pwMessage"), /at least 15/i);
+    await fillBoth("Tuba7!ReefMang");
+    await click(submit);
+    assert.match(await p.innerText("#pwMessage"), /at least 15/i);
+    await fillBoth("torch lime kite");
+    assert.equal(await p.locator("#pwRules .missing").count(), 0);
+    await p.fill(first, "MayaSoda7!Orchid");
     assert.match(await p.innerText("#pwMessage"), /Remove Maya/);
     await p.fill(first, madeUp);
     await p.fill(confirm, madeUp.toLowerCase());
@@ -201,7 +181,7 @@ const assert = require("node:assert/strict");
     assert.equal(await p.inputValue(first), "");
     assert.match(await p.innerText("#lesson"), /kite/);
     await click("footer button:first-of-type");
-    assert.match(await p.innerText("#cue"), /8 characters/);
+    assert.match(await p.innerText("#cue"), /15 characters/);
     await fillBoth(other);
     await click(submit);
     await p.waitForFunction(() => r.variant === 2);

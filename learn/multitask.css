@@ -1,3 +1,19 @@
+#windowPractice {
+  background: var(--lavender);
+  padding: 0 14px;
+  border-radius: 12px;
+}
+#windowPractice[open] { padding-bottom: 14px; }
+#windowPractice summary {
+  padding: 12px 0;
+  color: var(--hover);
+  font-weight: 700;
+  cursor: pointer;
+}
+#windowPractice summary:focus-visible { outline: 3px solid var(--purple); }
+#windowPractice p { margin: 0; }
+#windowPractice button { background: var(--white); }
+#windowPractice button:hover { border-color: var(--purple); }
 /* Desktop overlays are confined to the simulated work area. */
 #wmLayer {
   position: absolute;

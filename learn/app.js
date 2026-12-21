@@ -54,6 +54,7 @@ const types = {
   pdf: ["PDF Document", "FileText", "#e43939"],
   txt: ["Text Document", "FileText", "#338aca"],
   jpg: ["JPG File", "Image", "#278bd5"],
+  png: ["PNG File", "Image", "#278bd5"],
 };
 const keys = (s) =>
   '<div class="keys">' +

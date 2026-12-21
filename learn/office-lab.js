@@ -495,15 +495,40 @@ const countWords = [
   "fifteen",
   "sixteen",
   "seventeen",
+  "eighteen",
+  "nineteen",
 ];
-function correctFinding(text, winner, n, previous = "") {
+// Totals can be larger than any one club's count. Accept words such as
+// "twenty-four" as well as digits without guessing a total from a winner.
+function voteNumber(n) {
+  if (n >= 100) return String(n);
+  const tens = [
+    "", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety",
+  ];
+  const words = n < 20
+    ? countWords[n]
+    : tens[Math.floor(n / 10)] + (n % 10 ? " " + countWords[n % 10] : "");
+  return "(?:" + n + "|" + words + ")";
+}
+function pollTotal(values) {
+  return values.reduce((sum, value) => sum + Number(value), 0);
+}
+function correctFinding(text, winner, n, previous = "", values = []) {
   // Check one claim and (for the detective) one earlier leader. Avoid
   // accepting a losing statement just because it mentions the right number.
+  if (/[-−]\d/.test(text)) return false;
   const statement = studyText(text)
     .replace(/[.!?,;:–—-]+/g, " ")
+    .replace(/\//g, " out of ")
     .trim()
     .replace(/\s+/g, " ");
-  const count = "(?:" + n + "|" + countWords[n] + ")";
+  const count = voteNumber(n);
+  const total = values.length
+    ? "|(?: votes?)? (?:out of|of|from) (?:(?:the|all) |(?:a |the )?total of )?" +
+      voteNumber(pollTotal(values)) + "(?: total)?(?: votes?)?"
+    : "";
+  const votes = count + "(?: votes?" + total + ")";
+  const score = "(?:" + votes + "|" + count + ")";
   const change = previous
     ? "(?:(?:before|originally|at first) )?" +
       previous +
@@ -512,15 +537,14 @@ function correctFinding(text, winner, n, previous = "") {
   const most = "(?:the )?most(?: votes)?(?: of (?:any|all|the) clubs?)?";
   const result = [
     "(?:won|wins|came first|led|(?:is|was) (?:the )?(?:winner|most popular(?: club)?|first)) (?:with |on |at )?" +
-      count +
-      "(?: votes?)?",
-    "(?:had|got|received) " + most + " (?:with |at )?" + count + "(?: votes?)?",
+      score,
+    "(?:had|got|received) " + most + " (?:with |at )?" + score,
     "(?:had|got|received|scored|earned) " +
-      count +
-      " votes?(?: (?:and won|which was )?" +
+      votes +
+      "(?: (?:and won|which was )?" +
       most +
       "| and won)?",
-    count + " votes?",
+    votes,
   ].join("|");
   const fact = winner + " (?:club )?(?:" + result + ")";
   return new RegExp(
@@ -529,10 +553,10 @@ function correctFinding(text, winner, n, previous = "") {
       "(?:" +
       fact +
       "|with " +
-      count +
-      " votes " +
+      votes +
+      " " +
       winner +
-      " won)$",
+      " (?:won|led))$",
     "i",
   ).test(statement);
 }
@@ -540,7 +564,7 @@ function correctFinding(text, winner, n, previous = "") {
 // This checks the structure of a short school message, not writing quality.
 // Match a request about the work or an explanation of why it's attached.
 // The sentence builder offers an equivalent route for unfamiliar phrasing.
-function messageProblem(body, integrated) {
+function messageProblem(body, integrated, result = {}) {
   const text = studyText(body).replace(/[’]/g, "'").replace(/\s+/g, " ");
   const greeting =
     /^(?:hello|dear|hi|hey|g'day|gday|greetings|good (?:morning|afternoon|evening)|morning|afternoon|evening)\b/;
@@ -548,7 +572,7 @@ function messageProblem(body, integrated) {
     return "Start with a greeting such as Hello or Good evening.";
   const words = text.match(/[a-z]+/g) || [];
   if (words.length < 6 || new Set(words.filter((w) => w.length > 1)).size < 4)
-    return "Use at least six words to greet the reader, describe the file and make a request.";
+    return "Use at least six words to greet the reader, name the file and explain why you’re sending it.";
   const topic = integrated
     ? "(?:slides?|presentation|powerpoint|survey results?|club results?|slideshow)"
     : "(?:report|draft|project|assignment|research|homework)";
@@ -569,7 +593,7 @@ function messageProblem(body, integrated) {
       doc,
   );
   const sends = new RegExp(
-    "\\b(?:(?:(?:i|we)(?:'ve| have)? (?:attached|included|sent|enclosed)|(?:i'm|i am|we're|we are) (?:sending|sharing|submitting)|here(?:'s| is| are)|please find) " +
+    "\\b(?:(?:(?:i|we)(?:'ve| have)? (?:attached|included|sent|enclosed)|(?:i'm|i am|we're|we are) (?:sending|sharing|submitting)|here(?:'s| is| are)|please find|(?:attached|enclosed) (?:is|are)) " +
       doc +
       "|" +
       doc +
@@ -581,12 +605,17 @@ function messageProblem(body, integrated) {
     !asks.test(text) &&
     !feedback.test(text) &&
     !(sends.test(text) && purpose.test(text))
-  )
+  ) {
+    // A possible request in a form we don't recognise needs confirmation.
+    // A message that only mentions an attachment still needs a purpose.
+    result.unconfirmed = purpose.test(text) ||
+      /\b(?:review|feedback|comments?|thoughts?|check|advice)\b/.test(text);
     return (
-      "Ask the reader to review your " +
+      "I couldn’t check the purpose. Ask the reader to review your " +
       item +
       " or explain why it’s attached. You can also choose Build message."
     );
+  }
   return "";
 }
 function buildMailMessage() {
@@ -648,12 +677,12 @@ function referenceProblem(w, s) {
       text: "Check the four-digit publication year beside Research team.",
     };
 }
-function emailProblem(w, s) {
+function emailProblem(w, s, result) {
   if (studyText(w.to) !== s.address)
     return "Check the To address, including everything after @.";
   if (studyText(w.subject) !== studyText(s.subject))
     return "The subject line needs to match the task.";
-  const issue = messageProblem(w.body, s.integrated);
+  const issue = messageProblem(w.body, s.integrated, result);
   if (issue) return issue;
   const f = file(w.attachId);
   if (
@@ -673,7 +702,15 @@ function emailProblem(w, s) {
     );
   return "";
 }
-function workshopProblem(s) {
+// The structured builders require the learner's own choices. When the issue
+// may just be phrasing, offer them without a mistake tone or an extra miss.
+function workshopCorrection(s) {
+  const result = {};
+  const message = workshopProblem(s, result);
+  if (result.unconfirmed) return correction("Confirm your wording", message, false);
+  return correction("Check your work", message);
+}
+function workshopProblem(s, result = {}) {
   const w = r.work;
   if (s.app === "excel") {
     const wrong = s.cells.find((c, j) => !voteMatches(w[c], s.values[j]));
@@ -697,13 +734,29 @@ function workshopProblem(s) {
     if (!s.stage) return "Add a second slide before you start the slide show.";
     if (s.detective && !studyText(w.finding).includes(studyText(s.previous)))
       return "Check the earlier votes above the chart. Which club led before the correction?";
-    return "Check the longest bar and its value. If your result is correct, use the sentence builder below the chart.";
+    const text = studyText(w.finding);
+    const total = text.match(
+      /(?:\b(?:of|from) |\/\s*)(?:(?:the|all) )?(\d+)\b/,
+    );
+    if (total && Number(total[1]) !== pollTotal(s.values))
+      return "Check the total votes by adding all three bars. You can leave out the total and give just the winner and their votes.";
+    const count = Math.max(...s.values);
+    const winner = s.labels[s.values.indexOf(count)];
+    if (
+      new RegExp("\\b" + winner + "\\b", "i").test(text) &&
+      new RegExp("\\b" + voteNumber(count) + "\\b").test(text) &&
+      !/\b(?:last|lost|least|fewest|not|never)\b/.test(text)
+    ) {
+      result.unconfirmed = true;
+      return "I couldn’t check that wording. Use the sentence builder below the chart to confirm the leader and vote count.";
+    }
+    return "Check the longest bar and its value. You can also use the sentence builder below the chart.";
   }
-  if (s.app === "email") return emailProblem(w, s);
+  if (s.app === "email") return emailProblem(w, s, result);
   if (s.app === "share")
     return w.recipient === s.school
-      ? "That permission changes what the recipient can do. Check whether they can edit."
-      : "Check who can access the link. Limit it to the named person or group.";
+      ? "Do they need to see updates, change the original, or keep a separate file? Match the access to their task."
+      : "Limit access to the named person or group.";
   return (
     {
       safety:

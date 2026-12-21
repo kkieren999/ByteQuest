@@ -53,6 +53,10 @@
   function play(task, done, fromMenu = false) {
     const book = progressBook();
     const entry = ((book.bridge ??= {})[task.id] ??= {});
+    // If the student tried another brief after help, keep that assignment
+    // until a new, independent resource check is actually needed.
+    if (task.id === "portal-file" && entry.variant == null)
+      entry.variant = book.bridge["portal-brief"]?.variant || 0;
     // Replaying never alters an earned result or pays out a second reward.
     const replay = !!entry.passed;
     const variant = entry.variant || 0;
@@ -156,6 +160,7 @@
     const intro = document.createElement("p");
     intro.textContent = "Practice opens as you reach each mission. You can replay completed tasks here.";
     el.append(intro);
+    windowPracticeMenu(el);
     for (const task of tasks) {
       const item = document.createElement("button");
       const passed = record(task)?.passed;

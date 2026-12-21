@@ -52,35 +52,52 @@ async function complete(p, course) {
       await click("#browser [title=Maximise]");
       await task("restore");
       await click('#browser [title="Restore down"]');
-      await task("resize");
-      await drag("#browser [data-edge=se]", (x, y) => [x - 80, y - 60]);
       await task("new");
       await click("#browser .webPlus");
       await click('#browser [data-link="forest"]');
-      await task("moveTab");
-      await drag(tab("reef"), (x, y, d) => [d.x + 32, y]);
       await task("closeTab");
       await click("#browser [data-page=library] .webClose");
-      await task("detach");
-      await drag(tab("reef"), (x, y) => [x + 70, y + 145]);
-      await task("research");
-      await p
-        .locator("#edgeOther [data-page=reef] .webSelect")
-        .click({ button: "right" });
-      await click('#menu [title="Move to other window"]');
       await task("notes");
       await click(word);
       await task("pair");
       await click(edge);
       await layout(0, "left", ["office"]);
-      await task("divider");
-      await drag("#wmDivider", (x, y) => [x - 70, y]);
       await task("transfer");
+      assert.equal(await p.evaluate(() => web.currentPage("browser")), "reef");
       await copy();
       await task("saveNotes");
       await p.keyboard.press("Control+s");
       await click("#office .sysControls .exit");
       await click("#browser .sysControls .exit");
+    } else if (course === "practice") {
+      const saved = await p.evaluate(() => JSON.stringify(progressBook()));
+      await click(".acMenu");
+      await click("dialog button:has-text('Skill practice')");
+      await click("#windowPractice summary");
+      const start = async id => {
+        await click(`.bqBridge[open] [data-window-practice="${id}"]`);
+        await task(id);
+        assert.equal(await p.innerText("footer .reset"), "Back to practice");
+      };
+      await start("resize");
+      await click("#taskHint");
+      await click("footer .reset");
+      await start("resize");
+      await drag("#browser [data-edge=se]", (x, y) => [x - 80, y - 60]);
+      await start("moveTab");
+      await drag(tab("reef"), (x, y, d) => [d.x + 32, y]);
+      await start("detach");
+      await drag(tab("reef"), (x, y) => [x + 70, y + 145]);
+      await start("research");
+      await p.locator("#edgeOther [data-page=reef] .webSelect").click({ button: "right" });
+      await click('#menu [title="Move to other window"]');
+      await start("divider");
+      await drag("#wmDivider", (x, y) => [x - 70, y]);
+      await p.waitForSelector(".bqBridge[open] #windowPractice[open]");
+      assert.match(await p.innerText("#windowPractice p"), /Well done/);
+      assert.equal(await p.evaluate(() => JSON.stringify(progressBook())), saved);
+      await p.keyboard.press("Escape");
+      return;
     } else if (course === 9) {
       await task("lost");
       await click(edge);
@@ -171,6 +188,16 @@ if (require.main === module)
       p.setDefaultTimeout(4200);
       p.setDefaultNavigationTimeout(30000);
       await p.goto(process.env.URL || "http://localhost:3000");
+      await require("./prerequisites.cjs")(p, 1);
+      assert.equal(await p.evaluate(() => courseSteps(1, "test").length), 13);
+      await p.evaluate(() => {
+        const b = progressBook();
+        b.runs["1test"] = { ...freshPC(1), i: 1, mode: "test", step: 1 };
+        b.last = "1test";
+        save();
+      });
+      await complete(p, "practice");
+      console.log("Five optional workspace drills preserve mission progress and XP");
       for (const i of [1, 9, 22]) {
         await require("./prerequisites.cjs")(p, i);
         await p.evaluate((i) => {

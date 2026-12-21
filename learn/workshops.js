@@ -78,7 +78,7 @@ function workshopSteps(
   const permission = example(
     test ? "Can view" : "Can edit",
     "Can edit",
-    "Can view",
+    "Send a copy",
   );
   const make = (
     title,
@@ -269,7 +269,7 @@ function workshopSteps(
     const findingOk = (w) =>
       titleOk(w) &&
       w.insertedChart &&
-      correctFinding(w.finding, winner, Math.max(...values), previous);
+      correctFinding(w.finding, winner, Math.max(...values), previous, values);
     const slide = (n) => deckUI(results[n]);
     make(
       "Build a presentation",
@@ -290,7 +290,7 @@ function workshopSteps(
       `Insert the chart from <b>${book}</b> in Documents. ` +
         (detective
           ? "Name the leader before the correction, then the new winner and votes. "
-          : "Write who won and how many votes they received. ") +
+          : "Name the winner and its vote count. You may include the total votes. ") +
         "Start the slide show.",
       `Compare the bars. Try “${finding}” then start Slide Show.`,
       () => slide(1),
@@ -449,6 +449,7 @@ function workshopSteps(
     <small>Practice message · Use made-up details. Nothing is sent outside this PC.</small></div>`;
     make(
       "Send a school email",
+      (integrated ? "" : "Now send a separate copy for the class records. ") +
       `Email <b>${address}</b> with subject <b>${subject}</b>. In six or more words, greet the reader, name the ${integrated ? "presentation" : "report"} and say why you’re sending it. Write your own or choose Build message. Attach <b>${file}</b> from ${integrated ? "Documents" : "OneDrive"}.`,
       "Check the address, subject, message and attachment. Choose Send.",
       mail,
@@ -466,14 +467,17 @@ function workshopSteps(
     Object.assign(results[0], { address, filename: file, place, subject });
   }
   if (app === "share") {
+    const purpose = {
+      "Can view": "They need to read the latest version as you update it, without changing it.",
+      "Can edit": "They need to revise the same live document with you.",
+      "Send a copy": "They need a separate file to keep as it is today, with no link to your live document.",
+    }[permission];
     make(
       "Choose who has access",
-      `Share <b>${report}</b> with the <b>${school}</b> only. Give them permission to <b>${permission.slice(4)}</b>.`,
-      "Select the named recipient, then set Can " +
-        permission.slice(4) +
-        " and click Share.",
+      `Share <b>${report}</b> with the <b>${school}</b> only. ${purpose} Choose the safest way to share.`,
+      "A view link lets people read updates. An edit link lets them make changes. A copy stays separate.",
       () =>
-        `<section class="wsSheet"><h3>Share “${report}”</h3><p><span id="accessSummary">Choose who will receive the link.</span></p>${[
+        `<section class="wsSheet"><h3>Share “${report}”</h3><p><span id="accessSummary">Choose who will receive the file or link.</span></p>${[
           [
             "recipient",
             "People",
@@ -488,14 +492,14 @@ function workshopSteps(
           [
             "permission",
             "Permission",
-            ["Choose access", "Can view", "Can edit"],
+            ["Choose access", "Can view", "Can edit", "Send a copy"],
           ],
         ]
           .map(
             ([k, t, opts]) =>
-              `<label>${t}<select id="ws-${k}" aria-label="${t}" data-field="${k}">${opts.map((v) => `<option ${r.work[k] === v ? "selected" : ""}>${v}</option>`).join("")}</select></label>`,
+              `<label>${t}<select id="ws-${k}" aria-label="${t}" data-field="${k}">${opts.map((v) => `<option value="${v}" ${r.work[k] === v ? "selected" : ""}>${v.startsWith("Can ") ? "Link · " : ""}${v}</option>`).join("")}</select></label>`,
           )
-          .join("")}${wsCommands(wsButton("share", "Share", true))}</section>`,
+          .join("")}${wsCommands(wsButton("share", "Confirm choice", true))}</section>`,
       { recipient: school, permission },
       "share",
       (w) => w.recipient === school && w.permission === permission,
@@ -868,7 +872,7 @@ function bindWorkshop(box, step) {
       !step.valid(w)
     ) {
       if (demo) throw Error("Invalid demonstration for " + step.title);
-      return correction("Check your work", workshopProblem(step));
+      return workshopCorrection(step);
     }
     step.onPass(w);
     (w.checks ??= {})[app + "-" + step.title] = true;

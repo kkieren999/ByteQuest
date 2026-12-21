@@ -85,27 +85,20 @@ function checkExample(run, steps) {
     };
   }
   if (original.word) {
-    const title = pick("Weather journal", "Ocean wildlife"),
-      filename = pick("Weather.docx", "Oceans.docx");
+    const task = wordTasks(true, variant, run)[n];
+    const { title, sentence } = task.brief;
     return {
-      ...wordTasks(true, title, filename)[n],
+      ...task,
       prepare(pc) {
-        Object.assign(
-          pc.files.find((f) => f.id === 0),
-          {
-            name: filename,
-            content: second
-              ? "How do sea animals live?"
-              : "How do clouds form?",
-          },
-        );
+        Object.assign(pc.files.find((f) => f.id === 0), noticeFile(task.brief));
+        delete pc.wordDraft;
         if (n)
           pc.wordDraft = {
-            text: title + "\n" + reportLine(title),
+            text: title + "\n" + sentence,
             rich:
               (n === 2 ? `<b>${title}</b>` : title) +
               "<div>" +
-              reportLine(title) +
+              esc(sentence) +
               "</div>",
             dirty: true,
           };
@@ -224,6 +217,7 @@ function checkExample(run, steps) {
       const dest = pick("Desktop", "OneDrive");
       return {
         ...moveTo([9], pick("desktop", "cloud"), dest),
+        worksheet,
         body: `Move <b>${worksheet}</b> into <b>${dest}</b>.`,
         prepare(pc) {
           pc.files.find((f) => f.id === 9).name = worksheet;

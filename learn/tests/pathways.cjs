@@ -120,9 +120,9 @@ const { chromium } = require("playwright"),
       await field("subject", subject);
       await field(
         "body",
-        "Good evening team, please review the attached " +
-          (name.endsWith("pptx") ? "presentation" : "report") +
-          " for our class.",
+        name.endsWith("pptx")
+          ? "Good evening team, please review the attached presentation for our class."
+          : "Good morning, attached is my report for feedback.",
       );
       await browse(
         "#mailAttach",
@@ -200,6 +200,7 @@ const { chromium } = require("playwright"),
     await launch(5);
     await download(9);
     await step(1);
+    assert.equal(await p.evaluate(() => file(9).name), "River report.docx");
     await key("Control+x");
     await go("docs");
     await key("Control+v");
@@ -224,10 +225,14 @@ const { chromium } = require("playwright"),
       "#pick-cloud",
       '[data-upload="92"]',
       "#confirmOpen",
-      "#handIn",
-      "#confirmReceipt",
     ])
       await click(selector);
+    await click('.attached + button:not(#handIn)');
+    await step(6);
+    await click("#handIn");
+    await click(".checkReceipt .checkAgain");
+    await step(7);
+    await click("#confirmReceipt");
     await passed(6);
     await launch(7);
     await doIt("safe");
@@ -275,19 +280,19 @@ const { chromium } = require("playwright"),
     await passed(9);
     await launch(10);
     assert.match(await p.innerText(".webArticle"), /Fieldwork.docx/);
+    assert.equal(await p.innerText("#observation"), "Class notice\nMeet at the lab at 9 am.");
     await wait("#wmDivider");
     await click("#observation");
-    await key("Control+a");
+    await key("Control+Home");
+    await key("Shift+End");
     await p.keyboard.type("Reef survey");
-    await key("Enter");
-    await p.keyboard.type("We spotted a turtle.");
     await step(1);
     await p.reload();
     await click(".acFeature .acPrimary");
     await step(1);
     assert.equal(
       await p.innerText("#observation"),
-      "Reef survey\nWe spotted a turtle.",
+      "Reef survey\nMeet at the lab at 9 am.",
     );
     await click("#observation");
     await key("Control+Home");
@@ -300,7 +305,7 @@ const { chromium } = require("playwright"),
     await spreadsheet([5, 12, 7]);
     await passed(11);
     await launch(12);
-    await slides("Music won with 12 votes");
+    await slides("Music led with 12 of the 24 votes.");
     await passed(12);
     await launch(13);
     await field("query", "coral");
@@ -311,6 +316,9 @@ const { chromium } = require("playwright"),
     await passed(13);
     await launch(14);
     await p.selectOption("#ws-recipient", "Year 7 team");
+    await p.selectOption("#ws-permission", "Can edit");
+    await doIt("share");
+    await step(0);
     await p.selectOption("#ws-permission", "Can view");
     await doIt("share");
     await email("Project update", "Report.docx");

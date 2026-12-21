@@ -214,7 +214,13 @@ const assert = require("node:assert/strict");
     await launch(10);
     await fieldReport();
     async function fieldReport() {
-      await p.fill("#observation", "Reef survey\nWe spotted a turtle.");
+      await p.fill("#observation", "Reef survey");
+      await click("#saveDoc");
+      await wrong(0, /original second line/);
+      await p.fill("#observation", "Reef survey\nMeet at the lab at 8 am.");
+      await click("#saveDoc");
+      await wrong(0, /original second line/);
+      await p.fill("#observation", "Reef survey\nMeet at the lab at 9 am.");
       await step(1);
       await press("Control+a");
       await press("Control+b");

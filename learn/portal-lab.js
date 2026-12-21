@@ -24,6 +24,8 @@
       edit: "Add the vote total", deadline: "Friday 22 May", time: "3 pm"
     }
   ];
+  // Only a fixed scenario number is carried into the simulated Edge download.
+  window.portalResource = variant => classes[variant === 1 || variant === 2 ? variant : 0];
   const safety = [
     ["A sign-in approval appears while you are reading a report.", "class photos", "a group chat"],
     ["A message asks for a second sign-in code while you are drawing.", "a contact list", "a game"],
@@ -108,8 +110,8 @@
     },
     {
       id: "portal-file",
-      title: "Download a resource",
-      goal: "Read the assessment instructions, then download the right resource in the simulation.",
+      title: "Choose a resource",
+      goal: "Read the brief and choose the right file. You’ll download it in Edge in the next step.",
       hint: "Match the file extension to the type of work the teacher wants.",
       demo: "Read the instructions. Open Resources and choose DOCX for an editable report, PNG for an image or XLSX for a workbook.",
       render(host, variant, answer) {
@@ -118,9 +120,9 @@
         const show = action("Resources", () => {
           show.remove();
           const buttons = order([data.file, ...data.other]).map(file =>
-            action("Download " + file, () => {
+            action("Choose " + file, () => {
               if (file !== data.file) return answer(false, "That file has a different format. Check what the brief asks you to edit.");
-              answer(true, file + " is the correct format for this simulated download.");
+              answer(true, "Correct format. Open Edge in the mission to download " + file + ".");
             })
           );
           buttons[0].focus();

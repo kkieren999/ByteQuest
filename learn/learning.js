@@ -593,7 +593,7 @@ function nextAction(s) {
         : i === 6
           ? "Check the PDF name and click Submit."
           : i === 7
-            ? "Match both the file ending and the submission status on your receipt."
+            ? "Match the full filename, including .pdf, and the submission status on your receipt."
             : "Click the download button beside " + resourceName(id) + ".",
     );
   }
