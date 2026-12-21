@@ -12,7 +12,7 @@ const assert = require("node:assert/strict");
     p.setDefaultNavigationTimeout(30000);
     await p.context().setOffline(true);
     await p.goto(pathToFileURL(process.env.PREVIEW || process.argv[2]).href);
-    assert.equal(await p.inputValue("#previewPick"),"17");
+    assert.equal(await p.inputValue("#previewPick"),"18");
     assert.equal(await p.inputValue("#previewSlide"),"0");
     assert.equal(await p.locator("#previewSlide option").count(),15);
     await p.click("#previewFull");
@@ -20,7 +20,8 @@ const assert = require("node:assert/strict");
     const original = await p.evaluate(() => localStorage.byteQuestClassroomPreview);
     assert.ok(original);
     for (const [id, selector, index] of [
-      [17,"#dc-variation",0], [19,"#dc-variation",6],
+      [18,"#project-case",0], [18,"#project-case",4], [22,"#project-case",0],
+      [9,"#project-case",6], [9,"#project-case",14], [17,"#dc-variation",0], [19,"#dc-variation",6],
       [12,"#pq-pick",0], [12,"#pq-pick",6], [12,"#pq-pick",8], [12,"#pq-pick",14],
       [11,"#xq-pick",0], [11,"#xq-pick",8], [11,"#xq-pick",14],
       [10,"#wq-pick",0], [10,"#wq-pick",8], [10,"#wq-pick",14],
@@ -32,7 +33,7 @@ const assert = require("node:assert/strict");
       assert.equal(await p.isVisible("#previewPart"),id===10);
       assert.equal(await p.isVisible("#previewSheet"),id===11);
       assert.equal(await p.isVisible("#previewSlide"),id===12);
-      const selectors = {17:"#previewCase",19:"#previewCase",10:"#previewPart",11:"#previewSheet",12:"#previewSlide"};
+      const selectors = {9:"#previewCase",18:"#previewCase",22:"#previewCase",17:"#previewCase",19:"#previewCase",10:"#previewPart",11:"#previewSheet",12:"#previewSlide"};
       if (index!=null) await p.selectOption(selectors[id],String(index));
       if (selector === "#outlookNew") await p.selectOption("#previewMail","inbox");
       await p.click("#previewSample");

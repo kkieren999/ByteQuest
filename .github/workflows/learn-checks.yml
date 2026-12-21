@@ -34,6 +34,8 @@ jobs:
           node tests/challenge-data.cjs
           node tests/challenge-writing.cjs
           node tests/challenge-model.cjs
+          node tests/archive-model.cjs
+          node tests/workflow-model.cjs
       - name: Check the classroom workflows in Chrome
         run: |
           npm install --ignore-scripts --no-save --no-package-lock playwright@1.56.1
@@ -51,11 +53,19 @@ jobs:
           }
           (run_suite pathways) &
           journey=$!
-          (run_suite preview; run_suite drive-studio; run_suite outlook-web; run_suite password) &
+          (run_suite preview; run_suite drive-studio; run_suite outlook-web; run_suite password; run_suite multitask) &
           lessons=$!
           export BQ_SCREENSHOTS="$RUNNER_TEMP/worksheets"
           mkdir -p "$BQ_SCREENSHOTS"
-          (run_suite challenges; unset BQ_SCREENSHOTS; STANDALONE=1 run_suite challenges) &
+          (
+            run_suite archive-rescue
+            run_suite workflow-desktop
+            run_suite challenges
+            unset BQ_SCREENSHOTS
+            STANDALONE=1 run_suite archive-rescue
+            STANDALONE=1 run_suite workflow-desktop
+            STANDALONE=1 run_suite challenges
+          ) &
           cases=$!
           run_suite ppt-studio
           run_suite excel-grid

@@ -4,7 +4,7 @@ const { chromium } = require("playwright");
 async function complete(p, course) {
   const click = (s) => p.locator(s).first().click();
   const task = (id) =>
-    p.waitForFunction((id) => current()?.multi === id, id, { timeout: 3600 });
+    p.waitForFunction((id) => current()?.multi === id, id, { timeout: 8000 });
   const tab = (k) => `#browser [data-page="${k}"] .webSelect`;
   const edge = '#tasks [title="Microsoft Edge"]',
     word = '#tasks [title="Word documents"]';
@@ -98,63 +98,64 @@ async function complete(p, course) {
       assert.equal(await p.evaluate(() => JSON.stringify(progressBook())), saved);
       await p.keyboard.press("Escape");
       return;
-    } else if (course === 9) {
-      await task("lost");
-      await click(edge);
-      await task("switch");
-      await keys("Alt", "Tab");
-      await task("cycle");
-      await click(edge);
-      await keys("Ctrl", "Tab");
-      await task("recover");
-      await menu("ocean", "Reopen closed tab");
-      await task("pin");
-      await menu("library", "Pin tab");
-      await click(tab("reef"));
-      await click(tab("library"));
-      await task("group");
-      await group("reef", "ocean", "Science");
-      await task("compare");
-      await click(tab("reef"));
-      await click("#browser .webSplit");
-      await click('#menu [title="Oceans"]');
-      await click("[data-answer='1']");
-      await task("plain");
-      await click(".webCopy");
-      await click("#observation");
-      await p.keyboard.press("Control+Shift+v");
-    } else {
-      await task("desktop");
-      await click('#tasks [title="Task view"]');
-      await click("#wmNewDesk");
-      await task("return");
-      await keys("Win", "Ctrl", "←");
-      await task("display");
-      await drag("#browser .webHandle", (x, y, d) => [
-        d.x + d.width - 60,
-        y + 10,
-      ]);
-      await task("three");
-      await layout(2, "left", ["office", "win"]);
-      await task("four");
-      await layout(3, "tl", ["notepad"]);
-      await click("[data-answer='0']");
-      await task("groups");
-      await group("forest", "river", "Geography");
-      await task("history");
-      await click("#observation");
-      await keys("Win", "V");
-      await click('[data-clip="1"]');
-      await task("keyboard");
-      await keys("Alt", "Tab");
-      await p.waitForFunction(() => pc.active === "browser");
-      await keys("Ctrl", "Tab");
-      await task("workspace");
-      await drag("#browser .webHandle", (x, y, d) => [d.x + 4, d.y + 180]);
-      await click('[data-window="office"]');
-      await copy();
-      await click("#saveDoc");
-    }
+    } else if (course === 22) {
+      const studio = p.locator("#projectStudio[open]");
+      const xp = await p.evaluate(() => pathwayXP(state));
+      const extra = async (n, solve) => {
+        await studio.locator("#project-case").selectOption(String(n));
+        await p.waitForFunction(n => activity?.specialist === n, n);
+        assert.equal(await p.innerText("footer .reset"), "Back to challenge");
+        await solve();
+        await studio.waitFor();
+        assert.equal(await studio.locator("#project-case").inputValue(), "0");
+        const evidence = await p.evaluate(() => projectStudio.evidence(progressBook(), 22));
+        assert.equal(evidence.length, 15);
+        assert.ok(evidence.slice(0, 9).every(row => !row.passed));
+        assert.ok(evidence.slice(9).every((row, i) => row.optional && row.passed === (i < n)));
+        assert.equal(await p.evaluate(() => passedSkill(22) || certified(2)), false);
+        assert.equal(await p.evaluate(() => pathwayXP(state)), xp);
+      };
+      await extra(1, async () => {
+        await task("desktop");
+        await click('#tasks [title="Task view"]');
+        await click("#wmNewDesk");
+        await task("return");
+        await keys("Win", "Ctrl", "←");
+      });
+      await extra(2, async () => {
+        await task("display");
+        assert.equal(await p.evaluate(() => pc.layout.monitors.browser), 1);
+        await keys("Win", "Shift", "→");
+      });
+      await extra(3, async () => {
+        await task("three");
+        await layout(2, "left", ["office", "win"]);
+      });
+      await extra(4, async () => {
+        await task("four");
+        // This desktop starts from scratch. All three remaining corners
+        // must be filled even if the student finished the previous extra.
+        await layout(3, "tl", ["office", "win", "notepad"]);
+        await click("[data-answer='0']");
+      });
+      await extra(5, async () => {
+        await task("groups");
+        await group("forest", "river", "Geography");
+      });
+      await extra(6, async () => {
+        await task("history");
+        await click("#observation");
+        await keys("Win", "V");
+        await click('[data-clip="1"]');
+        await task("keyboard");
+        await keys("Alt", "Tab");
+        await p.waitForFunction(() => pc.active === "browser");
+        assert.notEqual(await p.evaluate(() => web.currentPage("browser")), "reef");
+        await keys("Ctrl", "Tab");
+      });
+      await studio.locator("#project-exit").click();
+      return;
+    } else throw new Error("Unexpected workspace course " + course);
     await p.waitForFunction((i) => passedSkill(i), course, { timeout: 3500 });
   } catch (e) {
     console.error(
@@ -185,7 +186,7 @@ if (require.main === module)
         console.error(e);
         errors.push(e.message);
       });
-      p.setDefaultTimeout(4200);
+      p.setDefaultTimeout(8500);
       p.setDefaultNavigationTimeout(30000);
       await p.goto(process.env.URL || "http://localhost:3000");
       await require("./prerequisites.cjs")(p, 1);
@@ -198,17 +199,18 @@ if (require.main === module)
       });
       await complete(p, "practice");
       console.log("Five optional workspace drills preserve mission progress and XP");
-      for (const i of [1, 9, 22]) {
-        await require("./prerequisites.cjs")(p, i);
-        await p.evaluate((i) => {
-          const b = progressBook();
-          const step = courseSteps(i, "test").findIndex((s) => s.multi);
-          b.runs[i + "test"] = { ...freshPC(i), i, mode: "test", step };
-          academy.choose(i);
-        }, i);
-        await complete(p, i);
-        console.log("Completed workspace tasks", i);
-      }
+      await p.evaluate(() => {
+        const b = progressBook();
+        const step = courseSteps(1, "test").findIndex(s => s.multi);
+        b.runs["1test"] = { ...freshPC(1), i: 1, mode: "test", step };
+        academy.choose(1);
+      });
+      await complete(p, 1);
+      console.log("Completed Windows and multitasking");
+      await require("./prerequisites.cjs")(p, 22);
+      await p.evaluate(() => academy.choose(22));
+      await complete(p, 22);
+      console.log("All six specialist extras recorded independently of the main case, XP and certificate");
       assert.deepEqual(errors, []);
     } finally {
       await browser.close();

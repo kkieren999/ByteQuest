@@ -128,6 +128,7 @@ function journey(standalone) {
   // Exercise the real lesson constructors and gates right up to desktop rendering.
   run("startPC = session => { window.entered = session; }");
   run("driveStudio.open = i => window.entered = {i, steps:[1]}");
+  run("projectStudio.open = i => window.entered = {i,steps:projectStudio.cases(i)}");
   run("dataChallenge.open = i => window.entered = {i, steps:ChallengeModel.criteria[i]}");
   for (const id of [10,11,12])
     run("window[skillProgress.studios["+id+"]].open = () => window.entered = {i:" + id + ", steps:[1]}");
@@ -217,7 +218,7 @@ function schoolwork(standalone) {
   storage.clear();
   let session = boot(standalone);
   session.run(`const oldBook=progressBook();
-    for (const i of [3,4,5,6,10,11,12,17,19]) {
+    for (const i of [3,4,5,6,9,10,11,12,17,18,19,22]) {
       oldBook.passed[i] = true;
       oldBook.runs[i+'test'] = {...freshPC(i),i,mode:'test',step:2};
     }
@@ -227,8 +228,8 @@ function schoolwork(standalone) {
     oldBook.awards[0]=100;
     save();`);
   const reload = boot(standalone).run;
-  assert.equal(reload("courseCount()"),7);
-  assert.equal(reload("pathwayXP(state)"),900);
+  assert.equal(reload("courseCount()"),10);
+  assert.equal(reload("pathwayXP(state)"),1200);
   assert.equal(reload("progressBook().shelf[11][0].name"),"Clubs.xlsx");
   assert.equal(reload("progressBook().shelf[12][0].name"),"Clubs.pptx");
   assert.equal(reload("progressBook().pptStudio"),undefined);
@@ -239,7 +240,7 @@ function schoolwork(standalone) {
   assert.equal(reload("unlocked(3) || unlocked(6)"),false);
   reload("openProgressReport()");
   assert.match(appended.innerHTML,/Earlier credit/);
-  assert.match(appended.innerHTML,/6 of 17 core skills complete/);
+  assert.match(appended.innerHTML,/7 of 17 core skills complete/);
   for (let variant=0;variant<3;variant++) {
     storage.clear();
     const {run} = boot(standalone);
@@ -293,7 +294,7 @@ journey(path.join(learn,"Ctrl-Academy.html"));
 if (process.argv[2]) {
   const prior = JSON.stringify([...storage]);
   let session = boot(process.argv[2]);
-  assert.equal(appended.querySelector("#previewPick").value, "17");
+  assert.equal(appended.querySelector("#previewPick").value, "18");
   appended.querySelector("#previewPick").value="12";
   assert.equal(appended.querySelector("#previewSlide").value, "0");
   assert.equal(session.run("pptStudio.titles.length"),15);

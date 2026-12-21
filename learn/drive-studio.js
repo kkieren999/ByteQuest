@@ -4,7 +4,7 @@
   const subjects = ["Maths", "English", "Science", "Humanities", "Health and PE", "Technologies", "Arts"];
   const terms = [1, 2, 3, 4];
   const tasks = ["year", "subjects", "terms", "rename", "copy", "find", "sync"];
-  const names = { od: "OneDrive", year: "2026", down: "Downloads", docs: "Documents" };
+  const names = { od: "OneDrive", year: "2026", down: "Downloads", docs: "Documents", bin: "Recycle Bin" };
   const item = (name, subject, term, title = name) => ({
     name, subject, term, title, target: "s" + subject + "t" + term,
   });
@@ -668,5 +668,11 @@
       act(cmd);
     }
   }
-  window.driveStudio = { open };
+  // The archive and Windows projects use the same folder IDs and ordering
+  // as OneDrive. Their practice files cannot damage the learner’s originals.
+  function tree() {
+    const { folders, carry } = fresh(5);
+    return { subjects:[...subjects], folders, carry, label, path, up };
+  }
+  window.driveStudio = { open, tree };
 })();

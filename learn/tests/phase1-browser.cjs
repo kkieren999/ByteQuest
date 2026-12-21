@@ -57,6 +57,12 @@ const { chromium } = require("playwright");
     };
     const resume = async id => {
       await next();
+      if (id===9) {
+        await p.waitForSelector("#projectStudio[open]");
+        assert.equal(await p.inputValue("#project-case"),"2");
+        await p.click("#project-exit");
+        return;
+      }
       await p.waitForFunction(id => activity?.i === id, id);
       assert.equal(await modal.count(), 0);
       assert.equal(await p.evaluate(id => !!passedSkill(id), id), false);
@@ -126,13 +132,13 @@ const { chromium } = require("playwright");
     await resume(7);
 
     await open(9);
-    await task("access");
-    await submitChoices(["150%", "Dark"], "Apply to preview");
-    await next();
     await task("focus");
     await modal.getByLabel("Pause social notifications").check();
     await modal.getByLabel("Remind me to take a break afterwards").check();
     await submitChoices(["20"], "Start practice session");
+    await next();
+    await task("access");
+    await submitChoices(["150%", "Dark"], "Apply to preview");
     await resume(9);
 
     await open(13);

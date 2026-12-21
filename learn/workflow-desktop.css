@@ -1,0 +1,115 @@
+/* Windows workspace shared by Efficient workflows and Productivity power user. */
+#projectDesk .wd-machine {
+  --wd-accent:#10619e;
+  --wd-line:#d7dce3;
+  display:flex;flex-direction:column;min-width:0;min-height:0;width:100%;height:100%;
+  overflow:auto;background:#dbeafa url("assets/img0.jpg") center/cover;
+  font:14px/1.4 "Segoe UI",Arial,sans-serif;color:#192637;container-type:inline-size;
+}
+#projectDesk .wd-machine :is(button,input,select,textarea){
+  min-width:0;min-height:31px;font:inherit;color:inherit;letter-spacing:normal;text-transform:none;
+  border:1px solid transparent;border-radius:5px;padding:5px 8px;background:transparent;
+}
+#projectDesk .wd-machine :is(input,select,textarea) {background:white;border-color:#bfc9d6}
+#projectDesk .wd-machine :is(button,input,select,textarea):focus-visible{outline:2px solid #075eaf;outline-offset:-2px}
+#projectDesk .wd-machine button{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:normal;text-align:left}
+#projectDesk .wd-machine button:not(:disabled):hover {background:#e7f2fc;border-color:#bbd7f1}
+#projectDesk .wd-machine button[aria-pressed=true]{color:#074678;background:#d9ecff;border-color:#b4d8f9}
+#projectDesk .wd-machine button:disabled {opacity:.45}
+#projectDesk .wd-machine label{display:flex;align-items:center;gap:6px;min-width:0;color:#203245;
+  font:inherit;letter-spacing:normal;text-transform:none}
+#projectDesk .wd-machine img{display:block;flex:none;width:21px;height:21px;margin:0;object-fit:contain}
+#projectDesk .wd-machine svg{flex:none}
+#projectDesk .wd-machine :is(h3,p) {margin:0;color:inherit;font:inherit}
+#projectDesk .wd-machine :is(.wd-plan,.wd-bar,.wd-toolbar,.wd-tools,.wd-address,.wd-path,.wd-tabs,.wd-status,.wd-size,.wd-save,.wd-taskbar,.wd-taskbar span,.wd-plan strong){
+  display:flex;align-items:center;gap:8px;flex-shrink:0;
+}
+#projectDesk .wd-plan{padding:8px 12px;background:#e4f2ff;border-bottom:1px solid #bfd6e6}
+#projectDesk .wd-plan select{flex:1.3}
+#projectDesk .wd-plan #wd-plan{flex:.75}
+#projectDesk .wd-window{
+  flex:1;min-height:330px;display:flex;flex-direction:column;position:relative;
+  margin:8px 8px 0;overflow:auto;background:white;border:1px solid #a0adc2;
+  border-radius:9px 9px 0 0;box-shadow:0 4px 15px #16315826;
+}
+#projectDesk .wd-bar{padding:8px 14px;background:#e4e9f2}
+#projectDesk .wd-bar span{padding-left:10px;border-left:1px solid #74879b77;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#projectDesk .wd-toolbar,#projectDesk .wd-tools,#projectDesk .wd-save,#projectDesk .wd-size{
+  padding:7px 12px;border-bottom:1px solid var(--wd-line);background:#f9fafc;
+}
+#projectDesk .wd-search{flex:1;position:relative}
+#projectDesk .wd-search svg{position:absolute;left:9px;color:#5c6c80}
+#projectDesk #wd-query{width:100%;padding-left:34px}
+#projectDesk .wd-path,#projectDesk .wd-address{flex:1;min-width:0;white-space:nowrap;overflow:hidden;background:white;padding:5px 10px;border-radius:5px;border:1px solid var(--wd-line)}
+#projectDesk .wd-browser{display:grid;grid-template-columns:1.1fr 1fr;flex:1;min-height:0}
+#projectDesk #wd-list,#projectDesk .wd-preview{padding:12px;overflow:auto}
+#projectDesk .wd-columns,#projectDesk #wd-list button{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:6px;align-items:center;width:100%;padding:10px}
+#projectDesk .wd-columns{padding-block:5px;font-size:13px;color:#4d637e;border-bottom:1px solid var(--wd-line);margin-bottom:4px}
+#projectDesk #wd-list button span{display:flex;align-items:center;gap:9px;overflow-wrap:anywhere}
+#projectDesk #wd-list button span:last-child{font-size:12px;color:#50627b}
+#projectDesk #wd-list .wd-muted{margin:18px 10px;color:#526477}
+#projectDesk .wd-preview{background:#eef1f6;border-left:1px solid var(--wd-line);display:flex}
+#projectDesk .wd-empty{display:grid;justify-items:center;gap:6px;text-align:center;margin:auto;color:#516884;padding:15px}
+#projectDesk .wd-paper,#projectDesk .wd-sheet{
+  width:100%;max-width:550px;background:white;padding:clamp(19px,3.5cqw,44px);
+  border:1px solid #d2d8e0;box-shadow:0 2px 6px #0e22390c;overflow-wrap:anywhere;overflow:auto;
+}
+#projectDesk .wd-paper small{color:var(--wd-accent);font-size:13px;font-weight:600}
+#projectDesk .wd-machine :is(.wd-paper,.wd-notice) h3{font-size:clamp(18px,2.6cqw,28px);font-weight:650;line-height:1.2;letter-spacing:-.3px;margin:11px 0}
+#projectDesk .wd-machine :is(.wd-paper,.wd-notice) p{font-size:16px;line-height:1.55}
+#projectDesk .wd-machine :is(.wd-paper,.wd-notice) button{margin-top:18px;background:#edf5ff;color:#0b528b;border-color:#d5e9fa}
+#projectDesk .wd-tabs{padding:6px 9px 0;background:#dce3ec;gap:3px}
+#projectDesk .wd-tabs img{margin-right:6px}
+#projectDesk .wd-tabs button{flex:1;justify-content:flex-start;font-size:13px;padding:6px 9px;line-height:1.2;border-radius:7px 7px 0 0}
+#projectDesk .wd-tabs button[aria-pressed=true]{background:white;border-color:white;color:#152139;align-self:stretch}
+#projectDesk .wd-tabs small{display:block;margin-top:3px;color:#46438b;font-weight:bold;overflow-wrap:anywhere}
+#projectDesk .wd-address{border-radius:18px;background:#eef3f8;color:#465974;font-size:13px}
+#projectDesk .wd-pages{display:grid;grid-template-columns:1fr;flex:1;min-height:0;background:#edf3f5}
+#projectDesk .wd-pages:has(> :nth-child(2)){grid-template-columns:minmax(0,1fr) var(--wd-ratio)}
+#projectDesk .wd-notice{background:#fff;min-width:0;overflow:auto;overflow-wrap:anywhere}
+#projectDesk .wd-notice+article{border-left:5px solid #dbe5ef}
+#projectDesk .wd-notice>div{display:flex;align-items:center;gap:8px;padding:12px 18px;color:white;background:#0f526a;font-weight:600;flex-wrap:wrap}
+#projectDesk .wd-notice>div span{margin-left:auto;font-size:12px;letter-spacing:.2px;color:#dcf4ff}
+#projectDesk .wd-notice section{padding:clamp(10px,2.8cqw,32px)}
+#projectDesk .wd-notice section:before{content:"";display:block;background:#f0ab45;width:33px;height:4px}
+#projectDesk .wd-size{justify-content:space-between;border-top:1px solid var(--wd-line)}
+#projectDesk #wd-time{width:105px}
+#projectDesk #wd-width{width:120px;accent-color:var(--wd-accent);padding:1px}
+#projectDesk .wd-word{background:#195d9f;color:white}
+#projectDesk .wd-word span{border-left-color:#ffffff80}
+#projectDesk .wd-writing{display:flex;justify-content:center;flex:1;min-height:0;background:#e7ebf0;padding:12px;overflow:auto}
+#projectDesk .wd-sheet{display:flex;flex-direction:column;max-width:720px;min-height:138px}
+#projectDesk .wd-sheet label{font-size:13px;margin-bottom:9px;color:#5d6980}
+#projectDesk #wd-note{width:100%;flex:1;border:0;resize:none;padding:4px;font-size:17px;line-height:1.45}
+#projectDesk #wd-note.wd-styled{font-family:Georgia,serif;font-weight:bold;color:#643084;background:#fbf2ff}
+#projectDesk .wd-save{border-top:1px solid var(--wd-line)}
+#projectDesk .wd-save label{flex:1}
+#projectDesk .wd-save label:nth-child(2){flex:1.14}
+#projectDesk .wd-save :is(input,select){width:100%}
+#projectDesk #wd-save{background:#125b9a;color:white}
+#projectDesk #wd-save:hover{background:#10487e}
+#projectDesk .wd-popup{
+  position:absolute;right:12px;top:96px;z-index:4;display:grid;gap:4px;padding:13px;
+  width:min(330px,88%);max-height:calc(100% - 108px);overflow:auto;color:#22334b;background:white;
+  border-radius:10px;border:1px solid #cbd4e2;box-shadow:0 8px 36px #15234738;
+}
+#projectDesk .wd-popup strong{margin:2px 8px 6px}
+#projectDesk .wd-popup button{justify-content:flex-start;overflow-wrap:anywhere}
+#projectDesk .wd-status{
+  min-height:32px;margin:0 8px;padding:6px 12px;color:#243d56;background:#f6f9fc;
+  border:1px solid #a0adc2;border-top:none;font-size:13px;border-radius:0 0 8px 8px;
+}
+#projectDesk .wd-taskbar{justify-content:center;background:#e9f2fff5;gap:5px;padding:5px;margin-top:8px}
+#projectDesk .wd-taskbar span{padding-inline:8px}
+#projectDesk .wd-taskbar button{border-radius:6px;padding:7px 12px;font-size:13px}
+#projectDesk .wd-taskbar button[aria-pressed=true]{background:white;border-color:#bfcfe4;box-shadow:inset 0 -3px #1675c0}
+#projectDesk .wd-taskbar button img{width:24px;height:24px}
+@container (max-width:660px) {
+  #projectDesk .wd-tools .wd-address,#projectDesk .wd-toolbar .wd-path,#projectDesk .wd-taskbar span{display:none}
+  #projectDesk .wd-plan,#projectDesk .wd-tools,#projectDesk .wd-save,#projectDesk .wd-size,#projectDesk .wd-taskbar{flex-wrap:wrap;gap:3px}
+  #projectDesk .wd-save label{min-width:130px}
+  #projectDesk .wd-browser{display:block;overflow:auto}
+  #projectDesk .wd-machine .wd-plan strong{display:none}
+  #projectDesk .wd-machine .wd-tabs{overflow:auto}
+  #projectDesk .wd-machine .wd-tabs button{min-width:105px}
+}

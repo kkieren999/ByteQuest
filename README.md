@@ -8,6 +8,8 @@ Word, Excel and PowerPoint each include **nine core skills and six free extensio
 
 In the **Proficiency challenge** (17), students use fresh class votes to recommend a Wellbeing Day activity. They save a workbook, present the evidence and send the current slides to the year coordinator in simulated Outlook. In **Data detective** (19), an optional Mastery Challenge, students investigate a disputed sports result and explain whether the winning house changed. Each challenge offers six optional variations. Allow about 15 minutes for each main case.
 
+Allow about 10 minutes for **Efficient workflows** (9), where students recover an excursion notice and save the revised time. Two optional Mastery Challenges build on this work. In **Archive rescue** (18), students restore a field report and keep the earlier draft. In **Productivity power user** (21), they recover from an interruption and write a note using two sources on one screen. Allow about 12 minutes for each main case.
+
 The printable progress report shows which skills students completed independently and where they needed a fresh attempt. The [six-lesson pilot](docs/pilot-guide.md) includes a choice of classroom assessments to check whether students can apply those skills in Microsoft 365.
 
 Students organise downloads in OneDrive by school year, subject and term. They practise creating a strong passphrase, edit and export a document, and compose a message in an Outlook web simulation. These activities use fictional data and do not connect to a real Microsoft account.

@@ -18,7 +18,7 @@ Plan for **six 50-minute lessons**. These times are estimates. Use the remaining
 | Lesson | Focus | Suggested use of 50 minutes |
 | --- | --- | --- |
 | 1 | Baseline and setup, missions 1–4 | Allow 10 minutes for the baseline, then 34 for laptop controls, windows, keyboard and OneDrive. |
-| 2 | Organise and protect, missions 5–9 | Allow 24 minutes for downloads, safety, passphrases and the Essentials challenge. Spend about 13 minutes on efficient workflows. |
+| 2 | Organise and protect, missions 5–9 | Allow 24 minutes for downloads, safety, passphrases and the Essentials challenge. Spend about 10 minutes on efficient workflows. |
 | 3 | Write and calculate, missions 10–11 | Allow 20 minutes for Word and 15 to start Excel. Pause at a saved checkpoint. |
 | 4 | From data to slides, missions 11–12 | Allow 15 minutes to finish Excel and 25 minutes to use the corrected chart in a three-slide PowerPoint pitch. |
 | 5 | Check and communicate, missions 13–15 | Check sources, choose Outlook sharing permissions and assess suspicious messages. Ask students to justify their choices. |
@@ -34,13 +34,25 @@ If students need longer, move the follow-up and reflection to the end of the cor
 
 **PowerPoint.** Ask students to present the question, show the current chart and recommend a lunchtime club using its vote count. Have them compare the workbook versions and explain which one they used. A slide keeps a snapshot, so after a change students must refresh or reinsert the chart and check their recommendation. Run the show, fix one issue and save **Club pitch.pptx**.
 
-Returning learners without a saved survey can use the labelled sample. Earlier completions remain valid. Only unfinished checkpoints from the old versions of missions 17 and 19 restart.
+Returning learners without a saved survey can use the labelled sample. Earlier completions, XP and certificates carry over. Replaying a mission earns no duplicate XP. An unfinished task from an older version may restart with fresh files.
 
 Have students read the instructions and attempt the task. Let them use **Hint** or **Show me** when needed. A learner who used help should retry independently. If they remain stuck, model a similar example, then return control to the learner. Provide normal accessibility adjustments throughout.
 
+## Try the laptop tasks
+
+In the separate teacher preview, select a mission, choose a skill or case where available, then choose **Open sample mission**. Refresh to discard the example. In class, allow extra time for a fresh independent attempt after help. Each mission below has six free extras.
+
+| Mission | What to try | Ask the student |
+| --- | --- | --- |
+| 9 · Efficient workflows · 10 min | Find the excursion PDF, restore the closed notice and compare both times. Paste the revised time as plain text, then save and reopen the note. | How do you know which time to give your partner? |
+| 18 · Archive rescue · 12 min | Check the date and second observation, recover the field report and keep the draft. Sync both files in the requested OneDrive term folder and reopen the latest. | Why might a file called “Final” be the wrong one? |
+| 21 · Productivity power user · 12 min | Open the PDF and updated notice on one screen. Recover the interrupted tab. Save and reopen a note with the packing item, revised time and both source names. | Which source supports each detail? |
+
+Missions 18 and 21 are optional Mastery Challenges. Both use nine checks on the finished work. The archive uses a practice copy of the OneDrive folder layout. The laptop task accepts keyboard or pointer input and has no speed target. Virtual desktops, simulated displays and specialist window layouts are optional.
+
 ## Connected challenges
 
-Both challenges give students one brief and their own set of fictional files. Allow about 15 minutes for each main case, with extra time for retries. The nine checks look at the finished work together. After using help, students tackle a different dataset independently. To try a case yourself, open the separate teacher preview. It starts at mission 17. Choose mission 17 or 19, select a **Case** and choose **Open sample mission**. Refresh to discard the sample.
+Both challenges give students one brief and their own set of fictional files. Allow about 15 minutes for each main case, with extra time for retries. The nine checks look at the finished work together. After using help, students tackle a different dataset independently. In the teacher preview, choose mission 17 or 19 and select a **Case**.
 
 **17 · Proficiency challenge.** Ask, “Which Wellbeing Day activity would you recommend to the year coordinator, and what evidence supports it?” Students use the latest class counts in Excel and save the workbook in `OneDrive → 2026 → Health and PE → Term 3`. They put the current chart and a recommendation in a two-slide presentation, then send it through simulated Outlook. Ask them to show how the sent file matches the saved slides. No real file, link or email is shared.
 

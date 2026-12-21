@@ -33,7 +33,7 @@ const academy = (() => {
   const link = (id, ic, label) =>
     `<button ${page === id ? 'aria-current="page"' : ""} onclick="academy.home('${id}')">${icon(ic, 20)} ${label}</button>`;
   const addedPractice = (i) =>
-    [1, 9].includes(i) &&
+    i === 1 &&
     passedSkill(i) &&
     !progressBook().workspacePassed?.[i];
   const lessonTag = (i) => {
@@ -44,7 +44,7 @@ const academy = (() => {
       return studio.completed + " / 9 core";
     if ([4, 5].includes(i) && b.driveStudio?.[i] && !b.driveStudio[i].done)
       return "In progress";
-    if (b.challenges?.[i] && !passedSkill(i)) return "In progress";
+    if ((b.challenges?.[i] || b.projects?.[i]) && !passedSkill(i)) return "In progress";
     if (run?.review?.total) return checksLeft(run);
     if (run) return "In progress";
     if (passedSkill(i)) return icon("CheckCircle2", 16) + " Completed";
@@ -210,7 +210,7 @@ const academy = (() => {
         ? "You’ve completed the core missions. Try this optional challenge or revisit your progress report."
         : catalogue[i][3];
       action = button(
-        saved || studio || b.challenges?.[i] ? "Continue mission" : "Start next mission",
+        saved || studio || b.challenges?.[i] || b.projects?.[i] ? "Continue mission" : "Start next mission",
         `academy.choose(${i})`,
       );
     }
@@ -418,10 +418,11 @@ const academy = (() => {
     b.started = true;
     if (b.reveal === i) delete b.reveal;
     const studio = skillProgress.studios[i];
-    if (studio || [4, 5, 17, 19].includes(i)) {
+    if (studio || [4, 5, 9, 17, 18, 19, 22].includes(i)) {
       if (dialog.open) dialog.close();
       delete b.last;
       save();
+      if ([9,18,22].includes(i)) return projectStudio.open(i);
       if ([17,19].includes(i)) return dataChallenge.open(i);
       return studio ? window[studio].open() : window.driveStudio.open(i);
     }
@@ -461,7 +462,7 @@ const academy = (() => {
   };
   window.exitDriveStudio = () => home("skills", 0);
   function finish(studioId) {
-    const studio = [4, 5, 17, 19].includes(studioId) || !!skillProgress.studios[studioId];
+    const studio = [4, 5, 9, 17, 18, 19, 22].includes(studioId) || !!skillProgress.studios[studioId];
     const { i, k } = studio ? { i: studioId } : activity,
       b = progressBook(),
       t = trackOf(i),

@@ -252,7 +252,7 @@
   function focus(host, variant, answer) {
     const box = panel(host);
     const [task, minutes, tool] = [
-      ["Edit a science report", "20", "Word"],
+      ["Prepare an excursion note", "20", "Word"],
       ["Prepare a speech", "15", "PowerPoint"],
       ["Review sports results", "25", "Excel"],
     ][variant];

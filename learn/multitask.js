@@ -58,6 +58,7 @@ function startWindowPractice(id, variant = 0) {
 function leaveWindowPractice(done = false) {
   const step = current();
   if (demo || activity?.mode !== "practice") return;
+  if (activity.specialist) return projectStudio.endSpecialist(done);
   activity.finished = true;
   academy.home();
   openBridgeLibrary();
@@ -891,9 +892,10 @@ function prepareMulti(info, watch = false) {
       wm.place("office", opposite);
     }
     if (id === "keyboard") {
-      // Start just before the required tab, retaining both subject groups.
+      // A standalone clipboard exercise may only have one source open.
+      ensureEdge([a, b]);
       const pos = pc.tabs.findIndex((t) => web.page(t) === a);
-      pc.index = (pos + pc.tabs.length - 1) % pc.tabs.length;
+      pc.index = (pos + pc.tabs.length + (v === 1 ? 1 : -1)) % pc.tabs.length;
       renderEdge();
       showApp("browser");
       showApp("office");

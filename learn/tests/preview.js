@@ -61,14 +61,15 @@ const previewStorage = {
     add(menu,"Optional extensions", [9,10,11,12,13,14], i => (i-8) + ". " + tasks[i]);
     menu.value = "0";
   }
-  picker.value = "17";
+  picker.value = "18";
   const cases=pane.querySelector("#previewCase");
   picker.onchange = () => {
-    const names=ChallengeModel.variations[picker.value];
+    const selected=Number(picker.value);
+    const names=[9,18,22].includes(selected) ? projectStudio.cases(selected) : ChallengeModel.variations[selected];
     pane.querySelector("#previewCases").hidden=!names;
     if (names) {
       cases.replaceChildren(...names.map((name,i)=>new Option(
-        (i ? "Extra " + i : "Main case") + " · " + name,String(i))));
+        (selected===9 ? (i<9 ? "Skill "+(i+1) : "Extra "+(i-8)) : i ? "Extra " + i : "Main case") + " · " + name,String(i))));
       cases.value="0";
     }
     pane.querySelector("#previewSlides").hidden = picker.value !== "12";
@@ -85,6 +86,15 @@ const previewStorage = {
     if (!sample) return;
     const id = Number(picker.value);
     const b = progressBook();
+    if ([9,18,22].includes(id)) {
+      const choice=Number(cases.value||0);
+      const item=(b.projects??={})[id]={active:choice,credit:{}};
+      if (id===9) {
+        const prefix=choice>=9 ? 2 : choice;
+        for (let t=0;t<Math.min(2,prefix);t++) (b.bridge??={})[["focus","access"][t]]={passed:true};
+        for (let t=2;t<prefix;t++) item.credit[t]={retries:0};
+      }
+    }
     if ([17,19].includes(id)) (b.challenges??={})[id]={active:Number(cases.value)};
     for (const prev of skillOrder.slice(0, skillOrder.indexOf(id))) {
       b.passed[prev] = true;

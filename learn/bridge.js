@@ -3,7 +3,7 @@
   const lessons = [
     [2, "edit-shortcuts", "snip"],
     [7, "account-safety"],
-    [9, "access", "focus"],
+    [9, "focus", "access"],
     [13, "source-check"],
   ];
   const library = window.practicalTasks;
@@ -26,7 +26,7 @@
   function due(i) {
     const b = progressBook();
     // Existing saves can finish a mission in progress without losing work.
-    if (!unlocked(i) || passedSkill(i) || b.runs[i + "learn"] || b.runs[i + "test"]) return null;
+    if (!unlocked(i) || (passedSkill(i) && i !== 9) || b.runs[i + "learn"] || b.runs[i + "test"]) return null;
     return pending(i) || null;
   }
   window.nextBridgeTask = () => due(nextSkill());
@@ -87,6 +87,8 @@
     }
     find(".bridgeHint").onclick = () => help(task.hint);
     find(".bridgeSteps").onclick = () => help(task.demo);
+    if (task.i === 9 && !fromMenu)
+      find(".bridgeOverline").textContent = "Efficient workflows · Skill " + task.number + " of 9";
     if (assisted) advice.textContent = "Finish practising, then try a new example on your own.";
     function answer(ok, feedback) {
       if (finished || !el.open) return;
@@ -110,6 +112,7 @@
       if (assisted && !replay) {
         entry.needsCheck = false;
         entry.variant = variant === 1 ? 2 : 1;
+        entry.retries = (entry.retries || 0) + 1;
         save();
         message.textContent += " Now try a different example without help.";
       } else if (!replay) {
@@ -122,6 +125,7 @@
       const retry = assisted && !replay;
       next.textContent = retry ? "Try on my own" : fromMenu ? "Back to practice"
         : pending(task.i) ? "Next practice task" : "Start mission";
+      if (task.i === 9 && !retry && !fromMenu) next.textContent = pending(9) ? "Next skill" : "Continue to workspace";
       next.onclick = () => {
         if (!el.open) return;
         el.close();
@@ -144,6 +148,11 @@
     if (!task) return false;
     if (!document.querySelector(".bqBridge[open]")) play(task, done);
     return true;
+  };
+  // Revisit either of the two opening skills from the workspace menu.
+  window.revisitSetup = (index, done) => {
+    const task = tasks.filter(t => t.i === 9)[index];
+    if (task && record(task)?.passed && unlocked(9)) play(task,done);
   };
   window.openBridgeLibrary = function openLibrary() {
     const el = panel();

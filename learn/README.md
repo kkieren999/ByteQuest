@@ -23,10 +23,16 @@ The sequence contains 17 core missions and four optional Mastery Challenges. The
 Build a separate test copy from this directory using the following command.
 
 ```sh
-python3 build.py --preview ../../ByteQuest-Phase-2D-Teacher-Preview.html
+python3 build.py --preview ../../ByteQuest-Phase-2E-Teacher-Preview.html
 ```
 
-Open the generated file in a desktop browser. The teacher preview starts at mission 17. For missions 17 and 19, use **Case** to choose the main brief or any of six optional variations. Choose Word, Excel or PowerPoint to jump to a particular skill. Sample missions use temporary progress that clears on refresh. The student journey uses a separate preview save. Keep the preview and its shortcuts out of the published site.
+Open the generated file in a desktop browser. The preview starts at **18 · Archive rescue**. Use **Mission** to change activities and **Case** to select a particular skill or variation where available. Choose **Open sample mission**. Refresh to clear the sample and try another. The student journey uses a separate preview save. Keep the preview and its shortcuts out of the published site.
+
+| Mission in teacher preview | What to test |
+| --- | --- |
+| 9 · Efficient workflows | Compare both notices. Try the draft time first, then paste the revised time as plain text and reopen the saved note. |
+| 18 · Archive rescue | Check the date and second observation. Recover the correct report and keep the draft. Try **Sync conflict** and confirm both copies survive. |
+| 21 · Productivity power user | Open the two sources in either order. Recover the closed tab. Check that a note with an old time or a missing citation fails. Save and reopen a corrected note. |
 
 The following checks use Node without installing packages. The state checks use simulated DOM controls and cover both linked scripts and the standalone build. Passing these tests does not qualify layout or PDF output.
 
@@ -35,7 +41,9 @@ python3 build.py
 node tests/lab-scenarios.cjs
 node tests/marking.cjs
 node tests/password-rules.cjs
-node tests/phase1-state.cjs ../../ByteQuest-Phase-2D-Teacher-Preview.html
+node tests/phase1-state.cjs ../../ByteQuest-Phase-2E-Teacher-Preview.html
+node tests/archive-model.cjs
+node tests/workflow-model.cjs
 node tests/skill-progress.cjs
 node tests/excel-engine.cjs
 node tests/excel-tasks.cjs
@@ -51,6 +59,8 @@ node tests/password-engine.cjs
 With Playwright and Chromium installed, run `node tests/phase1-browser.cjs` against the local game on port 3000. Use `STANDALONE=1 node tests/phase1-browser.cjs` to exercise the normal offline build. Run `node tests/ppt-studio.cjs` for PowerPoint and `node tests/pathways.cjs` for the full journey.
 
 Before publishing, test missions 11 and 12 in the same browser profile. Insert the current chart, change the winning club in the completed Excel survey and save the workbook. Confirm the slide keeps its earlier figures until you refresh or reinsert the chart. Update the claim, run the show and save the deck. Check that a returning learner with Excel credit and no saved workbook can use the labelled sample. See the [release checklist](../docs/phase-1.md#release-checks) for the wider classroom checks.
+
+Run `node tests/archive-rescue.cjs` for mission 18 and `node tests/workflow-desktop.cjs` for missions 9 and 21. Repeat with `STANDALONE=1` to check the offline build.
 
 Run `node tests/challenges.cjs` and `STANDALONE=1 node tests/challenges.cjs` for the connected challenges. In mission 17, change and save the workbook after preparing the slides. Check that the earlier chart fails, then refresh it, revise the recommendation and save. Confirm that the earlier attachment fails until the student sends the current version. In mission 19, check that a slide-only correction fails when the score sheet and workbook disagree. Try a case where the winning house stays the same.
 
@@ -107,7 +117,7 @@ Choose **ByteQuest menu → Computer Basics** for optional two-minute practice w
 
 ### Connected challenges
 
-Allow about 15 minutes for each main case. Both challenges reuse the Excel and PowerPoint editors with their own files, separate from the club survey. Students work from one brief. Nine checks assess the finished work together. After using help, students complete a different dataset independently. Earlier completion credit stays in place. Only unfinished checkpoints from the older versions of missions 17 and 19 restart.
+Allow about 15 minutes for each main case. Both challenges reuse the Excel and PowerPoint editors with their own files, separate from the club survey. Students work from one brief. Nine checks assess the finished work together. After using help, students complete a different dataset independently.
 
 - **17 · Wellbeing Day.** Use the latest class counts and formulas to calculate votes. Save **Wellbeing.xlsx** in `OneDrive → 2026 → Health and PE → Term 3`. Add the saved chart to slide 1 of **Wellbeing.pptx** and support a recommendation with a vote count on slide 2. In Outlook, send the latest deck to the requested person with the agreed access. No email or link leaves the simulation.
 - **19 · House sports.** Record the original announcement before examining **House scores.xlsx**. Compare individual scores and formulas with the signed sheet. Check the grand total independently. If only the chart is old, keep the valid scores. Save **Results.pptx** with a current chart and a comparison of the two outcomes. This mission is optional for Digital Proficiency.
@@ -117,13 +127,14 @@ Each challenge offers six free variations. The [pilot guide](../docs/pilot-guide
 ## Windows and multitasking
 
 - **Digital Essentials → Windows & multitasking** starts with an interactive desktop guide. Students open a library page, manage tabs, snap Edge beside Word, copy a fact, save the document and close both windows. Moving a tab out and back and adjusting the divider are optional. Byte can restore accidentally closed tabs.
-- **Digital Proficiency → Efficient workflows** includes switching apps, recovering tabs, returning to a pinned page, grouping tabs by subject and comparing articles to answer a question. Students paste a visibly formatted fact into Word as plain text. Right-click a group label to change its name or colour.
-- **Mastery Challenges → Productivity power user** includes Task view, virtual desktops, two simulated displays, three- and four-window layouts, two tab groups, clipboard history, a keyboard round and an assignment challenge.
+- **9 · Efficient workflows** takes about 10 minutes. Focus and readability count towards the nine core skills. Students search for a PDF, switch apps, locate and restore tabs, compare notices, paste the revised time without formatting, then save and reopen the note. The six extras cover pinning, grouping and restoring tabs, clipboard history, split view resizing and keyboard switching.
+- **18 · Archive rescue** is an optional 12-minute case. The simulated archive uses the learner’s OneDrive folder structure or a sample tree. Find the correct field report, protect the draft, restore the missing copy, file both by subject and term, confirm sync and reopen the latest copy. Six extras cover another subject, a missing folder, misleading names, version history, a sync conflict and an interrupted move.
+- **21 · Productivity power user** is an optional 12-minute case on one laptop. Plan a class note, recover a closed tab, compare the notices and use **Cite source** or type both source names. Save and reopen the note with the revised time and packing item. Six extras cover virtual desktops, simulated displays, three- and four-window layouts, research tab groups and a keyboard challenge with clipboard history.
 - During a multitasking activity, the simulator keeps the open tabs, window positions and documents between related tasks. It saves a practice clipboard and the current workspace in this browser. New scenarios and quick checks set up their own examples. In Task view, use the pencil to rename a desktop or drag a window preview onto a different desktop.
 - **Practice PC** includes the same window and tab controls. Open a new Edge tab to find the simulated library. Drag a tab along its row to move it or down to make a second window. Hover over maximise for Snap Layouts or drag a title bar to an edge or corner. Drag the divider to resize both halves.
 - Use **On-screen keys** in a task or **Shortcuts** at the top for combinations reserved by the operating system or browser. Physical shortcuts work when the page receives them. The simulation cannot intercept every shortcut, even in full screen. It supports two Edge windows, up to six virtual desktops and a practice clipboard. The display exercise divides one browser area into two monitors.
 - In the multitasking exercises, choose the keys in the simulated keyboard. Modifier keys stay selected until you click them again or finish the shortcut. Hint reveals the combination and adds a quick check. Wrong combinations stay inside the simulator.
-- **Reset this task** restores just this exercise. Using **Hint** or **Show me** adds only the assisted task to the end, with a new example. Earlier passes and awards are kept. On an older completed Windows or workflows card, **Try new tasks** goes straight to the new exercises.
+- In missions 9, 18 and 21, **Hint** or **Show me** adds a fresh example to complete independently. Extras are optional and award no additional XP.
 
 ## Password practice
 
@@ -137,6 +148,7 @@ Double-click **Password Forge** on the **Practice PC** desktop (or select it and
 
 ## Saving work in class
 
+- Earlier completions, XP and certificates carry over. A report can show **Earlier credit** when an older save has no detailed checks. Replaying a completed mission does not award the same XP again. Unfinished exercises from retired versions may restart with new practice files.
 - Each browser profile has **one shared practice save**. Return to the same site in the same browser profile on the same device. Use individual school browser profiles on shared devices. Clearing site data, closing a private window or signing out of a temporary school profile can remove progress.
 - Module checkpoints, simulated files, Open lab work, XP, rewards and preferences save automatically to `localStorage` under `ctrlAcademyWeek`. The app reuses existing Guest practice saves. Students can start without an account or class code. Check school approvals before classroom use. There is no live teacher dashboard or cross-device sync. Previous encrypted accounts and remote records are separate and are neither imported nor erased.
 - **Progress saved** confirms a local save. If browser storage is blocked or full, the app warns you. Use one tab. File storage for a downloaded HTML copy varies by browser and is separate from the hosted site.
@@ -166,7 +178,7 @@ The technique on the lesson card is a suggestion. Use the toolbar, a context men
 
 ## Tests
 
-With the development server running, use `node tests/excel-studio.cjs` to check the Excel simulation. Run `node tests/preview.cjs ../../ByteQuest-Phase-2D-Teacher-Preview.html` to check the isolated teacher copy.
+With the development server running, use `node tests/excel-studio.cjs` to check the Excel simulation. Run `node tests/preview.cjs ../../ByteQuest-Phase-2E-Teacher-Preview.html` to check the isolated teacher copy.
 
 Run `node tests/unlocks.cjs` to check skill order across all three pathways, card reveals, sound, reduced motion and replays. Run `node tests/certificates.cjs` to exercise all three locked and earned certificate levels, live previews, PDF downloads and name privacy. Set `STANDALONE=1` to test the offline copy. Isolated lesson tests use `tests/prerequisites.cjs` to start with the required skills complete.
 

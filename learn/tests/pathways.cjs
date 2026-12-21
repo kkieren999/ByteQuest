@@ -53,7 +53,7 @@ const { chromium } = require("playwright"),
           ")",
       );
       await click(`.acModule[data-skill="${i}"]`);
-      if ([4,5,10,11,12,17,19].includes(i)) return;
+      if ([4,5,9,10,11,12,17,18,19,22].includes(i)) return;
       await wait("main");
       assert.equal(await p.locator("dialog[open]").count(), 0);
       await p.waitForFunction((i) => activity?.i === i, i);
@@ -167,16 +167,7 @@ const { chromium } = require("playwright"),
     await key("Escape");
     await verify(0);
     await launch(9);
-    await fill(".search input", "rain");
-    await click(row(6));
-    await step(1);
-    await p.dragAndDrop(row(6), 'nav [data-id="pics"]');
-    await step(2);
-    await multi(0, 3);
-    await key("Control+x");
-    await go("docs");
-    await key("Control+v");
-    await require("./multitask.cjs")(p, 9);
+    await require("./workflow-desktop.cjs").core(p,9);
     await passed(9);
     await launch(10);
     await require("./word-studio.cjs").core(p);
@@ -231,26 +222,7 @@ const { chromium } = require("playwright"),
       "Archive rescue",
     );
     await launch(18);
-    for (const name of ["English", "Science", "Maths"]) await make(name);
-    for (const [index, [j, dest]] of [
-      [2, 101],
-      [0, 102],
-      [1, 103],
-    ].entries()) {
-      await go("down");
-      await multi(j, j + 3, j + 6);
-      await key("Control+x");
-      await go("docs");
-      await open(dest);
-      await key("Control+v");
-      await step(4 + index);
-    }
-    await go("docs");
-    await open(102);
-    await click(row(0));
-    await key("Control+c");
-    await go("cloud");
-    await key("Control+v");
+    await require("./archive-rescue.cjs").core(p);
     await passed(18);
     await launch(19);
     await require("./challenges.cjs").core(p, 19);
@@ -266,7 +238,7 @@ const { chromium } = require("playwright"),
     await ai();
     await passed(20);
     await launch(22);
-    await require("./multitask.cjs")(p, 22);
+    await require("./workflow-desktop.cjs").core(p,22);
     await passed(22);
     assert.equal(await p.evaluate(() => courseCount()), 21);
     assert.equal(await p.evaluate(() => nextSkill()), -1);

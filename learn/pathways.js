@@ -47,8 +47,8 @@ const catalogue = [
   [
     "Efficient workflows",
     "Keyboard",
-    13,
-    "Set up an accessible workspace, plan a focus session and compare sources.",
+    10,
+    "Recover an excursion notice, compare the two times and save a clean note for a partner.",
   ],
   [
     "Microsoft Word",
@@ -101,8 +101,8 @@ const catalogue = [
   [
     "Archive rescue",
     "Files",
-    6,
-    "Organise three subjects and keep a separate backup.",
+    12,
+    "Restore a lost field report, protect the earlier draft and verify the synced copy in OneDrive.",
   ],
   [
     "Data detective",
@@ -125,8 +125,8 @@ const catalogue = [
   [
     "Productivity power user",
     "Monitor",
-    9,
-    "Set up desktops, two displays, Snap Layouts and a keyboard-only study session.",
+    12,
+    "Work on one laptop, recover from an interruption and save a note that cites two sources.",
   ],
 ];
 // Illustrations follow stable skill IDs even when the order of a pathway changes.
@@ -542,12 +542,14 @@ function rememberTaskStart() {
 function requestSkillHelp() {
   if (!activity || activity.mode === "diagnostic" || demo || !current()) return;
   r.helpStep = r.step;
+  if (activity.specialist) projectStudio.markHelp();
   if (activity.mode !== "practice") skillProgress.record(activity.i, r.step, "help");
   $("footer .helpNote").textContent = taskHelpNote();
   if (!$("#restoreTabs")) $("#feedback").textContent = "";
   save();
 }
 function taskHelpNote() {
+  if (activity.specialist) return projectStudio.specialistNote();
   if (activity.mode === "practice") return "Try it as often as you like. Use help any time.";
   if (r.helpStep === r.step)
     return "You’ll try a new example of this task on your own.";
@@ -627,7 +629,7 @@ function pathwayLesson() {
  <h2>${s.title}</h2><p>${body}</p>`;
   $("footer").innerHTML = `<small class="helpNote">${taskHelpNote()}</small><button id="taskHint" onmousedown="event.preventDefault()" onclick="hint(true)">${icon("Lightbulb")} Hint</button><button class="primary" onmousedown="event.preventDefault()" onclick="guide()">${icon("Play")} Show me</button><button class="reset" onclick="restart()">${checking ? "Restart this check" : "Restart this skill"}</button>`;
   if (optional) {
-    $("footer .reset").textContent = "Back to practice";
+    $("footer .reset").textContent = activity.specialist ? "Back to challenge" : "Back to practice";
     $("footer .reset").onclick = () => leaveWindowPractice();
   }
   if (s.multi) multiControls(s);

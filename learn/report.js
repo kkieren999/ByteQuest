@@ -5,6 +5,7 @@
   });
 
   function skillStatus(book, id) {
+    if ([9,18,22].includes(id) && window.projectStudio) return projectStudio.status(book,id);
     const run = book.runs[id + "test"] || book.runs[id + "learn"];
     const key = skillProgress.studios[id], studio = book[key], drive = book.driveStudio?.[id];
     if ([17,19].includes(id)) {
@@ -85,7 +86,7 @@
       const tasks = rows.filter(row => !row.optional);
       const extras = rows.filter(row => row.optional);
       const total = list => list.filter(row => row.passed).length + " of " + list.length;
-      const summary = total(tasks) + (extras.length ? " core · " + total(extras) + " optional" : " complete");
+      const summary = total(tasks) + (extras.length ? ([18,22].includes(id) ? " checks · " : " core · ") + total(extras) + " optional" : " complete");
       const pending = tasks.filter(row => !row.passed && (row.helped || row.retries)).length;
       const label = String(position + 1).padStart(2, "0") + " · " + catalogue[id][0];
       return `<section class="prEvidence">
