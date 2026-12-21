@@ -292,12 +292,6 @@ dialog .choice img {
 #desktop .sheet label {
   font-size: 15px;
 }
-#desktop .sheet:has(#confirmReceipt) label {
-  color: #007557;
-}
-#desktop .sheet:has(#handIn) label {
-  color: #935700;
-}
 @container (max-width:650px) {
   #win .line {
     min-width: 0;

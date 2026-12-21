@@ -1,4 +1,4 @@
-// Walk all 23 simulator missions in order through the student UI.
+// Walk all 21 simulator missions in order through the student UI.
 const { chromium } = require("playwright"),
   assert = require("node:assert/strict");
 (async () => {
@@ -53,6 +53,7 @@ const { chromium } = require("playwright"),
           ")",
       );
       await click(`.acModule[data-skill="${i}"]`);
+      if ([4,5,10].includes(i)) return;
       await wait("main");
       assert.equal(await p.locator("dialog[open]").count(), 0);
       await p.waitForFunction((i) => activity?.i === i, i);
@@ -116,6 +117,7 @@ const { chromium } = require("playwright"),
       await doIt("saveDeck");
     };
     const email = async (subject, name) => {
+      await click("#outlookNew");
       await field("to", "year7@school.example");
       await field("subject", subject);
       await field(
@@ -136,11 +138,6 @@ const { chromium } = require("playwright"),
       await click("#wifiList");
       await click("#chooseCampus");
       await click("#connectWifi");
-    };
-    const download = async (id) => {
-      await click('#tasks [title="Microsoft Edge"]');
-      await click("#getCells,#getTemplate");
-      await click('[data-show="' + id + '"]');
     };
     await p.goto(url);
     await require("./prerequisites.cjs")(p, 0);
@@ -167,73 +164,11 @@ const { chromium } = require("playwright"),
     await go("desktop");
     await key("Control+v");
     await passed(2);
-    await launch(3);
-    await make("Year 7");
-    await open(101);
-    await make("English");
-    await step(2);
-    await p.reload();
-    await click(".acFeature .acPrimary");
-    await step(2);
-    await go("down");
-    await click(row(2));
-    await key("F2");
-    await p.keyboard.type("English Review");
-    await key("Enter");
-    await step(3);
-    await key("Control+x");
-    await go("docs");
-    await open(101);
-    await open(102);
-    await key("Control+v");
-    await passed(3);
-    await launch(4);
-    assert.equal(await p.locator(row(2)).count(), 0);
-    await click(row(7));
-    await key("Control+c");
-    await go("cloud");
-    await key("Control+v");
-    await step(1);
-    await click(row(101));
-    await doIt("ready");
-    await passed(4);
-    await launch(5);
-    await download(9);
-    await step(1);
-    assert.equal(await p.evaluate(() => file(9).name), "River report.docx");
-    await key("Control+x");
-    await go("docs");
-    await key("Control+v");
-    await passed(5);
-    await launch(6);
-    await download(90);
-    await open(90);
-    for (const selector of ["#wordFile", "#saveAs", "#browseSave"])
-      await click(selector);
-    await fill("#saveName", "Reef Report");
-    await click("#pick-cloud");
-    await click("#confirmSave");
-    await fill("#observation", "Turtle");
-    await click("#saveDoc");
-    for (const selector of [
-      "#wordFile",
-      "#exportPDF",
-      "#createPDF",
-      "#confirmSave",
-      '#tasks [title="Microsoft Edge"]',
-      "#attach",
-      "#pick-cloud",
-      '[data-upload="92"]',
-      "#confirmOpen",
-    ])
-      await click(selector);
-    await click('.attached + button:not(#handIn)');
-    await step(6);
-    await click("#handIn");
-    await click(".checkReceipt .checkAgain");
-    await step(7);
-    await click("#confirmReceipt");
-    await passed(6);
+    for (const id of [4, 5]) {
+      await launch(id);
+      await require("./drive-studio.cjs").complete(p, id);
+      await passed(id);
+    }
     await launch(7);
     await doIt("safe");
     await go("bin");
@@ -241,6 +176,7 @@ const { chromium } = require("playwright"),
     await click("#restoreProp");
     await passed(7);
     await launch(21);
+    for (const id of ["#pwLessonDistinct", "#pwLessonFresh", "#pwLessonContinue"]) await click(id);
     for (const id of ["#pwNew", "#pwConfirm"])
       await fill(id, "Pencil!Moon3Swan");
     await click("#pwSubmit");
@@ -279,27 +215,7 @@ const { chromium } = require("playwright"),
     await require("./multitask.cjs")(p, 9);
     await passed(9);
     await launch(10);
-    assert.match(await p.innerText(".webArticle"), /Fieldwork.docx/);
-    assert.equal(await p.innerText("#observation"), "Class notice\nMeet at the lab at 9 am.");
-    await wait("#wmDivider");
-    await click("#observation");
-    await key("Control+Home");
-    await key("Shift+End");
-    await p.keyboard.type("Reef survey");
-    await step(1);
-    await p.reload();
-    await click(".acFeature .acPrimary");
-    await step(1);
-    assert.equal(
-      await p.innerText("#observation"),
-      "Reef survey\nMeet at the lab at 9 am.",
-    );
-    await click("#observation");
-    await key("Control+Home");
-    await key("Shift+End");
-    await key("Control+b");
-    await step(2);
-    await key("Control+s");
+    await require("./word-studio.cjs").core(p);
     await passed(10);
     await launch(11);
     await spreadsheet([5, 12, 7]);
@@ -392,7 +308,7 @@ const { chromium } = require("playwright"),
     await launch(22);
     await require("./multitask.cjs")(p, 22);
     await passed(22);
-    assert.equal(await p.evaluate(() => courseCount()), 23);
+    assert.equal(await p.evaluate(() => courseCount()), 21);
     assert.equal(await p.evaluate(() => nextSkill()), -1);
     await key("Escape");
     await verify(2);

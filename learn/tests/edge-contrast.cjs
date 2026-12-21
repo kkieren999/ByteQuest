@@ -1,5 +1,5 @@
 // Regression: the Edge new-tab tiles must never inherit white text from the
-// school portal's blue action buttons. Check both windows and split-screen.
+// other pages’ blue action buttons. Check both windows and split-screen.
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const path = require("node:path");
@@ -29,7 +29,7 @@ async function assertTiles(p, selector) {
       return { label: n.textContent.trim(), fg: s.color, bg: s.backgroundColor };
     })
   );
-  assert.ok(styles.length >= 11, "Expected all practice page links");
+  assert.ok(styles.length >= 10, "Expected all practice page links");
   for (const { label, fg, bg } of styles)
     assert.ok(contrast(fg, bg) >= 4.5, label + ": " + fg + " on " + bg);
   const first = tiles.first();

@@ -165,7 +165,7 @@ const rewardBook = (() => {
   ];
   add("Accessory", "pin", "Welcome star", null, null, () => skill(null));
   add("Accessory", "ninja", "Keyboard ninja", null, null, () => skill(2));
-  add("Sticker", "folder", "Golden folder", null, "#ffbc21", () => skill(3));
+  add("Sticker", "folder", "Golden folder", null, "#ffbc21", () => ["Pass OneDrive", passedSkill(4) || passedSkill(3)]);
   ["Bronze", "Silver", "Gold"].forEach((rank, i) => {
     const unlock = () => ["Complete " + tracks[i], certified(i)];
     const colour = ["#b36a39", "#7b89a0", "#e29405"][i];

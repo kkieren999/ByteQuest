@@ -186,7 +186,7 @@ function startMenu() {
       "edge",
       appNames[current()?.app]?.[1] === "edge"
         ? "workshopOpen(current())"
-        : "portal()",
+        : "openEdgeHome()",
     ],
     ["Word", "winWord", "wordApp()"],
     ...(current()?.app &&

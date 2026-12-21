@@ -409,153 +409,6 @@ function demoPlayer(session) {
     }
     await wait(650);
   }
-  async function demoAssignment(i) {
-    async function fill(field, value, suffix = "") {
-      await click(field, "Click where you want to type.", () => {});
-      const input = $(field);
-      let typed = "";
-      for (const ch of value) {
-        typed += ch;
-        if (input.matches("input")) {
-          input.value = typed + suffix;
-          input.setSelectionRange(typed.length, typed.length);
-        } else input.textContent = typed;
-        input.dispatchEvent(new Event("input"));
-        await show(
-          "Type " + value + (suffix ? " and keep the extension." : "."),
-          ch === " "
-            ? ["Space"]
-            : /[A-Z]/.test(ch)
-              ? ["Shift", ch]
-              : [ch.toUpperCase()],
-          150,
-        );
-      }
-    }
-    if (i === 0 || (i >= 5 && !pc.picker)) await showPortal();
-    if (i === 1) {
-      if (pc.active === "browser") await revealDownload(90);
-      else {
-        await explorer();
-        await navigate("down");
-        await clearFilter();
-      }
-      await click(
-        at(90),
-        `Open ${resourceName(90)}.`,
-        () => go(90),
-        "",
-        "Double-click",
-      );
-      return;
-    }
-    if (i >= 2 && i <= 4 && !pc.picker) {
-      if (pc.active !== "office")
-        await tap(wordTask, "Return to Word on the taskbar.");
-      const id = i === 2 ? 90 : 91;
-      if (pc.word?.id !== id) {
-        if (!$(".backstage")) await tap("#wordFile", "Open the File menu.");
-        if (!$("#recent" + id))
-          await tap(".backNav [onclick*=Home]", "Choose Home to see Recent.");
-        if ($("#recent" + id))
-          await tap("#recent" + id, "Open " + name(id) + " from Recent.");
-        else {
-          await explorer();
-          await navigate(parent(id));
-          await click(
-            at(id),
-            "Open " + name(id),
-            () => go(id),
-            "",
-            "Double-click",
-          );
-        }
-      }
-      if (i === 3 && $(".backstage"))
-        await tap(".backNav button", "Go back to your document.");
-    }
-    if (i === 0) {
-      await tap("#getTemplate", "Download the editable Word template.");
-      return show(
-        "The worksheet is in Downloads. Next we’ll find it.",
-        [],
-        900,
-      );
-    }
-    if (i === 3) {
-      if (pc.word.read) await tap(".wordEdit", "Switch to Editing.");
-      if (!validObservation(pc.word.text)) {
-        if (pc.word.text)
-          await show("Select the old observation first.", ["Ctrl", "A"]);
-        await fill("#observation", observationTarget());
-      }
-      return tap("#saveDoc", `Save your changes to ${name(91)}.`);
-    }
-    if (i === 2 || i === 4) {
-      const pdf = i === 4;
-      if (!pc.picker) {
-        if (!$(".backstage")) await tap("#wordFile", "Open Word’s File menu.");
-        if (pdf) {
-          if (!$("#createPDF"))
-            await tap("#exportPDF", "Choose Export to make a PDF.");
-          await tap("#createPDF", "Choose Create PDF/XPS.");
-        } else {
-          if (!$('#saveAs[aria-pressed="true"]') || !$("#browseSave"))
-            await tap("#saveAs", "Save As keeps the original blank.");
-          await tap("#browseSave", "Browse your school folders.");
-        }
-      }
-      if (pc.picker.place !== "cloud")
-        await tap("#pick-cloud", "Choose OneDrive – School.");
-      const ext = pdf ? "pdf" : "docx";
-      if ($("#saveType").value !== ext)
-        await click(
-          "#saveType",
-          "Choose the " + ext.toUpperCase() + " format.",
-          (el) => {
-            el.value = ext;
-            el.dispatchEvent(new Event("change"));
-          },
-        );
-      if (
-        $("#saveName")
-          .value.trim()
-          .replace(/\.(docx|pdf)$/i, "")
-          .toLowerCase() !== reportName().toLowerCase()
-      ) {
-        await show("Select the name, leaving the extension.", [], 650);
-        await fill("#saveName", reportName(), "." + ext);
-      }
-      await tap(
-        "#confirmSave",
-        pdf ? "Check the name and click Publish." : "Save your own copy.",
-      );
-      return;
-    }
-    if (i === 5) {
-      if (!pc.picker) await tap("#attach", "Click Attach file to browse.");
-      if (pc.picker.place !== "cloud")
-        await tap("#pick-cloud", "Open OneDrive – School.");
-      if (!$('[data-upload="92"]')) {
-        if ($("#pickSearch").value)
-          await click("#pickSearch", "Clear the search.", (el) => {
-            el.value = "";
-            el.dispatchEvent(new Event("input"));
-          });
-        if ($("#saveType").value === "docx")
-          await click("#saveType", "Choose All files.", (el) => {
-            el.value = "";
-            el.dispatchEvent(new Event("change"));
-          });
-      }
-      if (pc.picker.selected !== 92)
-        await tap('[data-upload="92"]', `Select ${reportName()}.pdf.`);
-      return tap("#confirmOpen", "Click Open to attach the PDF.");
-    }
-    if (i === 6) return tap("#handIn", "Check the attachment, then submit.");
-    if (i === 7)
-      return tap("#confirmReceipt", "Check that the receipt names your PDF.");
-  }
   const tap = (selector, text) => click(selector, text, (el) => el.click());
   async function explorer() {
     if (win.hidden || pc.active !== "win")
@@ -575,36 +428,9 @@ function demoPlayer(session) {
         "Clear",
       );
   }
-  async function browser() {
-    if (pc.active !== "browser") await tap(edgeTask, "Switch to Edge.");
-  }
-  async function showPortal() {
-    await browser();
-    if ($("#downloadPanel"))
-      await tap('#downloadPanel [title="Close downloads"]', "Close Downloads.");
-    if (!$(".siteBody"))
-      await tap(
-        ".pdfTools button:first-child,.edgeBlank button",
-        "Go back to the school portal.",
-      );
-  }
-  async function revealDownload(id) {
-    if (!$("#downloadPanel"))
-      await tap("#edgeDownloads", "Open Downloads in Edge.");
-    await tap(
-      '[data-show="' + id + '"]',
-      "Show in folder selects the downloaded file.",
-    );
-  }
   async function run(s) {
     await show("Watch first. Your own files will stay as they are.", [], 850);
-    const p = pc.picker;
-    const usable =
-      p &&
-      ((s.phase === 2 && p.kind === "save" && pc.word?.id === 90) ||
-        (s.phase === 4 && p.saving && pc.word?.id === 91) ||
-        (s.phase === 5 && p.kind === "attach"));
-    if (!$("#pcLayer").hidden && !usable)
+    if (!$("#pcLayer").hidden)
       await click(".sysCaption .exit", "Close this dialog first.", () =>
         dismissPC(false),
       );
@@ -623,22 +449,6 @@ function demoPlayer(session) {
     if (s.kind === "boot") {
       if (s.index === 1) await explorer();
       await click(s.focus, s.tip, toggleWin);
-      return;
-    }
-    if (s.kind === "assignment") return demoAssignment(s.phase);
-    if (s.kind === "download") {
-      if (!file(9)) {
-        await showPortal();
-        await tap("#getCells", `Download ${resourceName(9)}.`);
-      }
-      if (pc.active === "browser") await revealDownload(9);
-      else {
-        await explorer();
-        await navigate("down");
-        await clearFilter();
-        await mark([9]);
-      }
-      await aim(at(9), `${resourceName(9)} is selected in Downloads.`);
       return;
     }
     await explorer();

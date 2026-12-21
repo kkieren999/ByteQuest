@@ -28,10 +28,88 @@ const practiceStudents = [
   },
 ];
 
+// The lesson uses only public, invented examples. Its decisions live on the
+// current screen. Reopening the window in the same attempt keeps the lesson.
+const passwordLessonSeen = new WeakSet();
+const samplePhrase = "velvet otter lantern";
+const weekDays = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
+const weekdaySequences = weekDays.map((day, i) =>
+  day + weekDays[(i + 1) % 7] + weekDays[(i + 2) % 7]);
+const passwordLesson = [
+  {
+    title: "Which would be hardest to guess?",
+    intro: "Maya Chen needs a school passphrase. She was born in 2013. Choose the strongest of these practice examples.",
+    clue: "Length helps. Look for at least 15 characters and three words that don’t go together. Leave out Maya’s personal details.",
+    options: [
+      ["Names", "MayaChenSchool2013!", "Long enough, but a classmate might know Maya’s name, school and birth year. Leave out personal clues."],
+      ["Distinct", samplePhrase],
+      ["Sequence", "Monday Tuesday Wednesday", "This is long, but the days follow a familiar pattern. Look for words that are harder to predict."],
+    ],
+  },
+  {
+    title: "One phrase for two accounts?",
+    intro: "Maya already uses those words for a game. What should she do for school?",
+    result: "Those three unrelated words make a long phrase that’s harder to predict.",
+    clue: "If someone learns the game password, protect the school account with completely different words.",
+    options: [
+      ["Reuse", "Use the same phrase", "If the game password leaks, someone could also open Maya’s school account. Try another choice."],
+      ["Suffix", "Add a 1 to the end", "A small change is easy to predict if the original leaks. Choose entirely new words."],
+      ["Fresh", "Make a completely different phrase"],
+    ],
+  },
+  {
+    title: "Your turn to protect Maya",
+    result: "A different passphrase for each account limits the harm if one leaks.",
+    intro: "Picture three unrelated things, such as an object, a place and a sound. Invent your own words for this exercise.",
+    clue: "Choose Create a practice phrase, then type an invented example twice.",
+  },
+];
+
+function teachPassphrases(host, start) {
+  function draw(index) {
+    const { title, intro, options, result } = passwordLesson[index];
+    host.dataset.round = index;
+    host.innerHTML = `<div class="pwJourney" aria-label="Part ${index + 1} of 3">
+      ${["Spot clues", "Keep it unique", "Create"].map((label, i) =>
+        `<span class="${i <= index ? "active" : ""}"${i === index ? ' aria-current="step"' : ""}><b>${i < index ? "✓" : i + 1}</b> ${label}</span>`
+      ).join("")}
+    </div>
+    ${result ? `<p class="pwWin">${icon("CheckCircle2", 20)}${result}</p>` : ""}
+    <h2 tabindex="-1">${title}</h2>
+    <p>${intro}</p>
+    ${options
+      ? `<div class="pwPicks">${options.map(([id, text], i) =>
+          `<button type="button" id="pwLesson${id}"><b>${"ABC"[i]}</b>${text}</button>`
+        ).join("")}</div><p id="pwReason" role="status"></p>`
+      : `<ul class="pwRecap"><li>Use at least ${practicePhraseLength} characters. Spaces count between words.</li>
+          <li>Avoid personal clues and familiar sequences.</li>
+          <li>Keep real passwords private. Never use classroom examples for a real account.</li></ul>
+         <button type="button" id="pwLessonContinue">Create a practice phrase ${icon("ArrowRight", 17)}</button>`}`;
+    if (index && !demo) host.querySelector("h2").focus({ preventScroll: true });
+    host.closest(".pwPage").scrollTop = 0;
+    if (!options) {
+      $("#pwLessonContinue").onclick = start;
+      return;
+    }
+    for (const [id, , reason] of options) {
+      const button = $("#pwLesson" + id);
+      button.onclick = () => {
+        clearCue();
+        if (!reason) return draw(index + 1);
+        button.classList.add("pwTried");
+        const feedback = $("#pwReason");
+        feedback.textContent = reason;
+        feedback.scrollIntoView({ block: "nearest" });
+      };
+    }
+  }
+  draw(0);
+}
+
 function passwordStep(variant = 0) {
   const student = practiceStudents[variant];
   const { first, word, example } = student;
-  const objective = `Invent a new passphrase for ${first} with at least ${practicePhraseLength} characters. Combine three unrelated words${word ? `, including <b>${word}</b>` : ""}. Type it twice, then choose <b>Change password</b>.`;
+  const objective = `${word ? "" : "Help Maya choose safely. "}Invent a new passphrase for ${first} with at least ${practicePhraseLength} characters. Combine three unrelated words${word ? `, including <b>${word}</b>` : ""}. Type it twice, then choose <b>Change password</b>.`;
   return {
     kind: "skill",
     app: "password",
@@ -46,6 +124,11 @@ function passwordStep(variant = 0) {
     focus: () => passwordAdvice().target,
     ok: () => !!r.work.passwordDone,
     async show({ click, show }) {
+      if ($("#pwLessonDistinct")) {
+        await click("#pwLessonDistinct", "Choose unrelated words. Names and days of the week are predictable.", (el) => el.click());
+        await click("#pwLessonFresh", "Give each account its own passphrase.", (el) => el.click());
+        await click("#pwLessonContinue", "Now make a fresh example.", (el) => el.click());
+      }
       const typeDemo = async (selector, message) => {
         await click(selector, message, () => {});
         const field = $(selector);
@@ -95,7 +178,7 @@ function passwordStep(variant = 0) {
   };
 }
 
-function passwordChecks(value, confirm, student) {
+function passwordChecks(value, confirm, student, demonstration = false) {
   const { first, last, user, dob, word } = student;
   // Word boundaries are a teaching aid for this exercise. The simulation
   // cannot judge how closely words relate or check a student's real accounts.
@@ -116,6 +199,9 @@ function passwordChecks(value, confirm, student) {
     compact.includes((first + last).toLowerCase()) ||
     [first, last].some((part) => words.includes(part.toLowerCase()));
   const length = [...value.trim()].length;
+  const copied = !demonstration &&
+    [samplePhrase, ...practiceStudents.map(s => s.example)].some(text =>
+      compact.includes(text.toLowerCase().replace(/[^a-z0-9]/g, "")));
   const checks = [
     [
       length >= practicePhraseLength,
@@ -135,14 +221,20 @@ function passwordChecks(value, confirm, student) {
         : `Remove ${first}’s name or username. Choose words unrelated to the student.`,
     ],
     [
-      !/(password|12345|54321|qwerty|abcde|letmein)/.test(compact),
+      !/(password|12345|54321|qwerty|abcde|letmein)/.test(compact) &&
+        !weekdaySequences.some(sequence => compact.includes(sequence)),
       "No obvious sequences like QWERTY",
-      "Avoid familiar sequences such as 12345, ABCDE and QWERTY, and phrases like “password” or “let me in”.",
+      "Avoid familiar sequences such as consecutive days, 12345 or QWERTY, and phrases like “password” or “let me in”.",
     ],
     [
       !/(.)\1{3,}/iu.test(value) && !/^(.+)\1+$/iu.test(compact),
       "Avoid repeated patterns",
       "A repeated pattern is easy to guess. Try longer, unrelated words.",
+    ],
+    [
+      !copied,
+      "Your own invented phrase",
+      "That contains a classroom example. Invent a different phrase with three unrelated words.",
     ],
     ...(word
       ? [
@@ -169,6 +261,12 @@ function passwordAdvice() {
     return {
       target: studioTask,
       text: "Open the practice password window from the taskbar.",
+    };
+  const lesson = $("#pwLesson");
+  if (lesson && !lesson.hidden)
+    return {
+      target: lesson.dataset.round === "2" ? "#pwLessonContinue" : "#pwLesson .pwPicks",
+      text: passwordLesson[lesson.dataset.round].clue,
     };
   const missing = $("#pwRules [data-help]");
   return missing
@@ -214,7 +312,8 @@ function openPasswordPractice(step) {
     <div class="pwPage">
       <div class="pwBrand">${icon("ShieldCheck", 27)}ByteQuest Academy <span>Fictional school · Simulation</span></div>
       <div id="pwWarning">${icon("Info", 18)} Practice only. Never enter a real password.</div>
-      <div class="pwInner">
+      <section class="pwInner" id="pwLesson" hidden aria-label="Passphrase practice"></section>
+      <div class="pwInner" id="pwCreation">
         <h2>Change password</h2>
         <div class="pwProfile">Fictional student <b>${first} ${last}</b> · ${user} · Born ${dob}</div>
         <div class="pwColumns">
@@ -237,7 +336,21 @@ function openPasswordPractice(step) {
   showApp("studio");
   const firstBox = $("#pwNew"),
     secondBox = $("#pwConfirm"),
-    message = $("#pwMessage");
+    message = $("#pwMessage"),
+    lesson = $("#pwLesson"),
+    creation = $("#pwCreation");
+  if (!step.student.word && !passwordLessonSeen.has(step)) {
+    creation.hidden = true;
+    lesson.hidden = false;
+    teachPassphrases(lesson, () => {
+      clearCue();
+      if (!demo) passwordLessonSeen.add(step);
+      lesson.hidden = true;
+      lesson.replaceChildren();
+      creation.hidden = false;
+      if (!demo) firstBox.focus();
+    });
+  }
   const status = (valid, started) =>
     !started ? "pending" : valid ? "met" : "missing";
   function update() {
@@ -245,6 +358,7 @@ function openPasswordPractice(step) {
       firstBox.value,
       secondBox.value,
       step.student,
+      !!demo,
     );
     const typed = length > 0;
     const confirmed = !!secondBox.value;
@@ -280,6 +394,7 @@ function openPasswordPractice(step) {
     update();
   }
   function submit() {
+    if (!lesson.hidden) return;
     update();
     const missing = $("#pwRules [data-help]");
     if (missing) {

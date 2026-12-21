@@ -1,5 +1,5 @@
 // Practice controls only. Nothing here reads the real clipboard, captures the
-// screen, prints a document, changes system settings or saves learner input.
+// screen, changes system settings or saves learner input.
 (() => {
   function node(tag, text, cls) {
     const el = document.createElement(tag);
@@ -165,24 +165,33 @@
     }, true));
   }
 
-  function printPDF(host, variant, answer) {
+  function accountSafety(host, variant, answer) {
     const box = panel(host);
-    const [file, page, ext] = [
-      ["Habitat", "2", ".docx"],
-      ["Rainfall", "3", ".xlsx"],
-      ["Robotics", "1", ".pptx"],
+    const [message, file, distraction] = [
+      ["A sign-in approval appears while you are reading a report.", "Class photos", "a group chat"],
+      ["A message asks for a sign-in code while you are drawing.", "A contact list", "a game"],
+      ["A sign-in request arrives during a video lesson.", "Individual results", "a club chat"],
     ][variant];
-    const format = {".docx": "Word document", ".xlsx": "Excel workbook", ".pptx": "PowerPoint presentation"}[ext];
-    const pageName = variant === 2 ? "slide" : "page";
-    box.append(node("p", "Open the editable " + format + " and save only " + pageName + " " + page + " as a PDF."));
-    const source = choice(box, "Original file", [".pptx", ".pdf", ".xlsx", ".docx"].map(suffix => file + suffix));
-    const printer = choice(box, "Printer", ["Library printer", "Microsoft Print to PDF", "Office printer"]);
-    const pages = choice(box, variant === 2 ? "Slides" : "Pages", ["All", "1", "2", "3"]);
-    box.append(button("Print in simulation", () => {
-      if (source.value !== file + ext) return answer(false, "Check the extension of the editable " + format + ".");
-      if (printer.value !== "Microsoft Print to PDF") return answer(false, "Choose a destination that creates a PDF file.");
-      if (pages.value !== page) return answer(false, "Check which single " + pageName + " the teacher requested.");
-      answer(true, "You created " + file + ".pdf in practice with just the requested " + pageName + ".");
+    box.append(node("p", message + " You didn’t try to sign in. " + file +
+      " must stay private, and alerts from " + distraction + " keep interrupting you."));
+    function setting(label, options) {
+      // Students trying a new example need to read each option again.
+      return choice(box, label, options.slice(variant).concat(options.slice(0, variant)));
+    }
+    const login = setting("Multifactor sign-in", ["Approve now", "Reject and report", "Share the code"]);
+    const sharing = setting("File access", ["Anyone with a link", "Entire school", "Only intended recipients"]);
+    const footprint = setting("What if a public post is deleted?", ["Every copy disappears", "Screenshots can remain", "Only teachers can see it"]);
+    const alerts = setting("Social alerts", ["Pause while studying", "Show all", "Play every sound"]);
+    box.append(button("Apply settings", () => {
+      if (login.value !== "Reject and report")
+        return answer(false, "You didn’t start this sign-in. Keep codes private and tell a teacher or school IT.");
+      if (sharing.value !== "Only intended recipients")
+        return answer(false, "Check who needs to see the personal information.");
+      if (footprint.value !== "Screenshots can remain")
+        return answer(false, "Think about what someone could save before a post is removed.");
+      if (alerts.value !== "Pause while studying")
+        return answer(false, "Which setting protects your study time?");
+      answer(true, "You protected the account, restricted sharing and limited distractions.");
     }, true));
   }
 
@@ -285,11 +294,11 @@
       render: snip,
     },
     {
-      id: "print-pdf", title: "Print to PDF",
-      goal: "Choose the right editable file, output and page range to create a PDF in the simulator.",
-      hint: "Word uses .docx, Excel uses .xlsx and PowerPoint uses .pptx.",
-      demo: "Match the extension to the app. Choose Microsoft Print to PDF, pick the single page or slide requested and print in the simulation.",
-      render: printPDF,
+      id: "account-safety", title: "Manage sign-ins and interruptions",
+      goal: "Protect your account and personal information, then limit distractions while studying.",
+      hint: "Only approve sign-ins you started. Keep private details within their intended audience and silence interruptions.",
+      demo: "Reject and report the unexpected multifactor request. Keep private files restricted. Remember that screenshots can outlast a deleted post. Pause distracting alerts during study time.",
+      render: accountSafety,
     },
     {
       id: "access", title: "Make text easier to read",

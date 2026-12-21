@@ -61,17 +61,6 @@ const assert = require("node:assert/strict");
     await key("Control+z");
     assert.equal(await p.evaluate(() => file(5).p), "down");
     await click("#backHome");
-    await require("./prerequisites.cjs")(p, 3);
-    await click(".acNav button:has-text('Missions')");
-    await click('[data-skill="3"]');
-    await right(".files");
-    await click('#menu [title="New folder"]');
-    await type("Year 7");
-    await step(1);
-    await p.dblclick(row(101));
-    await key("Control+Shift+n");
-    await type("English");
-    await step(2);
     assert.deepEqual(errors, []);
     console.log("Alternative Windows methods passed");
   } finally {

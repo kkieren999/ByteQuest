@@ -95,6 +95,7 @@ const practice = (() => {
       if (last !== null) {
         try {
           const stored = JSON.parse(last);
+          migrateStudios(stored?.pathways);
           validateState(stored);
           if (!stored.windowTasks) {
             migrateWindowTasks(stored.pathways);
@@ -279,6 +280,29 @@ const practice = (() => {
       }
     }
   }
+  function migrateStudios(book) {
+    if (!book || typeof book !== "object") return;
+    // Obsolete simulated PCs cannot be resumed inside the replacement studios.
+    // Keep old passes, XP, certificates and files. Only retire their checkpoints.
+    for (const [key, run] of Object.entries(book.runs || {})) {
+      if (![3, 4, 5, 6, 10].includes(run?.i)) continue;
+      delete book.runs[key];
+      if (book.last === key) delete book.last;
+    }
+    if ([3, 6].includes(book.reveal)) delete book.reveal;
+    const tasks = book.bridge;
+    if (tasks && typeof tasks === "object") {
+      if (tasks["portal-safety"]) tasks["account-safety"] ??= tasks["portal-safety"];
+      for (const id of ["portal-brief", "portal-file", "portal-calendar", "print-pdf", "portal-safety"])
+        delete tasks[id];
+    }
+    const word = book.wordStudio;
+    if (word && (!Number.isInteger(word.completed) || word.completed < 0 ||
+        word.completed > 9 || !Array.isArray(word.extensions) || word.extensions.length !== 6 ||
+        word.extensions.some(v => typeof v !== "boolean"))) delete book.wordStudio;
+    if (book.driveStudio && typeof book.driveStudio !== "object") delete book.driveStudio;
+  }
+
   function validateState(s) {
     const reject = () => {
       throw new Error("Invalid practice save");

@@ -71,6 +71,29 @@ const assert = require("node:assert/strict");
     await p.fill(first, val);
     await p.fill(confirm, val);
   }
+  async function lesson(checkFeedback = false) {
+    await p.waitForSelector("#pwLessonDistinct");
+    assert.ok(await p.isHidden(first));
+    if (checkFeedback) {
+      await click("#pwLessonNames");
+      assert.match(await p.innerText("#pwReason"), /personal clues/i);
+      await click("#pwLessonSequence");
+      assert.match(await p.innerText("#pwReason"), /familiar pattern/i);
+    }
+    await click("#pwLessonDistinct");
+    assert.match(await p.innerText("#pwLesson .pwWin"), /unrelated words/i);
+    if (checkFeedback) {
+      await click("#pwLessonReuse");
+      assert.match(await p.innerText("#pwReason"), /leaks/i);
+      await click("#pwLessonSuffix");
+      assert.match(await p.innerText("#pwReason"), /new words/i);
+    }
+    await click("#pwLessonFresh");
+    assert.match(await p.innerText(".pwRecap"), /at least 15 characters/i);
+    assert.equal(await p.evaluate(() => !!r.work.passwordDone), false);
+    await click("#pwLessonContinue");
+    await p.waitForSelector(first);
+  }
   async function demo() {
     await click("footer .primary");
     await p.waitForSelector("#playback");
@@ -86,9 +109,9 @@ const assert = require("node:assert/strict");
     await p.goto(process.env.URL || "http://localhost:3000/");
     const initialXP = await require("./prerequisites.cjs")(p, 21);
     await click(".acNav button:has-text('Missions')");
-    assert.equal(await p.locator(".acModule").count(), 10);
+    assert.equal(await p.locator(".acModule").count(), 8);
     await click('.acModule[data-skill="21"]');
-    await p.waitForSelector(first);
+    await lesson(true);
     assert.equal(
       await p
         .locator(".pwInputs [data-field],.pwInputs [name],.pwInputs form")
@@ -121,6 +144,9 @@ const assert = require("node:assert/strict");
     await fillBoth("Tuba7!ReefMang");
     await click(submit);
     assert.match(await p.innerText("#pwMessage"), /at least 15/i);
+    await fillBoth("velvet otter lantern");
+    await click(submit);
+    assert.match(await p.innerText("#pwMessage"), /classroom example/);
     await fillBoth("torch lime kite");
     assert.equal(await p.locator("#pwRules .missing").count(), 0);
     await p.fill(first, "MayaSoda7!Orchid");
@@ -155,6 +181,7 @@ const assert = require("node:assert/strict");
     await fillBoth(madeUp);
     await click("footer .reset");
     await click("dialog .primary");
+    await lesson();
     assert.equal(await p.inputValue(first), "");
     await p.fill(first, madeUp);
     await demo();
@@ -237,7 +264,7 @@ const assert = require("node:assert/strict");
     await privacy();
     assert.deepEqual(errors, []);
     console.log(
-      "Password rules, privacy, Show Me, quick checks, awards and Mastery link passed.",
+      "Passphrase lesson, rules, privacy, Show Me, quick checks, awards and Mastery link passed.",
     );
   } finally {
     await browser.close();

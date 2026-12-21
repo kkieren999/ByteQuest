@@ -4,13 +4,17 @@ A free Windows 11 and Microsoft 365 learning simulator for Australian schools. U
 
 Run `python3 build.py` from this directory to generate a standalone copy named `Ctrl-Academy.html`. Regenerate it after any source change. Browser file storage behaves differently from hosted storage.
 
-## Phase 1.5B
+## Curriculum preview
 
-The 23 mission IDs, storage key and sequential progression are unchanged. Windows & multitasking now has 13 required tasks. Once it unlocks, open the ByteQuest menu, choose **Skill practice** and expand **Optional windows and tabs** to practise the other five without affecting progress. Older saves resume at the next required task.
+The sequence contains 17 core missions and four optional Mastery Challenges. The mission numbers on screen reflect the learning order. The underlying IDs for continuing missions stay stable for saved progress.
 
-The portal now carries the chosen file into Edge. Students keep a Word copy, submit the final PDF and match its full name and status. The Word notice exercise preserves body text. PowerPoint accepts checked poll totals and email accepts additional ways of giving a purpose. Sharing prompts ask learners to choose the least access needed for the scenario.
+- **OneDrive and Downloads.** Students create folders, name, move and find files, keep a copy and check sync status. Organise OneDrive by year, then subject, then term. For example, use `OneDrive → 2026 → English → Term 3`. Every subject gets all four terms. Downloads asks students to file new material in the appropriate folder.
+- **Microsoft Word.** Nine core skills cover editing, fonts, text emphasis, alignment, headings, lists, images, proofreading and saving with a PDF export. Optional practice covers spacing, tables, headers and footers with page numbers, breaks and margins, a table of contents, and comments and tracked changes.
+- **Email & sharing.** Learners select the access a recipient needs and practise composing a message with an attachment in a simulation of Outlook on the web. No real email is sent.
+- **Create a secure password.** Learn how length, unpredictability and unique passphrases protect accounts. Practise with invented examples.
+- **Windows & multitasking.** Complete 13 required tasks. Once the mission unlocks, open the ByteQuest menu, choose **Skill practice** and expand **Optional windows and tabs** to try five extra tasks without changing progress.
 
-## Phase 1 review
+## Teacher preview and release checks
 
 Build a separate test copy from this directory using the following command.
 
@@ -27,7 +31,6 @@ python3 build.py
 node tests/lab-scenarios.cjs
 node tests/marking.cjs
 node tests/password-rules.cjs
-node tests/word-notice.cjs
 node tests/phase1-state.cjs ../ByteQuest-Phase-1-Preview.html
 node tests/password-engine.cjs
 ```
@@ -59,19 +62,19 @@ Run `node tests/rewards.cjs` with the development server running to exercise pur
 
 1. Choose **Start learning** and read the first instruction. Try the task before asking for a hint or demonstration. Help remains available.
 2. Complete the numbered missions in order. Future cards show a lock and the skill needed first. Completed skills stay open for practice. When students use **Hint** or **Show me**, a follow-up check asks them to complete the task independently. Earlier earned credits remain visible.
-3. Work through the ten integrated practice tasks when they appear. Examples include reading a portal announcement, choosing the right assignment resource, using feedback to plan a revision, snipping an area without private details, adjusting contrast, saving a PDF and checking an AI draft against a source.
+3. Complete six integrated practice tasks as they appear. Edit a heading, capture a safe screenshot, protect account information, adjust text size and contrast, plan a focus session and check an AI draft against a source.
 4. Return to **Home** to resume. **Sandbox** opens the separate Practice PC. In **Achievements**, review progress and earned certificates. All core skills and optional challenges are free.
 5. Open the progress report from the skills view or ByteQuest menu. Choose **Print or save as PDF**. An optional reflection appears in the printed copy and is discarded when the report closes. Keep identifying details out of reflections.
 
 | Learning sequence | What students do | Pilot plan |
 | --- | --- | --- |
-| Digital Essentials · 10 skills | Manage the laptop, switch windows, organise files, use a school portal, submit work, recover files and practise account safety. | Lessons 1–2 |
-| Digital Proficiency · 9 skills | Edit documents, work with data and charts, present findings, check sources, communicate safely and solve technical problems. | Lessons 3–4 |
-| Mastery Challenges · 4 optional challenges | Organise archives, correct a spreadsheet, check an AI claim and practise advanced multitasking. | Lessons 5–6 if needed |
+| Digital Essentials · 8 missions | Manage the laptop, switch windows, organise files in OneDrive, sort downloads, recover work and practise account safety. | Lessons 1–2 |
+| Digital Proficiency · 9 missions | Edit documents, work with data and charts, present findings, check sources, communicate safely and solve technical problems. | Lessons 3–4 |
+| Mastery Challenges · 4 optional challenges | Organise archives, correct a spreadsheet, check an AI claim and practise advanced multitasking. | After Proficiency |
 
-The core estimate of four 50-minute lessons needs classroom testing. Use the [pilot guide](../docs/pilot-guide.md) to observe independent transfer before and after practice. Reports reflect one browser profile. Use a fresh document outside the simulator for classroom evidence.
+Treat four 50-minute lessons as a trial window. Record the time students need, particularly for OneDrive and Word, and allow extra lessons if necessary. Use the [pilot guide](../docs/pilot-guide.md) to observe independent transfer before and after practice. Reports reflect one browser profile. Use a fresh document outside the simulator for classroom evidence.
 
-The Windows environment and school software are simulations. The spreadsheet, presentation, email, OneDrive, Wi-Fi and research activities offer the controls needed for those tasks. They do not connect to real apps or accounts. Use the supplied practice data. The school portal is generic.
+The Windows environment and school software are simulations. The activities offer the controls needed for practice. They do not connect to real apps or accounts. Use the supplied practice data.
 
 ## Starting on a shared PC
 
@@ -79,17 +82,17 @@ Choose **ByteQuest menu → Computer Basics** for optional two-minute practice w
 
 ## What counts as independent work
 
-- Byte gives feedback on an error, such as moving a file when the task asks for a copy. Only a requested **Hint** or **Show me** adds a quick check. A second mistake can highlight the relevant control.
-- Completed practice files stay on the simulated computer for later activities. Challenges and quick checks can supply their own examples. The OneDrive status, Wi-Fi connection, email and submission receipt are all simulated.
+- Byte gives feedback on an error, such as moving a file when the task asks for a copy. Using **Hint**, **Show steps** or **Show me** can lead to a fresh check. A second mistake can highlight the relevant control.
+- Some completed files carry over between activities. Challenges and quick checks can supply their own examples. The OneDrive status, Wi-Fi connection and email are simulated.
 - Office drafts appear in Documents on Save. Open the current project from Explorer to return to editing. Look for **Clubs.xlsx** during practice, **Challenge Clubs.xlsx** in Proficiency and **Corrected Clubs.xlsx** in Data detective. Selecting a calculated cell shows its result and the formula bar. F2 or double-click edits the formula.
-- In Word, students write two lines and make just the heading bold. In Excel, they can use the formula bar, AutoSum, absolute cell references or additions in a different order. They select labels and values before inserting a chart.
+- In Word, students work through nine core skills. The six free extensions are optional. In Excel, they can use the formula bar, AutoSum, absolute cell references or additions in a different order. They select labels and values before inserting a chart.
 - For the Proficiency challenge students save a workbook, insert its chart into a presentation, check both slides, save the deck and attach it to an Outlook draft. The finding must identify the winner and vote count. Entering a club and its vote count in the sentence builder updates the slide immediately. **From Beginning** starts at slide 1. **From Current Slide** starts at the selected slide. Outlook accepts a short request about the work or a message explaining the attachment. **Build message** lets students assemble a greeting, work type and request. The checks cover structure, recipient, subject and the attached file. They can miss valid wording or accept an awkward message. Read the message with the student to assess the quality of their writing.
 - Mastery lets students choose the order of their archive folders and sorting, correct a survey error and explain the change in the winning club, and check Glitch’s claim against a source. Productivity power user remains a separate optional challenge.
 
 ## Windows and multitasking
 
-- **Digital Essentials → Windows & multitasking** starts with an interactive desktop guide. Students open a library page, move a tab out and back, snap Edge beside Word, adjust the divider, copy a fact, save the document and close both windows. Byte can restore accidentally closed tabs.
-- **Digital Proficiency → Efficient workflows** includes switching apps, recovering tabs, returning to a pinned page, grouping tabs by subject and comparing articles to answer a question. Students paste a visibly formatted fact into Word as plain text. Right-click a group label to change its name or colour. The Word lesson keeps an assignment brief alongside the document on laptop-sized displays.
+- **Digital Essentials → Windows & multitasking** starts with an interactive desktop guide. Students open a library page, manage tabs, snap Edge beside Word, copy a fact, save the document and close both windows. Moving a tab out and back and adjusting the divider are optional. Byte can restore accidentally closed tabs.
+- **Digital Proficiency → Efficient workflows** includes switching apps, recovering tabs, returning to a pinned page, grouping tabs by subject and comparing articles to answer a question. Students paste a visibly formatted fact into Word as plain text. Right-click a group label to change its name or colour.
 - **Mastery Challenges → Productivity power user** includes Task view, virtual desktops, two simulated displays, three- and four-window layouts, two tab groups, clipboard history, a keyboard round and an assignment challenge.
 - During a multitasking activity, the simulator keeps the open tabs, window positions and documents between related tasks. It saves a practice clipboard and the current workspace in this browser. New scenarios and quick checks set up their own examples. In Task view, use the pencil to rename a desktop or drag a window preview onto a different desktop.
 - **Practice PC** includes the same window and tab controls. Open a new Edge tab to find the simulated library. Drag a tab along its row to move it or down to make a second window. Hover over maximise for Snap Layouts or drag a title bar to an edge or corner. Drag the divider to resize both halves.
@@ -101,7 +104,7 @@ Choose **ByteQuest menu → Computer Basics** for optional two-minute practice w
 
 In **Missions → Digital Essentials → Create a secure password**, students work on a fictional account in a simulated Edge window. Use made-up examples only. ByteQuest never asks for a current password or changes an account. **Show me** types an invented example on a separate screen. If students use help, their quick check changes the student and adds a practice word. The extra word is only for that exercise. Previously earned qualifications are preserved.
 
-ByteQuest Academy is fictional. In line with [the Australian Signals Directorate’s guidance](https://www.cyber.gov.au/publication/personal-cyber-security-handbook/use-unique-and-strong-passwords-where-the-use-of-passkeys-is-unavailable), use a different, unpredictable passphrase of at least 15 characters for each account when passwords are used. Follow school rules for real accounts. Practise with made-up words only. The exercise checks for three unrelated words and flags recognisable details from a fictional profile, repeated patterns and common sequences. It cannot verify real-world uniqueness.
+ByteQuest Academy is fictional. In line with [the Australian Signals Directorate’s guidance](https://www.cyber.gov.au/publication/personal-cyber-security-handbook/use-unique-and-strong-passwords-where-the-use-of-passkeys-is-unavailable), use a different, unpredictable passphrase of at least 15 characters for each account when passwords are used. Follow school rules for real accounts. Practise with made-up words only. The exercise asks students to choose three unrelated words, checks that the words differ and flags recognisable details from a fictional profile, repeated patterns and common sequences. It cannot verify real-world uniqueness.
 
 Only progress is recorded. The app keeps entries in the two temporary inputs, blocks clipboard transfers and clears them on completion, close, restart or leaving the activity. It never stores or sends password text. The normal progress save does not include those entries.
 
@@ -122,7 +125,7 @@ Byte guides students into full screen, out using **Esc** or the inward arrows, t
 
 On later visits the simulator requests full screen when a student first opens a skill or Practice PC. Press **Esc** or use **Exit full screen** in the header to leave it. The app stays windowed for the rest of that page visit unless the student uses the header button again. If school policy blocks full screen, practice continues in the current window.
 
-The virtual desktop uses simulated school files and submissions. The simulator cannot browse your real folders. Chrome and Edge can open a private window for Ctrl+Shift+N before a page gets a key event. Full screen does not guarantee interception. Teach New → Folder in the simulator. Word for Windows uses F12 for Save As and Ctrl+Shift+S for Apply Styles. F12 can open developer tools. Ctrl+T can open a real browser tab. Use the **+** button for a practice tab. For safe keyboard practice, open **Shortcuts**, choose a command for the current window, then click the highlighted keys. New folder, New tab, Save As, Save, Open, Print, Search and Downloads are available in the relevant windows. If another window opens, return to the original tab.
+The virtual desktop uses simulated school files and messages. The simulator cannot browse your real folders. Chrome and Edge can open a private window for Ctrl+Shift+N before a page gets a key event. Full screen does not guarantee interception. Teach New → Folder in the simulator. Word for Windows uses F12 for Save As and Ctrl+Shift+S for Apply Styles. F12 can open developer tools. Ctrl+T can open a real browser tab. Use the **+** button for a practice tab. For safe keyboard practice, open **Shortcuts**, choose a command for the current window, then click the highlighted keys. New folder, New tab, Save As, Save, Open, Print, Search and Downloads are available in the relevant windows. If another window opens, return to the original tab.
 
 During practice the key display lights up shortcut keys and clicks. It does not record keystrokes or display the ordinary letters typed in a document or filename. Toggle it in **Shortcuts**. Press Escape to leave Search, or use ↓ to select a search result. A New folder command received while searching applies to the current folder. In a skill Byte checks the destination and name. For free desktop practice, open **Practice PC**, right-click the desktop and choose **New folder**.
 
@@ -138,15 +141,15 @@ The technique on the lesson card is a suggestion. Use the toolbar, a context men
 
 ## Tests
 
-Run `node tests/unlocks.cjs` to check skill order across all three pathways, card reveals, sound, reduced motion and replays. Run `node tests/certificates.cjs` to exercise all three locked and earned certificate levels, live previews, PDF downloads and name privacy; set `STANDALONE=1` to test the offline copy. Isolated lesson tests use `tests/prerequisites.cjs` to start with the required skills complete.
+Run `node tests/unlocks.cjs` to check skill order across all three pathways, card reveals, sound, reduced motion and replays. Run `node tests/certificates.cjs` to exercise all three locked and earned certificate levels, live previews, PDF downloads and name privacy. Set `STANDALONE=1` to test the offline copy. Isolated lesson tests use `tests/prerequisites.cjs` to start with the required skills complete.
 
-Run `node tests/multitask.cjs` for all three multitasking sections, `node tests/workspace-recovery.cjs` for mistakes, alternative layouts, document repair and shortcut assessment, and `node tests/workspace-checks.cjs` for alternate tasks, demonstrations and resume. Run `node tests/password.cjs` to exercise the temporary inputs, rule feedback, demonstration, quick checks and optional game link. Run `node tests/pathways.cjs` for qualifications, PDF downloads and the three project challenges. Set `SMALL=1` for the 1024 × 640 laptop walkthrough. Use `node tests/classroom.cjs` to test incorrect answers, alternate formulas, file attachments, direct Wi-Fi recovery and coaching. Use `node tests/coaching.cjs` for demonstrations and the responsive dashboard. Run `node tests/rechecks.cjs` to verify the practice queue, a repeat PDF export and resuming a hand-in. Use `node tests/examples.cjs` to check changed folder names, file moves and spreadsheet ranges.
+Run `node tests/multitask.cjs` for all three multitasking sections, `node tests/workspace-recovery.cjs` for mistakes, alternative layouts, document repair and shortcut assessment, and `node tests/workspace-checks.cjs` for alternate tasks, demonstrations and resume. Run `node tests/password.cjs` to exercise the temporary inputs, rule feedback, demonstration, quick checks and optional game link. Run `node tests/pathways.cjs` for qualifications, PDF downloads and the three project challenges. Set `SMALL=1` for the 1024 × 640 laptop walkthrough. Use `node tests/classroom.cjs` to test incorrect answers, alternate formulas, file attachments, direct Wi-Fi recovery and coaching. Use `node tests/coaching.cjs` for demonstrations and the responsive dashboard. Run `node tests/drive-studio.cjs` for OneDrive and Downloads, `node tests/word-studio.cjs` for the nine core and six optional Word skills, and `node tests/outlook-web.cjs` for the simulated Outlook workflow.
 
 Install Playwright using `npm install --no-save playwright`, then `npx playwright install chromium`. Alternatively set `CHROMIUM` to a local Chromium executable. Use `URL` to specify a different server address.
 
 With the development server running, use `node tests/practice.cjs` to check browser saves, reset, settings, blocked storage and stale tabs. Use `node tests/journey.cjs` to check old bookmarks, saved rewards and the persistent Practice PC. Run `node tests/fullscreen.cjs` for the warm-up and managed browser restrictions.
 
-Run `node tests/controls.cjs` and `node tests/alternatives.cjs` for mouse menus, on-screen keys and keyboard controls. Automated browser input checks what the page does when it receives a shortcut. Check reserved keys separately on managed school devices. Run `node tests/windows.cjs` for document identity, window switching, file dialogs, conflict resolution and upload checks. Run `node tests/beginners.cjs` for the interactive tour and hand-in at 1024 × 640.
+Run `node tests/controls.cjs` and `node tests/alternatives.cjs` for mouse menus, on-screen keys and keyboard controls. Automated browser input checks what the page does when it receives a shortcut. Check reserved keys separately on managed school devices. Run `node tests/windows.cjs` for document identity, window switching, file dialogs, conflict resolution and upload checks. Check the interactive tour separately at 1024 × 640.
 
 ## Assets
 

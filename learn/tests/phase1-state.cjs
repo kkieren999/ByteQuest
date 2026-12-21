@@ -67,8 +67,8 @@ function journey(standalone) {
   assert.doesNotMatch(query("#hub").innerHTML, /Skill Scan/);
   assert.equal(run("canLaunch(0,'diagnostic')"), false);
   assert.equal(run("canLaunch(1,'test')"), false);
-  assert.equal(run("skillOrder.length"), 23);
-  assert.equal(run("bridgeTasks.length"), 10);
+  assert.equal(run("skillOrder.length"), 21);
+  assert.equal(run("bridgeTasks.length"), 6);
   run('academy.begin()');
   assert.match(query("#hub").innerHTML, /Progress report/);
   assert.equal(run('nextBridgeTask()'),null);
@@ -107,26 +107,27 @@ function journey(standalone) {
   appended.close();
   run('openProgressReport()');
   assert.match(appended.innerHTML, /Independent after practice/);
-  assert.match(appended.innerHTML, /2 of 10 complete/);
+  assert.match(appended.innerHTML, /2 of 6 complete/);
   const snapshot = run("JSON.stringify(state)");
   appended.querySelector("#prText").oninput({target:{value:"Reflection <b>example</b>"}});
   assert.equal(appended.querySelector("#prPrinted").textContent,"Reflection <b>example</b>");
   assert.equal(run("JSON.stringify(state)"),snapshot);
   click("#prDone");
   run('openBridgeLibrary()');
-  assert.deepEqual(appended.children.slice(1).map(el=>el.disabled),[false,false,...Array(8).fill(true)]);
+  assert.deepEqual(appended.children.slice(1).map(el=>el.disabled),[false,false,...Array(4).fill(true)]);
   appended.children[1].onclick();
   click(".bridgeSteps");
   ctx.answer(true,"OK");
   assert.equal(run("JSON.stringify(state)"),snapshot);
   appended.close();
   run("progressBook().bridge=Object.fromEntries(bridgeTasks.map(t => [t.id,{passed:true}]))");
-  assert.equal(run("practiceBadges().length"),3);
+  assert.equal(run("practiceBadges().length"),2);
   run("academy.home('awards')");
-  assert.match(query("#hub").innerHTML, /Portal navigator/);
+  assert.match(query("#hub").innerHTML, /Digital citizen/);
   run("state.pathways = undefined");
   // Exercise the real lesson constructors and gates right up to desktop rendering.
   run("startPC = session => { window.entered = session; }");
+  run("driveStudio.open = i => window.entered = {i, steps:[1]}; wordStudio.open = () => window.entered = {i:10, steps:[1]}");
   for (const i of run("skillOrder")) {
     assert.equal(run("nextSkill()"),i);
     assert.equal(run("skillOrder.filter(i => !passedSkill(i) && unlocked(i)).join()"),String(i));
@@ -207,59 +208,44 @@ function optionalWindows() {
   assert.equal(done.workspacePassed[1], true);
   console.log("Optional windows, 13 core tasks, XP isolation and old mission 2 saves passed");
 }
-// Carry the chosen assignment into the real download handler and resume it
-// after a reload. Only the window painting and sound are stubbed out.
+// Older clients had two retired lessons and three simulated PCs which
+// can no longer be resumed. Preserve their completed work and XP.
 function schoolwork(standalone) {
-  for (const [variant, filename] of ["River report.docx", "Town hall.png", "Vote counts.xlsx"].entries()) {
+  storage.clear();
+  let session = boot(standalone);
+  session.run(`const oldBook=progressBook();
+    for (const i of [3,4,5,6,10]) {
+      oldBook.passed[i] = true;
+      oldBook.runs[i+'test'] = {...freshPC(i),i,mode:'test',step:2};
+    }
+    oldBook.last='6test';
+    oldBook.bridge={'portal-safety':{passed:true},'portal-file':{passed:true}};
+    oldBook.awards[0]=100;
+    save();`);
+  const reload = boot(standalone).run;
+  assert.equal(reload("courseCount()"),3);
+  assert.equal(reload("pathwayXP(state)"),500);
+  assert.equal(reload("certified(0)"),true);
+  assert.equal(reload("progressBook().bridge['account-safety'].passed"),true);
+  assert.equal(reload("Object.keys(progressBook().runs).length"),0);
+  assert.equal(reload("progressBook().last"),undefined);
+  assert.equal(reload("unlocked(3) || unlocked(6)"),false);
+  reload("openProgressReport()");
+  assert.match(appended.innerHTML,/Earlier credit/);
+  assert.match(appended.innerHTML,/3 of 17 core skills complete/);
+  for (let variant=0;variant<3;variant++) {
     storage.clear();
-    const { run } = boot(standalone);
-    run(`Object.assign(progressBook().passed, {0:true,1:true,2:true,3:true,4:true});
-      progressBook().bridge={"portal-brief":{passed:true,variant:${variant}},
-        "portal-file":{passed:true,variant:${variant}}};
-      r = progressBook().runs["5test"] = {...coursePC(5), i:5, mode:"test"};
-      activity={i:5,mode:"test",steps:courseSteps(5,"test",r)};
-      lab=false;
-      render = renderEdge = downloadPanel = chime = record = () => {};
-    `);
-    assert.equal(run("resourceName(9)"), filename);
-    assert.ok(run("schoolPage(-1)").includes(filename));
-    assert.ok(run("schoolPage(-1)").includes(run("current().resource.assignment")));
-    assert.ok(run("current().objective").includes(filename));
-    assert.equal(run("current().ok()"), false);
-    run('downloadFile(9); pc={active:"win"}; win.hidden=false; sel=[9]');
-    assert.equal(run("name(9)"),filename);
-    assert.equal(run("current().ok()"),true);
-    run("r.step=1; save()");
-    const reload = boot(standalone).run;
-    reload('r=progressBook().runs["5test"]; activity={i:5,steps:courseSteps(5,"test",r)}');
-    assert.equal(reload('current().worksheet'),filename);
-    assert.ok(reload('current().body').includes(filename));
-    assert.equal(reload('current().ok()'),false);
-    assert.equal(reload('file(9).p="docs"; current().ok()'),true);
-    assert.equal(reload('file(9).name="Cells.pdf"; courseSteps(5,"test",r)[1].worksheet'),"Cells.pdf");
+    const {run} = boot(standalone);
     const purpose = ["Can view", "Can edit", "Send a copy"][variant];
-    run(`const shareCheck=workshopSteps("share",true,false,${variant})[0]`);
+    run(`r=coursePC(14); const shareCheck=workshopSteps("share",true,false,${variant})[0]`);
     assert.equal(run("shareCheck.permission"),purpose);
     assert.ok(run("shareCheck.screen()").includes("Send a copy"));
     assert.equal(run('shareCheck.valid({recipient:"Anyone with the link",permission:shareCheck.permission})'),false);
     for (const permission of ["Can view","Can edit","Send a copy"])
       assert.equal(run(`shareCheck.valid({recipient:shareCheck.school,permission:"${permission}"})`),permission === purpose);
-    // A submitted older PDF and an unsubmitted correct copy are both wrong.
-    run(`r = {...coursePC(6), i:6, mode:"test", step:6, phase:6, attachment:92};
-      r.files.push({id:92, p:"cloud", name:"Reef Report.pdf"});
-      activity={i:6,steps:courseSteps(6,"test",r)};`);
-    const draft = run('schoolPage(6)');
-    assert.match(draft,/Draft · Not submitted/);
-    assert.match(draft,/Submit Reef Report draft.pdf" onclick="correction/);
-    assert.match(draft,/id="handIn" aria-label="Submit Reef Report.pdf"/);
-    const receipt = run('r.step=7; r.phase=7; schoolPage(7)');
-    assert.match(receipt,/Reef Report draft.pdf · Submitted/);
-    assert.match(receipt,/Reef Report.pdf · Draft/);
-    assert.match(receipt,/id="confirmReceipt"[^>]*>Reef Report.pdf · Submitted/);
-    assert.equal((receipt.match(/id="confirmReceipt"/g)||[]).length,1);
   }
   storage.clear();
-  console.log("Portal files, reload, legacy download, draft checks, receipts and three sharing decisions passed");
+  console.log("Migration and three sharing decisions passed");
 }
 schoolwork();
 schoolwork(path.join(learn,"Ctrl-Academy.html"));
@@ -272,15 +258,18 @@ journey(path.join(learn,"Ctrl-Academy.html"));
 if (process.argv[2]) {
   const prior = JSON.stringify([...storage]);
   let session = boot(process.argv[2]);
+  assert.equal(appended.querySelector("#previewPick").value, "10");
+  assert.equal(session.run("wordStudio.titles.length"),15);
+  session.run("wordStudio.open = (i) => {window.previewPartTest = i;}");
+  appended.querySelector("#previewPart").value="14";
   appended.querySelector("#previewSample").onclick();
-  assert.equal(appended.dataset.task,"portal-brief");
+  assert.equal(session.ctx.previewPartTest, 5);
   assert.equal(JSON.stringify([...storage]),prior);
-  assert.equal(session.run("nextSkill()"),5);
-  appended.close();
+  assert.equal(session.run("nextSkill()"),10);
   session = boot(process.argv[2]);
   appended.querySelector("#previewFull").onclick();
   assert.equal(session.run("nextSkill()"),0);
-  assert.ok(storage.has("byteQuestPhase1Preview"));
+  assert.ok(storage.has("byteQuestClassroomPreview"));
   assert.equal(storage.get("ctrlAcademyWeek"),JSON.parse(prior)[0][1]);
   console.log("Passed separate teacher preview and disposable sample startup");
 }

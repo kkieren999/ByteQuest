@@ -8,20 +8,25 @@ The pilot asks whether students can complete familiar schoolwork independently o
 
 - Confirm the school's online service, privacy, accessibility and consent requirements. Preview the program on a managed laptop, including keyboard shortcuts, printing and browser storage. Provide accessible alternatives where needed.
 - Use separate browser profiles on shared devices. Keep each learner on the same device and profile between lessons. Use supplied fictional information and never enter real credentials.
-- Create two short, comparable editable documents with different filenames and headings. Make them available through an approved school system. Set up a practice folder for each learner with a private destination for finished work.
+- Create two short, comparable editable documents with different filenames and headings. Make them available through an approved school system. Set up a private practice area for each learner. Before the delayed check, provide a third file and subject and term folders in that practice area.
 - Print the class tally from the Educators page. Make any individual records only in approved school systems. Count a teacher intervention as one request, even if it takes several exchanges to resolve. Record device or network outages separately.
 
 ## Teach in sequence
 
-Allow four 50-minute lessons for the core and up to two more for extensions. These times are planning estimates to check with the class. If learners need longer, resume at the same step next lesson. Students use the ten integrated practice tasks as they appear. They can repeat completed skills.
+Use four 50-minute lessons as a starting point. The ranges below are estimates. Resume in sequence and extend the trial if needed, especially for the OneDrive folder structure and nine core Word activities. Record the last completed mission each lesson. Six short practice tasks appear along the way.
 
 | Lesson | Focus | Suggested use of 50 minutes |
 | --- | --- | --- |
-| 1 | Digital Essentials, skills 1–5 | 10 minutes for setup and the baseline task, 35 for laptop, keyboard, windows, files and OneDrive, 5 for reflection. |
-| 2 | Digital Essentials, skills 6–10 | 5 minutes to recall the routine, 40 for downloading, submitting, account safety, recovery and the challenge, 5 to review. |
-| 3 | Digital Proficiency, skills 11–15 | 5 minutes to resume, 40 for application workflows, documents, charts, slides and source checks, 5 to explain a finding. |
-| 4 | Digital Proficiency, skills 16–19 | 30 minutes for sharing, safe communication, troubleshooting and the challenge, 10 for the transfer task, 10 for the report and reflection. |
-| 5–6 | Optional Mastery Challenges, skills 20–23 | Practise file recovery, data checking, evidence and productivity in order. Allow time for students to explain their decisions. |
+| 1 | Digital Essentials, missions 1–4 | 10 minutes for the baseline task, 35 for laptop, keyboard, windows and OneDrive, 5 to explain a folder path. |
+| 2 | Digital Essentials, missions 5–8 | 5 minutes to recall the folder structure, 40 for sorting downloads, account safety, recovery, passphrases and the challenge, 5 to review. |
+| 3 | Digital Proficiency, missions 9–12 | 5 minutes to resume, 40 for workflows, Word, Excel and PowerPoint, 5 to explain a document edit or chart. |
+| 4 | Digital Proficiency, missions 13–17 | 35 minutes for research, Outlook, cybersecurity, troubleshooting and the challenge, 10 for the second independent task, 5 for the report and reflection. |
+
+If the core needs more time, move the second independent task and reflection to the end of the core. Allow the same ten minutes for each independent task. Offer the six optional Word extensions separately. Once students finish Digital Proficiency, they can try the four Mastery Challenges in order.
+
+**OneDrive example.** In OneDrive, create a 2026 folder. Add folders for Maths, English, Science, Humanities, Health and PE, Technologies and Arts. Inside every subject, create Term 1, Term 2, Term 3 and Term 4. Ask a student to explain why a second-term Science worksheet belongs in `OneDrive → 2026 → Science → Term 2`. Have them find it again from the year folder.
+
+**Word and Outlook.** Have students preserve the text of a notice as they edit, format and proofread it. Ask them to explain why they would keep an editable copy and export a PDF. In the Outlook simulation, ask how they decide who should receive the message and which file to attach. No real email is sent.
 
 Have students read the instructions and attempt the task. Let them use **Hint** or **Show me** when needed. A learner who used help should retry independently. If they remain stuck, model a similar example, then return control to the learner. Provide normal accessibility adjustments throughout.
 
@@ -40,7 +45,7 @@ Check each of four actions separately.
 3. Saved the correct PDF in the requested location.
 4. Reopened and checked the document.
 
-Mark each action **independent**, **prompted**, **not yet** or **not observed**. Normal accessibility tools count as independent use. Count a student as independently completing the task when all four actions are independent. Report incomplete observations separately. Compare only students who attempted both tasks. One week later, ask students to find a new resource, save a clearly named copy, submit the correct file in the approved school system and verify the receipt. Record this delayed check separately.
+Mark each action **independent**, **prompted**, **not yet** or **not observed**. Normal accessibility tools count as independent use. Count a student as independently completing the task when all four actions are independent. Report incomplete observations separately. Compare only students who attempted both tasks. One week later, give each learner a new fictional download and a brief naming the subject and term. Ask them to move the file into the correct folder under 2026 in their approved practice area, then find and reopen it. Record this delayed check separately.
 
 Ask students before and after, “How confident are you that you could complete this task on your own?” Use the same scale from 1 (not yet confident) to 5 (very confident). A student may keep the first rating on paper and report whether it increased, stayed the same or fell. Record how many started at 5.
 
@@ -56,7 +61,7 @@ The following targets are provisional. Report counts as well as percentages. Wit
 
 | Measure | Calculation | Provisional target |
 | --- | --- | --- |
-| Essentials completion | Students completing all ten skills divided by all participating students | 90% |
+| Essentials completion | Students completing all eight Essentials missions divided by all participating students | 90% |
 | Independent transfer | Students completing all four follow-up actions independently divided by students observed at both checks | 80% |
 | Routine help requests | Compare requests per observed student in the two equal-length checks. Divide the fall in rate by the starting rate. If the starting rate is zero, record both rates only. | 30% reduction |
 | Confidence | Students reporting an increase divided by students with both ratings | 80% |

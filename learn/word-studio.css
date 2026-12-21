@@ -1,0 +1,235 @@
+/* ByteQuest frame and the separate desktop document simulation. */
+dialog#wordStudio {
+  --wq-blue: #185ba8;
+  --wq-line: #d4dce7;
+  width: min(1440px, 98vw);
+  max-width: 100vw;
+  height: min(960px, 97vh);
+  height: min(960px, 97dvh);
+  max-height: 100dvh;
+  padding: 0;
+  overflow: hidden;
+  background: white;
+  color: var(--ink);
+  font: 400 15px/1.45 var(--body);
+  border: 1px solid #ffffffb0;
+  border-radius: 18px;
+  box-shadow: 0 22px 84px #0a133755;
+}
+#wordStudio[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+#wordStudio::backdrop { background: #14152aba; }
+#wordStudio [hidden] { display: none !important; }
+#wordStudio :is(button, select, input):focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 1px;
+}
+#wordStudio button { min-height: 34px; gap: 6px; font-size: 14px; }
+#wordStudio .wq-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--border);
+}
+#wordStudio .wq-top img { margin: 0; width: 32px; height: 32px; object-fit: contain; }
+#wordStudio .wq-top strong { font: var(--card-title); font-size: 21px; }
+#wq-count { color: var(--muted); font: var(--nav); margin-left: 10px; }
+#wq-progress { display: flex; gap: 4px; flex: 1; max-width: 335px; }
+#wq-progress i { height: 8px; border-radius: 4px; flex: 1; background: var(--border); }
+#wq-progress i:nth-child(10) { margin-left: 12px; }
+#wq-progress i.passed { background: var(--good); }
+#wq-progress i.current { background: var(--purple); }
+#wordStudio #wq-exit { margin-left: auto; background: var(--lavender); color: var(--hover); }
+#wordStudio .wq-work { display: grid; min-height: 0; grid-template-columns: clamp(255px, 24vw, 336px) minmax(0, 1fr); }
+#wordStudio .wq-guide {
+  padding: clamp(16px, 2vw, 26px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-right: 1px solid var(--border);
+}
+#wordStudio .wq-guide label { display: block; font: var(--nav); margin-bottom: 6px; }
+#wordStudio #wq-pick {
+  width: 100%;
+  background: var(--cloud);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 7px;
+  font: var(--nav);
+  color: var(--ink);
+  text-overflow: ellipsis;
+}
+#wordStudio .wq-label { color: var(--hover); margin-top: 26px; font: var(--meta); letter-spacing: .05em; }
+#wordStudio .wq-guide h2 { font: var(--section); color: var(--ink); text-align: left; margin: 8px 0; outline: 0; }
+#wordStudio .wq-guide p { font-size: 16px; line-height: 1.55; margin: 10px 0 18px; color: var(--ink); }
+#wordStudio .wq-support { display: flex; gap: 8px; flex-wrap: wrap; }
+#wordStudio .wq-support button { color: var(--hover); background: var(--lavender); padding: 10px; }
+#wordStudio :is(.wq-support button, #wq-exit):hover { color: white; background: var(--hover); }
+#wordStudio .wq-support small { display: block; flex-basis: 100%; font-size: 13px; color: var(--muted); }
+#wordStudio :is(#wq-feedback,#wq-advice):not(:empty) {
+  margin-top: 12px;
+  padding: 12px;
+  font-size: 14px;
+  color: var(--warning);
+  background: var(--cream);
+  border-radius: 10px;
+}
+#wordStudio #wq-advice:not(:empty) { color: var(--hover); background: var(--lavender); }
+#wordStudio #wq-feedback.wq-ok:not(:empty) { color: var(--good); background: var(--success); }
+#wordStudio :is(#wq-check,#wq-next) {
+  width: 100%;
+  color: white;
+  background: var(--purple);
+  font: var(--button);
+  margin-top: 18px;
+  min-height: 44px;
+}
+#wordStudio :is(#wq-check,#wq-next):hover { background: var(--hover); }
+#wordStudio #wq-app {
+  display: grid;
+  min-height: 0;
+  min-width: 0;
+  grid-template-rows: auto auto auto minmax(130px, 1fr) auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #20232a;
+  background: #eff2f5;
+  font: 14px/1.4 "Segoe UI", Arial, sans-serif;
+}
+#wordStudio #wq-app button { font: 500 14px/1.3 "Segoe UI", Arial, sans-serif; border-radius: 4px; padding: 6px 8px; }
+#wordStudio .wq-bar { display: flex; align-items: center; gap: 9px; font-weight: 600; padding: 5px 12px; color: white; background: #205aa6; }
+#wordStudio .wq-bar img { width: 24px; height: 24px; margin: 0; }
+#wordStudio .wq-bar span { background: #ffffff26; font-size: 12px; border-radius: 4px; padding: 3px 7px; }
+#wordStudio .wq-bar b { margin: 0 auto; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#wordStudio .wq-bar button { white-space: nowrap; }
+#wordStudio .wq-bar button:hover { background: #ffffff30; }
+#wordStudio .wq-bar button:focus-visible { outline-color: white; }
+#wordStudio #wq-tabs { display: flex; align-items: center; overflow-x: auto; padding: 2px 8px 0; gap: 8px; }
+#wordStudio #wq-tabs button { position: relative; font-weight: 500; }
+#wordStudio #wq-tabs button[aria-pressed=true] { color: #11396e; font-weight: 700; }
+#wordStudio #wq-tabs button[aria-pressed=true]::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  left: 8px;
+  right: 8px;
+  border-bottom: 3px solid var(--wq-blue);
+  border-radius: 4px;
+}
+#wordStudio #wq-tools {
+  min-height: 71px;
+  padding: 7px 10px;
+  gap: 6px;
+  margin: 2px 7px 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px #193a5725;
+  border: 1px solid #e4e8ed;
+}
+#wordStudio #wq-tools > div { display: flex; border-left: 1px solid var(--wq-line); padding-left: 5px; gap: 2px; }
+#wordStudio #wq-tools label { display: grid; gap: 3px; font-size: 12px; color: #354a65; }
+#wordStudio #wq-tools :is(input,select) {
+  border: 1px solid #a7b5c5;
+  border-radius: 4px;
+  height: 30px;
+  min-width: 53px;
+  max-width: 126px;
+  padding: 2px 6px;
+  background: white;
+  color: #16202c;
+  font: 14px/1.2 "Segoe UI", Arial, sans-serif;
+}
+#wordStudio #wq-tools :is(#wq-comment,#wq-name) { max-width: 190px; }
+#wordStudio #wq-tools #wq-width { width: 75px; }
+#wordStudio #wq-tools button { gap: 5px; padding: 6px; color: #173b69; border: 1px solid transparent; }
+#wordStudio #wq-tools button[aria-pressed=true] { background: #d8e8ff; border-color: #7fa3db; color: #083672; }
+#wordStudio :is(#wq-tools,#wq-tabs) button:hover { background: #eaf0f7; }
+#wordStudio :is(#wq-coast,#wq-forest) svg { width: 70px; }
+#wordStudio #wq-files { color: var(--good); overflow-wrap: anywhere; }
+#wordStudio #wq-pages { min-height: 0; overflow: auto; background: #e7ebef; padding: 16px 5%; }
+#wordStudio .wq-page {
+  width: min(100%, 690px);
+  margin: 0 auto 16px;
+  padding: 12px 8%;
+  background: white;
+  border: 1px solid #cbd2da;
+  box-shadow: 0 2px 6px #10274012;
+  font: 16px/1.45 Arial, sans-serif;
+  min-height: 90%;
+  overflow-wrap: anywhere;
+}
+#wordStudio .wq-page.Narrow { padding-inline: 3%; }
+#wordStudio .wq-page.Wide { padding-inline: 14%; }
+#wordStudio .wq-head, #wordStudio .wq-foot {
+  display: flex;
+  justify-content: space-between;
+  min-height: 20px;
+  color: #506887;
+  font-size: 13px;
+}
+#wordStudio .wq-foot { margin-top: 20px; border-top: 1px solid var(--wq-line); padding-top: 8px; }
+#wordStudio :is(#wq-app,#wq-preview) .wq-page [data-line] {
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 1px solid transparent;
+  background: white;
+  padding: 3px 6px;
+  border-radius: 3px;
+}
+#wordStudio #wq-app .wq-page [data-line]:hover { border-color: #b4c6db; }
+#wordStudio #wq-app .wq-page [data-line].wq-active {
+  border-color: #8cb3e7;
+  background: #eaf3ff;
+  box-shadow: inset 3px 0 0 #2661aa;
+}
+#wordStudio :is(#wq-app,#wq-preview) .wq-page [data-line] span { display: block; }
+#wordStudio .wq-page strong { display: block; padding: 10px 7px 3px; color: #18487e; font-size: 17px; }
+#wordStudio .wq-page :is(.wq-note,figure) { margin: 10px 7px; color: #172033; }
+#wordStudio .wq-page figure svg { width: 100%; }
+#wordStudio .wq-page figcaption { color: #52657f; font-size: 12px; }
+#wordStudio .wq-proof { text-decoration: underline wavy #c32639; }
+#wordStudio .wq-page table { width: 100%; border-collapse: collapse; margin: 10px 0; table-layout: fixed; }
+#wordStudio .wq-page th { background: #dceaff; text-align: left; padding: 4px; }
+#wordStudio .wq-page :is(th,td) { border: 1px solid #7b91a6; }
+#wordStudio .wq-page td input { width: 100%; padding: 4px; border: 0; }
+#wordStudio .wq-toc { margin: 12px 0; color: #164477; }
+#wordStudio .wq-toc div { display: flex; gap: 7px; align-items: baseline; }
+#wordStudio .wq-toc i { flex: 1; border-bottom: 1px dotted #a8b9cb; }
+#wordStudio #wq-posted:not(:empty), #wordStudio #wq-change:not(:empty) { margin: 6px; padding: 8px; background: #eef4ff; border-left: 3px solid #1755a3; }
+#wordStudio #wq-change del { color: #a92745; }
+#wordStudio #wq-change ins { color: #135998; }
+#wordStudio .wq-status { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 7px 12px; color: #42556b; font-size: 12px; background: white; border-top: 1px solid var(--wq-line); }
+#wordStudio .wq-status span:last-child { margin-left: auto; }
+body.bigText #wordStudio .wq-guide p { font-size: 18px; }
+body.contrast #wordStudio :is(.wq-page,#wq-app,#wq-tools) { border-color: var(--ink); }
+@media (max-width: 1150px) {
+  #wordStudio #wq-tools { padding-inline: 6px; gap: 4px; }
+  #wordStudio #wq-tools > div { gap: 0; padding-left: 3px; }
+  #wordStudio #wq-tools button { padding-inline: 5px; }
+  #wordStudio #wq-tools #wq-font { max-width: 97px; }
+  #wordStudio .wq-guide { padding: 15px; }
+}
+@media (max-width: 800px) {
+  #wordStudio .wq-work { display: flex; flex-direction: column; overflow-y: auto; }
+  #wordStudio .wq-guide { min-height: 188px; max-height: 38dvh; }
+  #wordStudio #wq-app { min-height: 470px; flex: 1; }
+  #wordStudio .wq-top { padding: 6px; gap: 5px; }
+  #wordStudio .wq-top strong, #wordStudio #wq-progress, #wordStudio .wq-bar span { display: none; }
+  #wordStudio #wq-tabs { gap: 2px; }
+  #wordStudio .wq-page { padding-inline: 3%; }
+  #wordStudio #wq-tools { max-height: 136px; overflow-y: auto; }
+}
+
+#wordStudio .wq-copy { display: block; font-size: 12px; color: var(--muted); margin-top: 14px; }
+#wordStudio #wq-preview {
+  width: min(830px,94vw);
+  max-height: 90dvh;
+  background: #d5dce6;
+  padding: 0;
+  overflow: auto;
+}
+#wordStudio #wq-preview .wq-bar { position: sticky; top: 0; background: #232b37; }
+#wordStudio #wq-preview .wq-print { padding: 18px; }

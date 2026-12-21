@@ -451,6 +451,8 @@ function schoolKeys(e) {
   )
     return press($("#browser [title=Refresh]"));
   if (pc.active !== "studio") return;
+  if (step.app === "email" && ctrl && (k === "s" || k === "enter") && !$("#outlookNew")?.hidden)
+    return press($("#outlookNew"));
   if (step.app === "email" && ctrl && k === "s") return press($("#saveDraft"));
   if (step.app === "email" && ctrl && k === "enter")
     return press($('#studio [data-do="send"]'));
@@ -678,6 +680,8 @@ function referenceProblem(w, s) {
     };
 }
 function emailProblem(w, s, result) {
+  if (studyText(w.cc) || studyText(w.bcc))
+    return "Remove extra recipients from Cc and Bcc. Only the requested person or group should receive this file.";
   if (studyText(w.to) !== s.address)
     return "Check the To address, including everything after @.";
   if (studyText(w.subject) !== studyText(s.subject))
@@ -930,11 +934,10 @@ function workshopAdvice(s) {
     if (issue) return issue;
   }
   if (s.app === "email") {
-    if ($('#studio [data-do="send"]')?.hidden)
-      return cue(
-        '[data-tab="Message"]',
-        "Choose Message to see Send and Attach file.",
-      );
+    if ($("#outlookNew") && !$("#outlookNew").hidden)
+      return cue("#outlookNew", "Choose New mail to start or continue writing.");
+    if (studyText(w.cc) || studyText(w.bcc))
+      return cue(studyText(w.cc) ? "#ws-cc" : "#ws-bcc", emailProblem(w, s));
     const problem = emailProblem(w, s);
     if (problem)
       return cue(

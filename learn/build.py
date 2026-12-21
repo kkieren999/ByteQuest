@@ -39,7 +39,7 @@ if preview:
     if html.count("practice.start();") != 1 or html.count('"ctrlAcademyWeek"') != 1:
         raise RuntimeError("Check the test bootstrap and storage key before packaging")
     html = (html.replace("<title>ByteQuest", "<title>Teacher preview · ByteQuest")
-            .replace('"ctrlAcademyWeek"', '"byteQuestPhase1Preview"')
+            .replace('"ctrlAcademyWeek"', '"byteQuestClassroomPreview"')
             .replace("localStorage.getItem(", "previewStorage.getItem(")
             .replace("localStorage.setItem(", "previewStorage.setItem(")
             .replace('Progress saves automatically. Use the same device and browser profile next time.',

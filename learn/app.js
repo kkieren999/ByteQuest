@@ -92,7 +92,6 @@ const at = (id) => '.files [data-id="' + id + '"]';
 const side = (id) => 'nav [data-id="' + id + '"]';
 const findFolder = (p, n) => folder(resolve(p), n);
 const resolve = (x) => (typeof x === "function" ? x() : x);
-const schoolFolder = () => folder("docs", "Year 7");
 function make(p, location, n) {
   return {
     title: "Create " + n,
@@ -213,22 +212,6 @@ function selectTask(ids, range) {
     ok: () => sel.length === ids.length && ids.every((i) => sel.includes(i)),
   };
 }
-const download = {
-  title: "Download a worksheet",
-  body: "Open <b>Microsoft Edge</b> on the taskbar. Download <b>Cells.pdf</b> from the school portal and select it in Downloads. Show in folder selects it for you.",
-  method: "School portal",
-  tip: "Click the blue and green swirl. Download Cells.pdf and click Show in folder.",
-  where: "down",
-  focus: '#tasks [title="Microsoft Edge"]',
-  kind: "download",
-  ok: () =>
-    moved(9, "down") &&
-    sel.length === 1 &&
-    sel[0] === 9 &&
-    r.loc === "down" &&
-    pc.active === "win" &&
-    !win.hidden,
-};
 const bootSteps = [
   [
     "Open File Explorer",
@@ -734,12 +717,7 @@ function go(id, history = true) {
   const s = current();
   if (s?.ok()) return report();
   chime("tap");
-  if (phase() === 1 && id !== "down")
-    return correction(
-      "Find your template",
-      `Open Downloads and double-click ${resourceName(90)}.`,
-    );
-  if (!s || id === "home" || id === "pc" || s.kind === "download") return;
+  if (!s || id === "home" || id === "pc") return;
   const to = destination(s);
   const goal = to ?? resolve(s.where);
   if (!paths(goal).includes(id) && !paths(resolve(s.where)).includes(id)) {
@@ -983,7 +961,6 @@ function toggleWin() {
   menu.hidden = true;
   syncDesktop();
   const s = current();
-  if (s?.kind === "download" && s.ok()) return report();
   if (s?.kind === "boot" && win.hidden === (s.index === 1)) {
     r.boot = s.index + 1;
     if (!demo) advance();
@@ -1947,7 +1924,7 @@ document.onkeydown = (e) => {
 $("#icons").innerHTML = [
   ["thispc", "This PC", "go('pc')"],
   ["bin", "Recycle Bin", "go('bin')"],
-  ["edge", "Microsoft Edge", "portal()"],
+  ["edge", "Microsoft Edge", "openEdgeHome()"],
 ]
   .map(
     ([i, n, a]) =>

@@ -168,6 +168,7 @@ const assert = require("node:assert/strict");
     await field("finding", "Art won with thirteen votes.");
     await press("Control+s");
     await step(6);
+    await click("#outlookNew");
     await field("to", "year7@school.example");
     await field("subject", "Club results");
     await field("body", "Hello a a a a a");
@@ -211,35 +212,6 @@ const assert = require("node:assert/strict");
     await field("cite", "Reef Institute (2025). Coral science, Volume 1.");
     await action("cite");
     await p.waitForFunction(() => passedSkill(13));
-    await launch(10);
-    await fieldReport();
-    async function fieldReport() {
-      await p.fill("#observation", "Reef survey");
-      await click("#saveDoc");
-      await wrong(0, /original second line/);
-      await p.fill("#observation", "Reef survey\nMeet at the lab at 8 am.");
-      await click("#saveDoc");
-      await wrong(0, /original second line/);
-      await p.fill("#observation", "Reef survey\nMeet at the lab at 9 am.");
-      await step(1);
-      await press("Control+a");
-      await press("Control+b");
-      await press("Control+s");
-      await wrong(1, /title is already bold.*second line/i);
-      await press("Control+End");
-      await press("Shift+Home");
-      await press("Control+b");
-      await step(2);
-      assert.equal(
-        await p.evaluate(
-          () => $(".wordRibbon").scrollWidth <= $(".wordRibbon").clientWidth,
-        ),
-        true,
-      );
-      await click(".wordOverflow");
-      assert.ok(await p.isVisible('#menu [title="Find"]'));
-      await press("Escape");
-    }
     await require("./prerequisites.cjs")(p, 20);
     await p.evaluate(() => {
       const book = progressBook();
@@ -279,14 +251,6 @@ const assert = require("node:assert/strict");
     await step(2);
     await press("Control+r");
     await step(3);
-    await launch(4);
-    assert.match(await p.evaluate(() => nextAction(current()).text), /Copy/);
-    await click('.files [data-id="2"]');
-    await press("Control+c");
-    await click('nav [data-id="cloud"]');
-    await press("Control+v");
-    await step(1);
-    assert.match(await p.evaluate(() => nextAction(current()).text), /once/);
     assert.deepEqual(errors, []);
     console.log(
       "Passed alternate formulas, incorrect findings, email content and files, references, direct reconnect and contextual hints.",

@@ -35,56 +35,6 @@ const { chromium } = require("playwright"),
   };
   try {
     await p.goto(process.env.URL || "http://localhost:3000/");
-    await require("./prerequisites.cjs")(p, 3);
-    await click(".acNav button:has-text('Missions')");
-    await click(".acModule:nth-child(4)");
-    await folder("Year7");
-    await hint();
-    assert.equal(await p.inputValue(".files input"), "Year7");
-    await p.evaluate(() => {
-      state.demoSpeed = 0.65;
-    });
-    await click("footer .primary");
-    await p.waitForSelector("#playback", { state: "hidden", timeout: 30000 });
-    assert.match(await p.innerText("#feedback"), /Your turn/);
-    assert.equal(await p.inputValue(".files input"), "Year7");
-    await key("Space");
-    await key("Enter");
-    await open(101);
-    await folder("English");
-    await go("down");
-    await click(row(2));
-    await key("F2");
-    await p.keyboard.type("English Review");
-    await key("Enter");
-    await hint();
-    await click(row(2));
-    await key("Control+x");
-    await go("docs");
-    await open(101);
-    await open(102);
-    await key("Control+v");
-    await check(3, 0);
-    assert.match(await p.innerText("#lesson"), /School Projects/);
-    await folder("Year 7");
-    await check(3, 0);
-    assert.equal(await p.inputValue(".files input"), "Year 7");
-    await p.fill(".files input", "School Projects");
-    await key("Enter");
-    await check(3, 3);
-    assert.match(await p.innerText("#lesson"), /Castle Report.*History/s);
-    await click(row(2));
-    await key("Control+x");
-    await p.reload();
-    await click(".acFeature .acPrimary");
-    await check(3, 3);
-    await go("docs");
-    await open(101);
-    await open(102);
-    await key("Control+v");
-    await p.waitForSelector(".acComplete");
-    assert.ok(await p.evaluate(() => passedSkill(3)));
-
     // Unlock the next pathway in this disposable profile to isolate Excel.
     await require("./prerequisites.cjs")(p, 11);
     await p.evaluate(() => academy.choose(11));
@@ -141,7 +91,7 @@ const { chromium } = require("playwright"),
     assert.equal(await p.isVisible("#pcLayer"), false);
     assert.deepEqual(errors, []);
     console.log(
-      "Fresh folder, move and formula targets, old answers, clipboard and reload passed.",
+      "Fresh move and formula targets, old answers and reload passed.",
     );
   } finally {
     await browser.close();

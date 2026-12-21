@@ -84,17 +84,8 @@ const web = (() => {
     k === forgePage
       ? "Password Forge"
       : k === "study"
-      ? current()?.app === "research"
-        ? "School search"
-        : "School portal"
-      : k === "brief"
-        ? "Word assignment"
-        : pages[k]?.[0] ||
-          (typeof k === "number"
-            ? name(k) || "PDF"
-            : k === "new"
-              ? "New tab"
-              : "School portal");
+        ? current()?.app === "research" ? "School search" : "Practice activity"
+        : pages[k]?.[0] || (typeof k === "number" ? name(k) || "PDF" : "New tab");
   const address = (k) =>
     k === forgePage
       ? forgeAddress
@@ -102,7 +93,7 @@ const web = (() => {
       ? pcPath(parent(k)) + "\\" + name(k)
       : k === "new"
         ? ""
-        : "https://school.example/" + (k === "school" ? "year-7/science" : k);
+        : "https://school.example/" + k;
   const currentPage = (id) => page(model(id).tabs[model(id).index]);
   const favicon = (k) =>
     icon(
@@ -537,24 +528,15 @@ const web = (() => {
     <div class="webQuote"><b>Key fact</b><div class="webFact ${current()?.multi === "plain" ? "richSource" : ""}">${fact}</div><button class="webCopy" title="Copy fact">${icon("Copy", 15)} Copy fact</button></div>
     </article></div>`;
   }
-  function body(key, t, i, id) {
+  function body(key, t) {
     if (key === forgePage && lab) return passwordForge.render();
     if (key === "study" && isSchoolWeb(current()))
       return `<div class="schoolWeb" data-course="${current().app}">${current().screen()}</div>`;
 
-    if (key === "brief" && current()?.brief) {
-      const { title, filename, sentence } = current().brief;
-      return `<div class="webArticle" style="--subject:#335991"><div class="webBanner">${icon("BookOpen", 19)} Year 7 · Word assignment</div><article><small>CLASS INSTRUCTIONS</small><h2>Edit a document</h2>
-     <p>Use the Word window beside this page.</p><ol>
-     <li>Change the heading to <b>${esc(title)}</b>. Keep the original message “${esc(sentence)}”</li><li>Make only the heading bold.</li><li>Save the changes to <b>${esc(filename)}</b>.</li></ol>
-     </article></div>`;
-    }
     if (pages[key]) return article(key);
-    if (key === "new")
-      return `<div class="edgeBlank"><div class="webLinks"><h2>New tab</h2>${["school", ...(lab ? [forgePage] : []), ...Object.keys(pages)].map((k) => `<button data-link="${k}">${favicon(k)}${title(k)}</button>`).join("")}</div></div>`;
-    if (typeof key === "number")
-      return `<div class="pdfTools"><button data-link="school">${icon("Globe")} School portal</button><span class="space"></span><button data-zoom="-10">${icon("Minus")}</button>${t.zoom}% <button data-zoom="10">${icon("Plus")}</button> &nbsp; 1 / 1 <span class="space"></span></div><div class="pdfPage"><div class="wordPaper" style="zoom:${t.zoom}%">${pdfBody(file(key))}</div></div>`;
-    return schoolPage(i);
+    if (typeof key !== "number")
+      return `<div class="edgeBlank"><div class="webLinks"><h2>New tab</h2>${[...(lab ? [forgePage] : []), ...Object.keys(pages)].map((k) => `<button data-link="${k}">${favicon(k)}${title(k)}</button>`).join("")}</div></div>`;
+    return `<div class="pdfTools"><button data-link="new">${icon("Globe")} New tab</button><span class="space"></span><button data-zoom="-10">${icon("Minus")}</button>${t.zoom}% <button data-zoom="10">${icon("Plus")}</button> &nbsp; 1 / 1 <span class="space"></span></div><div class="pdfPage"><div class="wordPaper" style="zoom:${t.zoom}%">${pdfBody(file(key))}</div></div>`;
   }
   function dragTab(e, id, i, tab) {
     if (e.button !== 0 || e.target.closest(".webClose")) return;
@@ -622,7 +604,7 @@ const web = (() => {
     document.addEventListener("pointercancel", end, true);
   }
 
-  function render(id, i = phase()) {
+  function render(id) {
     const m = model(id),
       t = m.tabs[m.index],
       w = $("#" + id);
@@ -630,7 +612,7 @@ const web = (() => {
     const key = page(t),
       side = m.tabs[m.split];
     const pane = (tab, n) =>
-      `<section class="webPane" data-pane="${n}">${body(page(tab), tab, i, id)}</section>`;
+      `<section class="webPane" data-pane="${n}">${body(page(tab), tab)}</section>`;
     const tabs = m.tabs
       .map((tab, n) => {
         const k = page(tab),
@@ -654,7 +636,7 @@ const web = (() => {
    <button class="webSplit" title="Split screen" aria-pressed="${!!side}">${icon("Columns2")}</button>
    ${id === "browser" ? `<button id="edgeDownloads" onclick="downloadPanel()" title="Downloads">${icon("Download")}</button>` : ""}
    <button title="Tab actions" class="webActions">${icon("Ellipsis")}</button></div>
-   ${side ? `<div class="webPair">${pane(t, m.index)}<div class="webSeparator" tabindex="0" role="separator" aria-label="Resize split screen"></div>${pane(side, m.split)}</div>` : body(key, t, i, id)}`;
+   ${side ? `<div class="webPair">${pane(t, m.index)}<div class="webSeparator" tabindex="0" role="separator" aria-label="Resize split screen"></div>${pane(side, m.split)}</div>` : body(key, t)}`;
     bindWindow(w, w.firstChild);
     const one = (s) => w.querySelector(s);
     one(".webPlus").onclick = () => open(id, "new", true);
@@ -703,7 +685,7 @@ const web = (() => {
           m.split = m.index;
           m.index = +n;
         }
-        open(id, b.dataset.link);
+        open(id, b.dataset.link, b.dataset.link === "new");
       };
     for (const b of w.querySelectorAll("[data-zoom]"))
       b.onclick = () => {
@@ -762,14 +744,14 @@ const web = (() => {
         $('[data-do="search"]').click();
       } else if (
         isSchoolWeb(current()) &&
-        /school\.example\/(study|search|portal)/i.test(url)
+        /school\.example\/(study|search)/i.test(url)
       )
         openSchoolTab();
       else if (lab && /^(https?:\/\/)?school\.example\/password-forge\/?$/i.test(url))
         open(id, forgePage);
       else if (k) open(id, k);
       else if (/^(https?:\/\/)?school\.example(\/.*)?$/i.test(url))
-        open(id, "school");
+        open(id, "new");
       else {
         input.value = address(key);
         warn("Use school.example or open a New tab to choose a practice page.");

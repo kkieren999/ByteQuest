@@ -1,0 +1,37 @@
+// Exercise only the packaged teacher preview, with no web server or external assets.
+const { chromium } = require("playwright");
+const { pathToFileURL } = require("node:url");
+const assert = require("node:assert/strict");
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM });
+  try {
+    const p = await browser.newPage({ viewport:{width:1024,height:640}, reducedMotion:"reduce" });
+    const errors = [];
+    p.on("pageerror", e => errors.push(e.message));
+    p.setDefaultTimeout(9000);
+    p.setDefaultNavigationTimeout(30000);
+    await p.context().setOffline(true);
+    await p.goto(pathToFileURL(process.env.PREVIEW || process.argv[2]).href);
+    await p.click("#previewFull");
+    await p.waitForSelector(".acFeature");
+    const original = await p.evaluate(() => localStorage.byteQuestClassroomPreview);
+    assert.ok(original);
+    for (const [id, selector, index] of [
+      [10,"#wq-pick",0], [10,"#wq-pick",8], [10,"#wq-pick",14],
+      [4,'.ds-app[data-step="year"]'], [5,'.ds-app[data-step="sort"]'],
+      [21,"#pwLessonDistinct"], [14,"#ws-recipient"],
+    ]) {
+      await p.reload();
+      await p.selectOption("#previewPick",String(id));
+      assert.equal(await p.isVisible("#previewPart"),id===10);
+      if (index!=null) await p.selectOption("#previewPart",String(index));
+      await p.click("#previewSample");
+      await p.waitForSelector(selector);
+      if (index!=null) assert.equal(await p.inputValue(selector),String(index));
+      assert.deepEqual(await p.evaluate(() => [localStorage.byteQuestClassroomPreview,localStorage.getItem("ctrlAcademyWeek")]), [original,null]);
+      assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true);
+    }
+    assert.deepEqual(errors,[]);
+    console.log("Offline preview, shortcuts and isolated profiles passed.");
+  } finally { await browser.close(); }
+})().catch(e => { console.error(e); process.exitCode=1; });

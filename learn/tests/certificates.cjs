@@ -27,7 +27,7 @@ const url = offline ? "http://localhost/Ctrl-Academy.html" : process.env.URL || 
       assert.equal(await p.locator("#awardPage").isVisible(), false);
     }
     // Existing earned awards are the entitlement. Use a disposable synthetic
-    // record to isolate the certificate UI without replaying all 23 skills.
+    // record to isolate the certificate UI without replaying all 21 skills.
     await require("./prerequisites.cjs")(p, 0);
     await p.evaluate(() => {
       const book = progressBook();

@@ -27,17 +27,6 @@ const wordTabs = [
 function schoolPicture() {
   return '<img data-school-picture="true" alt="Byte, your learning companion" src="assets/mascots/click.png" width="110">';
 }
-function observationTarget() {
-  return (
-    current()?.observation ||
-    (activity?.i === 6 && activity.mode === "test" ? "Turtle" : "Coral")
-  );
-}
-function validObservation(text) {
-  if (activity?.i === 6)
-    return studyText(text) === studyText(observationTarget());
-  return new RegExp(`^${observationTarget()}\\b`, "i").test(text.trim());
-}
 function safeDocument(f) {
   if (!f.rich) return esc(f.content || "").replaceAll("\n", "<br>");
   const tmp = document.createElement("template");
@@ -101,7 +90,6 @@ function wordApp() {
   if ($("#office").firstChild) return showApp("office");
 
   if (current()?.multi && file(80)) return openWord(80);
-  if (phase() >= 2) return openWord(phase() === 2 ? 90 : 91);
   pc.word = null;
   showApp("office");
   wordBack("Home");
@@ -116,20 +104,13 @@ function openWord(id, force = false) {
   if (!force && pc.word?.dirty)
     return unsaved("office", () => openWord(id, true));
   if (f) rememberOpened(f.id);
-  const worksheet = !!f?.worksheet || [90, 91].includes(id);
-  const recovered =
-    id === 91 &&
-    phase() === 3 &&
-    typeof r.draft === "string" &&
-    r.draft !== (f.content || "");
+  const worksheet = !!f?.worksheet;
   const examples = {
     0: "Volcanoes\n\nHow do volcanoes form?",
     2: "Book review\n\nTitle and author\n\nMy favourite chapter",
     7: "Algebra\n\nSolve for x.\n\n2x + 5 = 17",
   };
-  const text = recovered
-    ? r.draft
-    : (f?.content ?? examples[f?.source ?? id] ?? "");
+  const text = f?.content ?? examples[f?.source ?? id] ?? "";
   const defaults = {
     font: 0,
     size: 11,
@@ -143,8 +124,8 @@ function openWord(id, force = false) {
     worksheet,
     place: f?.p || "docs",
     text,
-    rich: recovered ? esc(text) : safeDocument({ ...f, content: text }),
-    dirty: recovered || !f,
+    rich: safeDocument({ ...f, content: text }),
+    dirty: !f,
     zoom: 100,
     tab: "Home",
     format: { ...defaults, ...f?.format },
@@ -154,8 +135,6 @@ function openWord(id, force = false) {
   w.replaceChildren();
   showApp("office");
   wordReturn();
-  if (id === 91 && phase() === 3 && !demo)
-    $("#observation").focus({ preventScroll: true });
 }
 function wordReturn() {
   $(".backstage")?.remove();
@@ -173,8 +152,7 @@ function wordReturn() {
   const sheet = d.worksheet
     ? `<div class="reportLine">YEAR 7 SCIENCE <span>FIELD NOTES</span></div><h2>Life on the reef</h2><p>${reefIntro}</p><b>Observation</b>`
     : "";
-  const editable = d.id !== 90 || lab;
-  d.read = !editable;
+  d.read = false;
   w.innerHTML = `<div id="wordBody"><div class="sysTop wordTop">${img("winWord")}<button id="autoSave" onclick="toggleWordAuto()" title="AutoSave to OneDrive">AutoSave <span>Off</span></button>
  <button id="saveDoc" onclick="saveReport()" title="Save (Ctrl+S)">${icon("Save", 17, "#4f327c")}</button>
  ${wordAction("undo", "Undo2", "Undo")}${wordAction("redo", "Redo2", "Redo")}
@@ -183,12 +161,11 @@ function wordReturn() {
  <div class="wordTabs">${wordTabs.map((t, i) => `<button ${i ? "" : 'id="wordFile"'} onclick="wordTab('${t}')">${t}</button>`).join("")}<div class="space"></div><button class="wordEdit" onclick="wordRead()">${icon("PenLine", 15)} Editing ${icon("ChevronDown", 11)}</button></div>
  <div class="wordRibbon"></div>
  <div class="wordWork"><div class="wordRule">${Array.from({ length: 15 }, (_, i) => "<span>" + (i + 1) + "</span>").join("")}</div>
- <div class="wordPaper">${sheet}<div role="textbox" aria-label="${d.worksheet ? "Observation" : "Document text"}" aria-multiline="true" spellcheck="true" id="observation" contenteditable="${editable}" data-placeholder="${editable ? "Click or tap here to enter text." : "Save a copy to start writing."}">${d.rich}</div></div></div>
+ <div class="wordPaper">${sheet}<div role="textbox" aria-label="${d.worksheet ? "Observation" : "Document text"}" aria-multiline="true" spellcheck="true" id="observation" contenteditable="true" data-placeholder="Click or tap here to enter text.">${d.rich}</div></div></div>
  <div class="docFoot"><span>Page 1 of 1</span><span id="wordCount"></span><span class="wordLanguage">English (United Kingdom)</span><span class="space"></span><span id="wordState"></span><button title="Read mode" onclick="wordRead()">${icon("BookOpen", 14)}</button><button title="Zoom out" onclick="wordZoom(-10)">${icon("Minus", 14)}</button><input type="range" min="60" max="180" step="10" value="100" aria-label="Zoom" oninput="wordZoom(0,+this.value)"><button title="Zoom in" onclick="wordZoom(10)">${icon("Plus", 14)}</button><span id="wordPercent"></span></div></div>`;
   bindWindow(w, $(".wordTop"));
   wordTab(d.tab);
   const ed = $("#observation");
-  if (!editable) ed.onclick = () => saveReport();
   ed.oninput = wordChanged;
   ed.oncopy = ed.oncut = () => {
     const text = window.getSelection().toString();
@@ -226,8 +203,7 @@ function wordStatus() {
   const f = file(d.id),
     fmt = d.format,
     ed = $("#observation");
-  $("#wordTitle span").textContent =
-    (f?.name || "Document1") + (d.id === 90 && !lab ? " · Read-Only" : "");
+  $("#wordTitle span").textContent = f?.name || "Document1";
   $("#wordState").textContent = d.dirty
     ? "Unsaved changes"
     : name(f?.p) + (f?.p === "cloud" ? " · ✓ Synced" : "");
@@ -287,15 +263,6 @@ function wordChanged() {
     save();
     report();
   }
-  if (current()?.word && d.id === 0) {
-    r.wordDraft = { text: d.text, rich: d.rich, dirty: true };
-    save();
-    report();
-  }
-  if (d.id === 91 && phase() === 3) {
-    r.draft = d.text;
-    save();
-  }
   wordStatus();
   scheduleWordSave();
 }
@@ -316,13 +283,11 @@ function scheduleWordSave() {
       pc.active !== "office"
     )
       return;
-    if (!lab && phase() === 3 && !validObservation(d.text)) return;
     saveReport();
   }, 1100);
 }
 function wordRead() {
   const d = pc.word;
-  if (d.id === 90 && !lab) return hint();
   d.read = !d.read;
   $("#observation").contentEditable = String(!d.read);
   wordStatus();
@@ -651,7 +616,7 @@ function wordBack(tab) {
     case "New":
       if (lab) return openWord(null);
       content =
-        "<p>Use the supplied worksheet for this activity. Try a blank document in Open lab.</p>";
+        "<p>Follow the mission instructions to open your document. Try a blank document in Practice PC.</p>";
       break;
     case "Info":
       content = `<h3>${esc(name(d.id) || "Document1")}</h3><p>${esc(pcPath(d.place))}</p>${d.id != null ? '<button onclick="properties(pc.word.id)">Properties</button>' : ""}`;
@@ -681,32 +646,13 @@ function wordBack(tab) {
   );
   bindWindow(w, $(".backstage .sysTop"));
   if (!demo) $(".backNav button").focus({ preventScroll: true });
-  if (phase() === 4) $("#exportPDF")?.scrollIntoView({ block: "nearest" });
 }
 function saveReport(after) {
   const d = pc.word;
   if (!d) return;
   if (d.id == null) return saveDialog("docs", after);
-  if (!lab && d.id === 90) {
-    if (phase() === 2 && after) return saveDialog("down", after);
-    return phase() === 2
-      ? correction(
-          "Protect the original",
-          "Choose File → Save As → Browse and save your copy in OneDrive.",
-        )
-      : correction(
-          "Open your working copy",
-          `Choose File, then open ${name(91)} in Recent.`,
-        );
-  }
   const f = file(d.id);
-  let savedWithIssue = false;
   if (!f || f.p === "bin") return saveDialog("docs", after);
-  if (!lab && d.id === 91 && !validObservation(d.text))
-    return correction(
-      "Check your observation",
-      `Type ${observationTarget()} in the observation box, then choose Save.`,
-    );
   record();
   Object.assign(f, wordData(), { modified: Date.now() });
   d.dirty = false;
@@ -715,26 +661,9 @@ function saveReport(after) {
     reviewDocument("save");
     report();
   }
-  if (current()?.word && d.id === 0) {
-    delete r.wordDraft;
-    if (!current().ok() && !demo) {
-      const advice = reportAdvice(current());
-      if (advice) {
-        savedWithIssue = true;
-        correction("Check your document", "Draft saved. " + advice);
-      }
-    }
-    report();
-  }
   wordStatus();
   render();
-  if (!lab && d.id === 91 && phase() === 3) {
-    r.draft = d.text;
-    progressAssignment();
-  } else if (
-    !savedWithIssue &&
-    (!current()?.multi || !$("#feedback").classList.contains("byteAdvice"))
-  )
+  if (!current()?.multi || !$("#feedback").classList.contains("byteAdvice"))
     success("Saved · " + f.name);
   if (typeof after === "function") after();
 }

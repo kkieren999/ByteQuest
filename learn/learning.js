@@ -430,8 +430,6 @@ function nextAction(s) {
       text: s.tip,
     };
   const step = (target, text) => ({ target, text });
-  const i = phase();
-  const p = pc.picker;
   if (!$("#pcLayer").hidden) {
     const restore = $("#restoreProp");
     if (
@@ -445,203 +443,13 @@ function nextAction(s) {
           name(resolve(s.dest)) +
           ".",
       );
-    if (!p)
-      return step(
-        ".sysCaption .exit",
-        "Close this dialog to return to the task. Keep any changes you still need.",
-      );
-    const cancel = () =>
-      step(
-        ".sysCaption .exit",
-        "Close this dialog first. Then use Show hint again.",
-      );
-    if (p.kind === "open") {
-      if (![1, 2, 3, 4].includes(i)) return cancel();
-      const folder = i <= 2 ? "down" : "cloud",
-        id = i <= 2 ? 90 : 91;
-      if (p.place !== folder)
-        return step("#pick-" + folder, "Choose " + name(folder) + ".");
-      if (!$(`[data-upload="${id}"]`))
-        return step(
-          "#pickSearch",
-          "Clear the search box to find your document.",
-        );
-      return p.selected === id
-        ? step("#confirmOpen", "Click Open.")
-        : step(
-            `[data-upload="${id}"]`,
-            "Choose " + name(id) + " and click Open.",
-          );
-    }
-    if (!(
-      (i === 2 && p.kind === "save") ||
-      (i === 4 && p.saving) ||
-      (i === 5 && p.kind === "attach")
-    ))
-      return cancel();
-    if (p.saving && pc.word?.id !== (i === 2 ? 90 : 91))
-      return step(
-        ".sysCaption .exit",
-        "Close this dialog. First open " +
-          name(i === 2 ? 90 : 91) +
-          " in Word.",
-      );
-    if (p.place !== "cloud")
-      return step("#pick-cloud", "Choose OneDrive – School on the left.");
-    if (p.kind === "attach") {
-      if ($("#pickSearch").value && !$('[data-upload="92"]'))
-        return step("#pickSearch", "Clear the search box.");
-      if (!$('[data-upload="92"]'))
-        return step(
-          "#saveType",
-          "Choose All files or PDF so you can see your PDF.",
-        );
-      return p.selected === 92
-        ? step("#confirmOpen", "Click Open to attach your PDF.")
-        : step(
-            '[data-upload="92"]',
-            `Select ${reportName()}.pdf. The Word file is your editable copy.`,
-          );
-    }
-    const ext = i === 4 ? "pdf" : "docx";
-    if ($("#saveType").value !== ext)
-      return step(
-        "#saveType",
-        "Set Save as type to " + (i === 4 ? "PDF." : "Word Document."),
-      );
-    if (
-      cleanEnding($("#saveName").value.trim().toLowerCase(), ext).replace(
-        /\.(docx|pdf)$/,
-        "",
-      ) !== reportName().toLowerCase()
-    )
-      return step(
-        "#saveName",
-        `Select the file name, type ${reportName()} and keep the .` +
-          ext +
-          " ending.",
-      );
     return step(
-      "#confirmSave",
-      p.kind === "pdf"
-        ? "Click Publish to create the PDF."
-        : "Click Save to keep your own copy.",
+      ".sysCaption .exit",
+      "Close this dialog to return to the task. Keep any changes you still need.",
     );
   }
   if (s.kind === "boot" && (s.index !== 1 || pc.active === "win"))
     return step(s.focus, s.tip);
-  if (s.kind === "download" || i === 0 || i === 1 || i >= 5) {
-    const id = s.kind === "download" ? 9 : 90;
-    if (i < 2 && file(id)) {
-      if (pc.active === "browser") {
-        const show = '[data-show="' + id + '"]';
-        if (id === 90 && $("#downloadPanel .dlLink"))
-          return step(
-            "#downloadPanel .dlLink",
-            "Choose Open file to open the worksheet in Word, or Show in folder to find it in Downloads.",
-          );
-        if ($(show))
-          return step(
-            show,
-            "Click Show in folder to locate " +
-              name(id) +
-              ". Open file only displays it.",
-          );
-        return step(
-          "#edgeDownloads",
-          "You already downloaded it. Click the Downloads arrow, then Show in folder.",
-        );
-      }
-      if (pc.active !== "win")
-        return step(explorerTask, "Return to File Explorer on the taskbar.");
-      if (r.loc !== "down")
-        return step(side("down"), "Open Downloads in the sidebar.");
-      if (!$(at(id)))
-        return step(
-          ".search input",
-          "Clear Search Downloads to see your file.",
-        );
-      return step(
-        at(id),
-        i === 1
-          ? `Double-click ${resourceName(90)} to open the worksheet.`
-          : `Click ${resourceName(9)} once to select your download.`,
-      );
-    }
-    if (pc.active !== "browser")
-      return step(edgeTask, "Click Microsoft Edge on the taskbar.");
-    if ($("#downloadPanel"))
-      return step(
-        '#downloadPanel [title="Close downloads"]',
-        "Close the Downloads panel to see the portal.",
-      );
-    if (!$(".siteBody"))
-      return step(
-        ".pdfTools button:first-child,.edgeBlank button",
-        "Click School portal to return to the assignment.",
-      );
-    return step(
-      i === 0
-        ? "#getTemplate"
-        : i === 5
-          ? "#attach"
-          : i >= 6
-            ? s.focus
-            : "#getCells",
-      i === 5
-        ? "Click Attach file. Choose OneDrive and select the PDF."
-        : i === 6
-          ? "Check the PDF name and click Submit."
-          : i === 7
-            ? "Match the full filename, including .pdf, and the submission status on your receipt."
-            : "Click the download button beside " + resourceName(id) + ".",
-    );
-  }
-  if (i >= 2 && i <= 4) {
-    if (pc.active !== "office")
-      return step(wordTask, "Return to Word using the blue W on the taskbar.");
-    const id = i === 2 ? 90 : 91;
-    if (pc.word?.id !== id) {
-      if ($("#recent" + id))
-        return step("#recent" + id, "Open " + name(id) + " in Recent.");
-      return $(".backstage")
-        ? step(
-            ".backNav [onclick*=Home]",
-            "Choose Home to see your recent files.",
-          )
-        : step("#wordFile", "Choose File to find " + name(id) + " in Recent.");
-    }
-    if ($(".backstage")) {
-      if (i === 2)
-        return $('#saveAs[aria-pressed="true"]') && $("#browseSave")
-          ? step("#browseSave", "Choose Browse to pick a folder and filename.")
-          : step("#saveAs", "Click Save As to keep your original.");
-      if (i === 4)
-        return $("#createPDF")
-          ? step("#createPDF", "Click Create PDF/XPS.")
-          : step("#exportPDF", "Choose Export in the File menu.");
-      return step(
-        ".backNav button",
-        "Click the back arrow to edit your report.",
-      );
-    }
-    if (i === 3) {
-      if (pc.word.read)
-        return step(".wordEdit", "Click Viewing to switch back to Editing.");
-      return validObservation(pc.word.text)
-        ? step("#saveDoc", "Click the Save icon or press Ctrl + S.")
-        : step(
-            "#observation",
-            `Type ${observationTarget()} in the observation box.`,
-          );
-    }
-    return step(
-      "#wordFile",
-      i === 2
-        ? "Click File, then Save As to protect the original."
-        : "Click File, then Export to make a PDF.",
-    );
-  }
   if (pc.active !== "win" || win.hidden)
     return step(
       explorerTask,
@@ -949,20 +757,6 @@ function checkDetour() {
       win.hidden ? "Your files are safe" : "Back to your files",
       nextAction(s).text,
     );
-  } else if (
-    s.kind === "download" &&
-    $(".pdfTools") &&
-    pc.active === "browser" &&
-    file(9)
-  ) {
-    correction("The worksheet is open", nextAction(s).text, false);
-  } else if (
-    phase() === 5 &&
-    pc.active === "browser" &&
-    !$("#attach") &&
-    !$("#downloadPanel")
-  ) {
-    correction("Back to the portal", nextAction(s).text, false);
   }
 }
 desk.addEventListener("dblclick", () => queueMicrotask(checkDetour));

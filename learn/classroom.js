@@ -1,7 +1,7 @@
 // Only completed practice files cross skill boundaries. Challenge data and
 // quick-check examples are isolated so that old answers cannot pass new tasks.
 function keepCourseFiles(i, files) {
-  if (![2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 14, 17, 19].includes(i)) return;
+  if (![2, 7, 9, 11, 12, 14, 17, 19].includes(i)) return;
   const book = progressBook();
   const shelf = (book.shelf ??= {});
   const roots = files.filter(
@@ -64,9 +64,6 @@ function coursePC(i) {
   // Some later challenges and their checks deliberately use a fresh set.
   if (!run.freshSet && i > 3 && book.shelf?.[3]?.some((f) => f.id === 2))
     run.files = run.files.filter((f) => f.id !== 2);
-  // Freeze the approved resource for this run, including a reload mid-download.
-  if (i === 5) run.portalVariant = book.bridge?.["portal-file"]?.variant || 0;
-  if (i === 4) run.cloudId = run.files.some((f) => f.id === 2) ? 2 : 7;
   return run;
 }
 
@@ -79,8 +76,6 @@ function independentFeedback(s, title, msg) {
       : "Check the highlighted filenames. A plain click starts a new selection.";
   if (s.kind === "search" && sel.includes(s.id ?? 6))
     return "You found it by sight. This step checks that you can use Search Downloads.";
-  if (s.kind === "assignment" && s.phase === 3)
-    return "Enter just the animal name in the observation box, then save.";
   if (title === "Wrong destination") return msg;
   if (title === "Check your location" && s.kind === "new") return msg;
   if (title === "Check your location")
@@ -125,33 +120,6 @@ function volumeAdvice(s) {
 function courseAdvice(s) {
   const cue = (target, text) => ({ target, text });
   if (s.multi || s.app === "password") return;
-  if (s.word) {
-    if (pc.active !== "office" || pc.word?.id !== 0) {
-      if (!pc.word || pc.word.id !== 0)
-        return cue(
-          explorerTask,
-          "Open " + s.brief.filename + " from Documents in File Explorer.",
-        );
-      return cue(
-        wordTask,
-        "Click the blue W on the taskbar to return to " +
-          s.brief.filename +
-          ".",
-      );
-    }
-    if ($(".backstage"))
-      return cue(
-        ".backstage button",
-        "Close the File menu with Esc to return to your document.",
-      );
-    const detail = reportAdvice(s);
-    if (detail) return cue("#observation", detail);
-    if (r.step === 2)
-      return cue(
-        "#saveDoc",
-        "The formatting is ready. Choose Save or press Ctrl + S to save your document.",
-      );
-  }
   if (s.network) {
     if ($("#flyout").hidden) return cue("#tray", s.tip);
     if (s.volumeTarget != null && $("#volume"))

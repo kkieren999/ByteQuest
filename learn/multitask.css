@@ -507,8 +507,7 @@
   font-size: 19px;
   font-weight: 500;
 }
-/* Pair the tile foreground and background in one rule. The school portal's
-   white-on-blue action buttons must not leak their text colour into these tiles. */
+/* Ensure readable tile colours on all practice pages. */
 #desktop .webLinks button {
   background: #fff;
   color: #24415f;

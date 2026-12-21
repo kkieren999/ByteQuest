@@ -27,6 +27,7 @@ const { chromium } = require("playwright");
     await p.goto(url);
     await p.waitForSelector(".acFeature");
     assert.doesNotMatch(await p.innerText("#hub"), /Skill Scan/i);
+    assert.deepEqual(await p.evaluate(() => pathwayOrder.map(ids => ids.length)), [8, 9, 4]);
     const modal = p.locator("dialog.bqBridge[open]");
     const task = async id => {
       await modal.waitFor();
@@ -65,7 +66,7 @@ const { chromium } = require("playwright");
 
     await p.click(".acMenu");
     await p.click("dialog button:has-text('Skill practice')");
-    assert.equal(await modal.locator(".choice:disabled").count(), 10);
+    assert.equal(await modal.locator(".choice:disabled").count(), 6);
     await p.keyboard.press("Escape");
     await modal.waitFor({ state: "hidden" });
 
@@ -108,41 +109,20 @@ const { chromium } = require("playwright");
     await press("Capture snip");
     await resume(2);
 
-    await open(5);
-    await task("portal-brief");
-    await press("Assignments");
-    await press("Science · Water survey draft");
-    assert.match(await modal.locator(".bridgeFeedback").innerText(), /closed/);
-    await press("Science · Water survey");
-    await next();
-    await task("portal-file");
-    await press("Resources");
-    await press("Choose River report.docx");
-    await next();
-    await p.waitForFunction(() => activity?.i === 5);
-    await p.click('#tasks [title="Microsoft Edge"]');
-    assert.match(await p.innerText(".sheet"), /Water survey/);
-    assert.match(await p.innerText("#getCells"), /River report.docx/);
-    await p.click("#getCells");
-    await p.click('[data-show="9"]');
-    await p.waitForFunction(() => r.step === 1);
-    assert.equal(await p.evaluate(() => file(9).name), "River report.docx");
-    await p.click("#backHome");
-    await p.waitForSelector(".acFeature");
-
-    await open(6);
-    await task("print-pdf");
-    await submitChoices(["Habitat.docx", "Microsoft Print to PDF", "2"], "Print in simulation");
-    await next();
-    await task("portal-calendar");
-    await submitChoices(["Add axis labels", "Thursday 14 May · 2 pm"], "Save to calendar");
-    await resume(6);
-
     await open(7);
-    await task("portal-safety");
-    await submitChoices([
+    await task("account-safety");
+    const safeSettings = [
       "Reject and report", "Only intended recipients", "Screenshots can remain", "Pause while studying",
-    ], "Apply settings");
+    ];
+    await submitChoices(["Share the code", ...safeSettings.slice(1)], "Apply settings");
+    assert.match(await modal.locator(".bridgeFeedback").innerText(), /codes private/);
+    await modal.locator(".bridgeHint").click();
+    await submitChoices(safeSettings, "Apply settings");
+    assert.ok(!(await record("account-safety")).passed);
+    await next();
+    await task("account-safety");
+    assert.match(await modal.innerText(), /contact list/);
+    await submitChoices(safeSettings, "Apply settings");
     await resume(7);
 
     await open(9);
@@ -163,7 +143,8 @@ const { chromium } = require("playwright");
     await p.reload();
     await p.click(".acMenu");
     await p.click("dialog button:has-text('Progress report')");
-    assert.match(await p.innerText("#progressReport"), /10 of 10 complete/);
+    assert.match(await p.innerText("#progressReport"), /6 of 6 complete/);
+    assert.deepEqual(await p.evaluate(() => practiceBadges()), ["Digital citizen", "Workspace ready"]);
     assert.match(await p.innerText(".prNext"), /Research & references/);
     const editStatus = p.locator(".prGroup dl div").filter({ hasText: "Edit a heading" });
     assert.match(await editStatus.innerText(), /Independent after practice/);
@@ -183,7 +164,7 @@ const { chromium } = require("playwright");
     await p.keyboard.press("Escape");
     assert.equal(await p.isVisible("#hub"), true);
     assert.deepEqual(errors, []);
-    console.log("All ten practice tasks, assisted retries, persistence, mission handoff and report passed.");
+    console.log("All six practice tasks, assisted retries, persistence, mission handoff and report passed.");
   } finally {
     await browser.close();
   }

@@ -17,18 +17,9 @@ class Control {
       this.children.push(item);
     }
   }
-  add(option) { this.append(option); }
-  remove() { this.parent.children = this.parent.children.filter(c => c !== this); }
   findAll(tag) {
     return this.children.flatMap(c => c instanceof Control
       ? [...(c.tag === tag ? [c] : []), ...c.findAll(tag)] : []);
-  }
-  querySelector(selector) {
-    assert.equal(selector, ".bqp-body");
-    assert.match(this.innerHTML, /class="bqp-body"/);
-    const body = new Control("div");
-    this.append(body);
-    return body;
   }
   get lastElementChild() { return this.children.at(-1); }
   setAttribute(name, value) { this[name] = value; }
@@ -49,10 +40,13 @@ const ctx = vm.createContext({
   document: { createElement: tag => new Control(tag) },
   Option: class { constructor(label, value) { this.value = value; } },
 });
-for (const file of ["practical-lab.js", "portal-lab.js"])
+for (const file of ["practical-lab.js", "bridge.js"])
   vm.runInContext(fs.readFileSync(path.join(__dirname, "..", file), "utf8"), ctx, { filename: file });
-const tasks = [...ctx.window.practicalTasks, ...ctx.window.portalTasks];
-assert.equal(new Set(tasks.map(t => t.id)).size, 10);
+const tasks = ctx.window.bridgeTasks;
+assert.equal(ctx.window.practicalTasks.length, 6);
+assert.equal(tasks.length, 6);
+assert.equal(new Set(tasks.map(t => t.id)).size, 6);
+assert.deepEqual(Array.from(tasks, t => t.i), [2, 2, 7, 9, 9, 13]);
 
 let passes = 0, failures = 0;
 function exercise(task, variant) {
@@ -86,16 +80,6 @@ function exercise(task, variant) {
     });
   }
 
-  if (task.id === "portal-brief" || task.id === "portal-file") {
-    const target = task.id === "portal-brief"
-      ? ["Science · Water survey", "Humanities · Local history", "Mathematics · Class poll"]
-      : ["Choose River report.docx", "Choose Town hall.png", "Choose Vote counts.xlsx"];
-    buttons()[0].onclick();
-    assert.equal(buttons().length, 3);
-    for (const btn of buttons()) if (btn.textContent !== target[variant]) result(false, btn.onclick);
-    result(true, buttons().find(btn => btn.textContent === target[variant]).onclick);
-    return;
-  }
   result(false);
   switch (task.id) {
     case "edit-shortcuts": {
@@ -130,10 +114,6 @@ function exercise(task, variant) {
       choices("Rectangle");
       break;
     }
-    case "print-pdf":
-      choices(["Habitat.docx", "Rainfall.xlsx", "Robotics.pptx"][variant],
-        "Microsoft Print to PDF", ["2", "3", "1"][variant]);
-      break;
     case "access":
       choices(["150%", "125%", "175%"][variant], variant === 1 ? "Light" : "Dark");
       break;
@@ -162,11 +142,7 @@ function exercise(task, variant) {
       correct.check();
       break;
     }
-    case "portal-calendar":
-      choices(["Add axis labels", "Add a photo credit", "Add the vote total"][variant],
-        ["Thursday 14 May · 2 pm", "Tuesday 19 May · 11 am", "Friday 22 May · 3 pm"][variant]);
-      break;
-    case "portal-safety":
+    case "account-safety":
       choices("Reject and report", "Only intended recipients", "Screenshots can remain", "Pause while studying");
       break;
     default: assert.fail("Missing scenario " + label);
@@ -175,5 +151,12 @@ function exercise(task, variant) {
 }
 
 for (const task of tasks) for (let v = 0; v < 3; v++) exercise(task, v);
-assert.equal(passes, 30);
+assert.equal(passes, 18);
+const bridge = {};
+ctx.progressBook = () => ({ bridge });
+assert.equal(ctx.window.practiceBadges().length, 0);
+for (const task of tasks) bridge[task.id] = { passed: true };
+assert.deepEqual(Array.from(ctx.window.practiceBadges()), ["Digital citizen", "Workspace ready"]);
+bridge["account-safety"].passed = false;
+assert.deepEqual(Array.from(ctx.window.practiceBadges()), ["Workspace ready"]);
 console.log(passes + " practice variants passed and " + failures + " incorrect attempts rejected.");

@@ -9,7 +9,7 @@ const appNames = {
   share: ["OneDrive", "onedrive", "#106eb7"],
   cloud: ["OneDrive", "onedrive", "#106eb7"],
   safety: ["Windows Security", "ShieldCheck", "#1666b9"],
-  privacy: ["School portal", "Globe", "#454fc5"],
+  privacy: ["Class workspace", "Globe", "#454fc5"],
   offline: ["Microsoft Edge", "edge", "#1064b8"],
   verify: ["Microsoft Edge", "edge", "#1064b8"],
 };
@@ -113,7 +113,9 @@ function workshopSteps(
       onPass,
       focus: () =>
         pc.active === "studio" || isSchoolWeb(task)
-          ? focus
+          ? app === "email" && $("#outlookNew") && !$("#outlookNew").hidden
+            ? "#outlookNew"
+            : focus
             ? "#ws-" + focus
             : '[data-do="' + answer + '"]'
           : studioTask,
@@ -140,6 +142,8 @@ function workshopSteps(
         }
         if (app === "slides" && task.stage === 1)
           await browse("#insertFromFile", book, "docs");
+        if (app === "email")
+          await tap("#outlookNew", "Select New mail in Outlook.");
         for (const [field, value] of Object.entries(actions)) {
           const selector = "#ws-" + field;
           await click(
@@ -159,8 +163,10 @@ function workshopSteps(
             600,
           );
         }
-        if (app === "email")
+        if (app === "email") {
+          await tap("#insertTab", "Open the Insert tab.");
           await browse("#mailAttach", task.filename, task.place);
+        }
         await click('[data-do="' + answer + '"]', tip, (el) => el.click());
       },
     };
@@ -441,17 +447,12 @@ function workshopSteps(
     );
     const file = integrated ? deck : report;
     const place = integrated ? "docs" : "cloud";
-    const mail = () => `${officeTabs("Message", "Insert")}
-    <div class="wsRibbon">${wsButton("send", icon("Mail", 16) + " Send", true)}<button id="mailAttach">${icon("Paperclip", 16)} Attach file</button><button id="mailBuild">Build message</button><small>Ctrl + Enter to send</small></div>
-    <div class="wsMail"><label>To ${wsField("to", "To", "", "maxlength=64")}</label><label>Subject ${wsField("subject", "Subject", "", "maxlength=60")}</label>
-    ${r.work.attach ? `<button id="removeAttach" title="Remove attachment">${icon("Paperclip", 16)} ${esc(r.work.attach)} ×</button>` : ""}
-    <textarea id="ws-body" aria-label="Message" data-field="body" maxlength="460" placeholder="Write a greeting and tell the reader what you’re sending">${esc(r.work.body || "")}</textarea>
-    <small>Practice message · Use made-up details. Nothing is sent outside this PC.</small></div>`;
+    const mail = () => outlookWeb.shell(results[0]);
     make(
       "Send a school email",
       (integrated ? "" : "Now send a separate copy for the class records. ") +
-      `Email <b>${address}</b> with subject <b>${subject}</b>. In six or more words, greet the reader, name the ${integrated ? "presentation" : "report"} and say why you’re sending it. Write your own or choose Build message. Attach <b>${file}</b> from ${integrated ? "Documents" : "OneDrive"}.`,
-      "Check the address, subject, message and attachment. Choose Send.",
+      `Choose <b>New mail</b>. Email only <b>${address}</b> with subject <b>${subject}</b>. In six or more words, greet the reader, name the ${integrated ? "presentation" : "report"} and say why you’re sending it. Write your own or choose Build message. Attach <b>${file}</b> from ${integrated ? "Documents" : "OneDrive"}.`,
+      "Choose New mail. Check the address, subject and message. Use Insert to attach the file, then choose Send.",
       mail,
       {
         to: address,
@@ -464,7 +465,7 @@ function workshopSteps(
       "send",
       (w) => !emailProblem(w, results[0]),
     );
-    Object.assign(results[0], { address, filename: file, place, subject });
+    Object.assign(results[0], { school, address, filename: file, place, subject });
   }
   if (app === "share") {
     const purpose = {
@@ -477,7 +478,7 @@ function workshopSteps(
       `Share <b>${report}</b> with the <b>${school}</b> only. ${purpose} Choose the safest way to share.`,
       "A view link lets people read updates. An edit link lets them make changes. A copy stays separate.",
       () =>
-        `<section class="wsSheet"><h3>Share “${report}”</h3><p><span id="accessSummary">Choose who will receive the file or link.</span></p>${[
+        outlookWeb.shell(results[0], `<section class="wsSheet"><h3>Share “${report}”</h3><p><span id="accessSummary">Choose who will receive the file or link.</span></p>${[
           [
             "recipient",
             "People",
@@ -499,7 +500,7 @@ function workshopSteps(
             ([k, t, opts]) =>
               `<label>${t}<select id="ws-${k}" aria-label="${t}" data-field="${k}">${opts.map((v) => `<option value="${v}" ${r.work[k] === v ? "selected" : ""}>${v.startsWith("Can ") ? "Link · " : ""}${v}</option>`).join("")}</select></label>`,
           )
-          .join("")}${wsCommands(wsButton("share", "Confirm choice", true))}</section>`,
+          .join("")}${wsCommands(wsButton("share", "Confirm choice", true))}</section>`),
       { recipient: school, permission },
       "share",
       (w) => w.recipient === school && w.permission === permission,
@@ -652,7 +653,7 @@ function workshopSteps(
     pick(
       "Investigate an error",
       example(
-        "The portal won’t open. Check the error and choose a safe first action.",
+        "The class page won’t open. Check the error and choose a safe first action.",
         "Your class page won’t load. What should you check first?",
         "OneDrive has stopped syncing. Choose a safe first action.",
       ),
@@ -670,7 +671,7 @@ function workshopSteps(
       "network",
     );
   if (app === "verify") {
-    const site = example("School portal", "Library catalogue", "Class page");
+    const site = example("Class workspace", "Library catalogue", "Class page");
     const issue = example(
       "your class is missing",
       "your loans are missing",
@@ -792,6 +793,8 @@ function workshopOpen(step, replay = false) {
       );
     }
     if (app === "email" && replay) {
+      w.mailOpen = false;
+      w.cc = w.bcc = w.to = w.body = w.subject = "";
       delete w.attach;
       delete w.attachId;
     }
@@ -837,8 +840,10 @@ function workshopOpen(step, replay = false) {
   $(studioTask).innerHTML = appBadge(app);
   $(studioTask).setAttribute("aria-label", name);
   box.style.setProperty("--tint", colour);
+  const mailWeb = app === "email" || app === "share";
+  if (mailWeb && box.dataset.app !== app) box.classList.add("max");
   box.dataset.app = app;
-  box.innerHTML = `<div class="sysTop wsTop">${appBadge(app)} ${doc}${name}<span class="space"></span>${pcControls("studio")}</div>
+  box.innerHTML = `<div class="sysTop wsTop">${mailWeb ? outlookWeb.tab() : appBadge(app) + " " + doc + name}<span class="space"></span>${pcControls("studio")}</div>
     <div class="wsContent">${step.screen()}</div>`;
   bindWindow(box, $(".wsTop"));
   showApp("studio");
@@ -900,7 +905,7 @@ function bindWorkshop(box, step) {
       if (e.key !== "Enter" || el.tagName !== "INPUT" || e.isComposing) return;
       e.preventDefault();
       if (app === "email") {
-        one(key === "to" ? "#ws-subject" : "#ws-body").focus();
+        one(key === "subject" ? "#ws-body" : "#ws-subject").focus();
         return;
       }
       if (app === "slides" && key === "title" && step.stage) {
@@ -924,6 +929,7 @@ function bindWorkshop(box, step) {
     if (one("#removeAttach"))
       one("#removeAttach").onclick = () => saveMailAttachment(null);
   }
+  if (app === "email" || app === "share") outlookWeb.bind(box, step);
   if (one("#buildFinding")) {
     const builder = (w.builder ??= {});
     const fields = ["oldLeader", "winner", "voteCount"]

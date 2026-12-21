@@ -6,12 +6,17 @@
 
   function skillStatus(book, id) {
     const run = book.runs[id + "test"] || book.runs[id + "learn"];
+    const word = book.wordStudio, drive = book.driveStudio?.[id];
     if (passedSkill(id)) {
+      if (id === 10 && word?.completed !== 9) return "Earlier credit";
+      if ([4, 5].includes(id) && !drive?.done) return "Earlier credit";
       // Historical partial credit for Explorer did not complete skill 1.
       if (id !== 1 && book.diagnostic?.passed?.includes(id)) return "Earlier credit";
       if ([1, 9].includes(id) && !book.workspacePassed?.[id]) return "Earlier credit";
       return book.taught[id] ? "Independent after practice" : "Independent";
     }
+    if (id === 10 && word) return word.completed + " of 9 core tasks";
+    if ([4, 5].includes(id) && drive) return "In progress";
     if (run?.review?.total || book.taught[id]) return "Independent check due";
     if (!run && window.bridgeTasks.some(t => t.i === id && book.bridge?.[t.id]))
       return "Practice started";
@@ -80,12 +85,13 @@
       <div class="prSheet">
         <p class="prBrand">ByteQuest Learn · ${date}</p>
         <h1 id="prTitle" tabindex="-1">My progress report</h1>
-        <p class="prSummary">${courseIds(0).concat(courseIds(1)).filter(passedSkill).length} of 19 core skills complete · ${experience(state)} XP${state.basicsComplete ? " · Computer Ready badge" : ""}</p>
+        <p class="prSummary">${courseIds(0).concat(courseIds(1)).filter(passedSkill).length} of ${courseIds(0).length + courseIds(1).length} core skills complete · ${experience(state)} XP${state.basicsComplete ? " · Computer Ready badge" : ""}</p>
         <p class="prNext"><b>Next step</b> &nbsp;${esc(recommendation(book))}</p>
         ${pathways}
       </div>
       <div class="prSheet">
         <p class="prBrand">ByteQuest Learn · ${date}</p>
+        <p class="prSummary"><b>Microsoft Word</b> · ${book.wordStudio?.completed || 0} of 9 core tasks · ${book.wordStudio?.extensions.filter(Boolean).length || 0} of 6 optional extensions</p>
         ${tasks.length ? group("Practice tasks", tasks) : ""}
         ${practiceBadges().length ? `<p class="prEarned"><b>Practice badges</b> · ${practiceBadges().join(" · ")}</p>` : ""}
         <section class="prNotes">

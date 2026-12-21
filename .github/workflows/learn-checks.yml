@@ -23,7 +23,6 @@ jobs:
           python3 build.py --preview "$RUNNER_TEMP/teacher.html"
           node tests/phase1-state.cjs "$RUNNER_TEMP/teacher.html"
           node tests/lab-scenarios.cjs
-          node tests/word-notice.cjs
           node tests/password-rules.cjs
           node tests/marking.cjs
       - name: Check the classroom workflows in Chrome
@@ -35,8 +34,18 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           curl -fsS --retry 5 --retry-connrefused "$URL" -o /dev/null
-          node tests/phase1-browser.cjs
-          STANDALONE=1 node tests/phase1-browser.cjs
-          node tests/pathways.cjs
-          node tests/password.cjs
-          node tests/rechecks.cjs
+          # Keep collecting independent results when one browser scenario fails.
+          export PREVIEW="$RUNNER_TEMP/teacher.html"
+          run_suite() {
+            echo "Running $1"
+            node "tests/$1.cjs" || { echo "::error::$1 failed"; touch "$RUNNER_TEMP/failed-$1"; }
+          }
+          (run_suite pathways) &
+          journey=$!
+          (run_suite preview; run_suite drive-studio; run_suite outlook-web; run_suite password) &
+          lessons=$!
+          run_suite word-studio
+          run_suite phase1-browser
+          STANDALONE=1 run_suite phase1-browser
+          wait "$journey" "$lessons"
+          if compgen -G "$RUNNER_TEMP/failed-*" > /dev/null; then exit 1; fi

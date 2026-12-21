@@ -112,58 +112,6 @@ const { chromium } = require("playwright"),
     assert(await p.isVisible(".pdfPage"));
     await click("#browser [title=Close]");
     await click("#backHome");
-    await require("./prerequisites.cjs")(p, 6);
-    await click(".acNav button:has-text('Missions')");
-    await click('[data-skill="6"]');
-    await task("Microsoft Edge");
-    await click("#getTemplate");
-    await click('[data-show="90"]');
-    await open(90);
-    await click("#wordFile");
-    await click("#saveAs");
-    await click("#browseSave");
-    for (let i = 0; i < 23; i++) {
-      await key(i < 12 ? "Tab" : "Shift+Tab");
-      assert(
-        await p.evaluate(() => !!document.activeElement.closest("#pcLayer")),
-      );
-    }
-    await p.fill("#saveName", "My draft");
-    await click("footer .primary");
-    await click("#playback .primary");
-    await p.waitForSelector("#playback", { state: "hidden" });
-    assert.equal(await p.inputValue("#saveName"), "My draft");
-    assert(await p.evaluate(() => win.inert && r.phase === 2));
-    await p.fill("#saveName", "Reef Report");
-    await click("#confirmSave");
-    assert(await p.isVisible("#pick-cloud.glow"));
-    await click("#pick-cloud");
-    await click("#confirmSave");
-    await p.fill("#observation", "Turtle");
-    await ctrl("s");
-    await task("File Explorer");
-    await open(90);
-    assert.match(await p.innerText("#wordTitle"), /Field Notes/);
-    assert.equal(await p.innerText("#observation"), "");
-    await task("File Explorer");
-    await folder("cloud");
-    await open(91);
-    assert.equal(await p.innerText("#observation"), "Turtle");
-    await key("F12");
-    await p.selectOption("#saveType", "pdf");
-    await key("Tab");
-    await click("#confirmSave");
-    assert.equal(await p.evaluate(() => r.phase), 5);
-    await task("Microsoft Edge");
-    await click("#attach");
-    await click("#pick-cloud");
-    await click('[data-upload="91"]');
-    await key("Enter");
-    await click("#taskHint");
-    assert(await p.isVisible('[data-upload="92"].glow'));
-    await click("#cue button:first-child");
-    await p.dblclick('[data-upload="92"]');
-    assert.equal(await p.evaluate(() => r.phase), 6);
     assert.deepEqual(errors, []);
     console.log(
       "Windows app switching, draft prompts, file identity, format, dialogs, keyboard, collision and Recycle Bin passed",

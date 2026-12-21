@@ -2,7 +2,9 @@
 
 ByteQuest Learn is a free, account-free simulator for Years 7–10 in Australian schools. Students practise Windows 11 and Microsoft 365 workflows in a desktop browser using fictional files and school tasks. All Phase 1 content, including the optional challenges, will remain free for students.
 
-The two core pathways cover **19 skills** and **10 integrated practice tasks**. Students complete the skills in order. Four optional Mastery Challenges unlock after Digital Proficiency. Students can print or save a progress report as a PDF. Teachers can record observations separately using a printable tally.
+The two core pathways cover **17 missions** and **six integrated practice tasks**. Students complete eight Digital Essentials missions followed by nine in Digital Proficiency. Microsoft Word includes nine core skills and six free extensions within one mission. Four optional Mastery Challenges unlock after Digital Proficiency. Students can print or save a progress report as a PDF. Teachers can record observations separately using a printable tally.
+
+Students organise downloads in OneDrive by school year, subject and term. They practise creating a strong passphrase, edit and export a document, and compose a message in an Outlook web simulation. These activities use fictional data and do not connect to a real Microsoft account.
 
 ## Start here
 

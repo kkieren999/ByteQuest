@@ -2,13 +2,11 @@
 (() => {
   const lessons = [
     [2, "edit-shortcuts", "snip"],
-    [5, "portal-brief", "portal-file"],
-    [6, "print-pdf", "portal-calendar"],
-    [7, "portal-safety"],
+    [7, "account-safety"],
     [9, "access", "focus"],
     [13, "source-check"],
   ];
-  const library = [...window.practicalTasks, ...window.portalTasks];
+  const library = window.practicalTasks;
   const tasks = window.bridgeTasks = lessons.flatMap(([i, ...ids]) =>
     ids.map((id, n) => {
       const task = library.find(t => t.id === id);
@@ -18,9 +16,8 @@
   );
   const record = task => progressBook().bridge?.[task.id];
   const badges = [
-    ["Portal navigator", ["portal-brief", "portal-file", "portal-calendar"]],
-    ["Digital citizen", ["portal-safety", "source-check", "focus"]],
-    ["Workspace ready", ["edit-shortcuts", "snip", "print-pdf", "access"]],
+    ["Digital citizen", ["account-safety", "source-check", "focus"]],
+    ["Workspace ready", ["edit-shortcuts", "snip", "access"]],
   ];
   window.practiceBadges = () => badges
     .filter(([, ids]) => ids.every(id => progressBook().bridge?.[id]?.passed))
@@ -53,10 +50,6 @@
   function play(task, done, fromMenu = false) {
     const book = progressBook();
     const entry = ((book.bridge ??= {})[task.id] ??= {});
-    // If the student tried another brief after help, keep that assignment
-    // until a new, independent resource check is actually needed.
-    if (task.id === "portal-file" && entry.variant == null)
-      entry.variant = book.bridge["portal-brief"]?.variant || 0;
     // Replaying never alters an earned result or pays out a second reward.
     const replay = !!entry.passed;
     const variant = entry.variant || 0;

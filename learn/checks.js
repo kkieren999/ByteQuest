@@ -61,7 +61,6 @@ function checkExample(run, steps) {
   if (original.network)
     return networkTasks(true, i === 16, variant)[i === 16 ? 0 : n];
   if (original.kind === "boot") return windowCheck(n, second);
-  if (original.kind === "assignment") return assignmentCheck(original, second);
   if (original.method === "Recycle Bin") {
     const id = pick(1, 3);
     return {
@@ -81,27 +80,6 @@ function checkExample(run, steps) {
           pc.files.find((f) => f.id === id),
           { p: "bin", prev: "down" },
         );
-      },
-    };
-  }
-  if (original.word) {
-    const task = wordTasks(true, variant, run)[n];
-    const { title, sentence } = task.brief;
-    return {
-      ...task,
-      prepare(pc) {
-        Object.assign(pc.files.find((f) => f.id === 0), noticeFile(task.brief));
-        delete pc.wordDraft;
-        if (n)
-          pc.wordDraft = {
-            text: title + "\n" + sentence,
-            rich:
-              (n === 2 ? `<b>${title}</b>` : title) +
-              "<div>" +
-              esc(sentence) +
-              "</div>",
-            dirty: true,
-          };
       },
     };
   }
@@ -149,81 +127,6 @@ function checkExample(run, steps) {
           pc.explorer.sel = pair;
         },
       };
-    case 3: {
-      const subject = pick("History", "Geography"),
-        filename = pick("Castle Report.docx", "River Report.docx");
-      if (!n) return folderTask(pick("School Projects", "Class Work"));
-      if (n === 1)
-        return folderTask(subject, schoolFolder, "Documents → Year 7");
-      if (n === 2) {
-        const target = pick("Lava Report.docx", "Volcano Survey.docx");
-        return goal(
-          renameTask(0, target, "Keep the file extension."),
-          `Rename ${sample[0]} to ${target} in Downloads.`,
-        );
-      }
-      return {
-        ...moveTo(
-          [2],
-          () => folder(schoolFolder(), subject),
-          `Documents → Year 7 → ${subject}`,
-        ),
-        body: `Move <b>${filename}</b> into <b>Documents → Year 7 → ${subject}</b>.`,
-        prepare(pc) {
-          pc.files.find((f) => f.id === 2).name = filename;
-          const year = savedFolder(pc, "Year 7");
-          pc.files.find((f) => f.dir && f.p === year.id).name = subject;
-        },
-      };
-    }
-    case 4: {
-      const id = pick(0, 3);
-      if (!n) return copy([id], "cloud", "OneDrive");
-      const saved = () =>
-        r.files.find((f) => f.source === id && f.p === "cloud").id;
-      return {
-        ...original,
-        body: `Open OneDrive and select your copy of <b>${sample[id]}</b>.`,
-        prepare(pc) {
-          pc.files.push({
-            id: pc.next++,
-            name: sample[id],
-            source: id,
-            p: "cloud",
-          });
-        },
-        focus: () => (r.loc === "cloud" ? at(saved()) : side("cloud")),
-        ok: () =>
-          pc.active === "win" &&
-          r.loc === "cloud" &&
-          sel.length === 1 &&
-          sel[0] === saved(),
-        async show({ navigate, mark }) {
-          showApp("win");
-          await navigate("cloud");
-          await mark([saved()]);
-        },
-      };
-    }
-    case 5: {
-      const worksheet = pick("Leaves.pdf", "Seeds.pdf");
-      if (!n)
-        return {
-          ...download,
-          worksheet,
-          body: `Download <b>${worksheet}</b> from the school portal in Edge. Select it in Downloads.`,
-          tip: `Choose ${worksheet}, then Show in folder.`,
-        };
-      const dest = pick("Desktop", "OneDrive");
-      return {
-        ...moveTo([9], pick("desktop", "cloud"), dest),
-        worksheet,
-        body: `Move <b>${worksheet}</b> into <b>${dest}</b>.`,
-        prepare(pc) {
-          pc.files.find((f) => f.id === 9).name = worksheet;
-        },
-      };
-    }
     case 8: {
       const folderName = pick("Fieldwork", "Research");
       if (!n) return folderTask(folderName);
@@ -329,41 +232,6 @@ function windowCheck(index, second) {
       if (index === 1 && pc.active !== id)
         await click(task, "Return to " + label + ".", () => taskApp(id));
       await click(focus(), title + ".", (el) => el.click());
-    },
-  };
-}
-function assignmentCheck(original, second) {
-  const template = second ? "Dive Log.docx" : "Ocean Notes.docx";
-  const report = second ? "Lagoon Survey" : "Ocean Report";
-  const observation = second ? "Starfish" : "Seahorse";
-  const index = original.phase;
-  const body = [
-    `Download <b>${template}</b> from the school portal in Edge.`,
-    `Open <b>${template}</b> from Downloads.`,
-    `Save a Word copy called <b>${report}</b> in OneDrive.`,
-    `Record <b>${observation}</b> as the observation and save the change.`,
-    `Publish a PDF called <b>${report}.pdf</b> in OneDrive. Keep your Word document.`,
-    `Attach <b>${report}.pdf</b> to your assignment in Edge.`,
-    `Submit the draft with <b>${report}.pdf</b> attached.`,
-    `Check which file and status the receipt confirms.`,
-  ][index];
-  return {
-    ...original,
-    body,
-    objective: body,
-    template,
-    report,
-    observation: index === 3 ? observation : undefined,
-    tip: original.tip
-      .replaceAll("Field Notes.docx", template)
-      .replaceAll("Reef Report", report),
-    prepare(pc) {
-      const f = (id) => pc.files.find((item) => item.id === id);
-      if (f(90)) f(90).name = template;
-      if (f(91) && index !== 4) f(91).name = report + ".docx";
-      if (f(92)) f(92).name = report + ".pdf";
-      if (index === 5)
-        pc.files.push({ id: pc.next++, p: "cloud", name: "Reef Report.pdf" });
     },
   };
 }

@@ -3,7 +3,7 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const order = [
-  0, 1, 2, 3, 4, 5, 6, 7, 21, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+  0, 1, 2, 4, 5, 7, 21, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
   22,
 ];
 const notes = [659, 831, 988, 1319, 1661];
@@ -44,8 +44,8 @@ const notes = [659, 831, 988, 1319, 1661];
     const grid = () => p.click(".acNav button:has-text('Missions')");
     const card = (id) => p.locator(`.acModule[data-skill="${id}"]`);
     await grid();
-    assert.equal(await p.locator(".acModule:disabled").count(), 9);
-    assert.match(await card(8).innerText(), /Complete skill 09/);
+    assert.equal(await p.locator(".acModule:disabled").count(), 7);
+    assert.match(await card(8).innerText(), /Complete skill 07/);
     for (const tab of [2, 3]) {
       await p.click(`.acTabs button:nth-child(${tab})`);
       assert.equal(await p.locator(".acModule:enabled").count(), 0);
@@ -172,7 +172,7 @@ const notes = [659, 831, 988, 1319, 1661];
     assert.ok(await p.evaluate(() => [0, 1, 2].every(certified)));
     assert.deepEqual(errors, []);
     console.log(
-      "All 23 cards, one-time reveals, sound, mute, motion, replay and resume passed.",
+      "All 21 cards, one-time reveals, sound, mute, motion, replay and resume passed.",
     );
   } finally {
     await browser.close();

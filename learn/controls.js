@@ -26,9 +26,8 @@ function practiceOptions() {
         saveReport();
       },
     ];
-    if (phase() === 3) add(...save);
     add("Save As", ["F12"], () => saveDialog());
-    if (phase() !== 3) add(...save);
+    add(...save);
     add("Open", ["Ctrl", "O"], () => wordBack("Open"));
     add("Print", ["Ctrl", "P"], () => wordBack("Print"));
   } else if (pc.active === "browser") {
@@ -492,7 +491,7 @@ function taskMenu(e) {
         items.push([() => go(loc), places[loc][1], name(loc)]);
     }
     if (id === "browser")
-      items.push([() => portal(), "Globe", "School portal"]);
+      items.push([() => edgeOpen("new", true), "Globe", "New tab"]);
     if (id === "office" && lab)
       items.push([() => openWord(null), "FilePlus2", "Blank document"]);
     if (running) {
@@ -545,17 +544,8 @@ function taskMenu(e) {
 function edgeMenu(e) {
   const tab = pc.tabs[pc.index];
   const items = [];
-  const link = e.target.closest(".edgeResource, [data-show], #attach");
-  if (link)
-    items.push([
-      () => link.click(),
-      link.id === "attach" ? "Paperclip" : "Download",
-      link.textContent.includes("Show in folder")
-        ? "Show in folder"
-        : link.id === "attach"
-          ? "Attach file"
-          : "Download",
-    ]);
+  const link = e.target.closest("[data-show]");
+  if (link) items.push([() => link.click(), "FolderOpen", "Show in folder"]);
   items.push(
     [() => edgeTravel(-1), "ArrowLeft", "Back", "Alt+←", tab.pos === 0],
     [
@@ -567,7 +557,7 @@ function edgeMenu(e) {
     ],
     [() => renderEdge(), "RotateCw", "Refresh", "F5"],
     [() => downloadPanel(), "Download", "Downloads"],
-    [() => portal(), "Globe", "School portal"],
+    [() => edgeOpen("new", true), "Globe", "New tab"],
   );
   return items;
 }
