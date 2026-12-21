@@ -34,12 +34,16 @@ const { chromium } = require("playwright");
     }
     await p.goto(url);
     if (await p.evaluate(() => speedFactor < 0.01)) {
+      await require("./prerequisites.cjs")(p, 1);
       const results = await p.evaluate(async () => {
         const failures = [];
         let tested = 0;
-        progressBook().awards = { 0: 123, 1: 234 };
-        for (const id of [0, 18, 19, 20]) progressBook().passed[id] = true;
         for (const i of [1, 9, 22]) {
+          const book = progressBook();
+          for (const id of skillOrder.slice(0, skillOrder.indexOf(i)))
+            book.passed[id] = true;
+          for (let t = 0; t < trackOf(i); t++) book.awards[t] ??= Date.now();
+          save();
           const steps = courseSteps(i, "test");
           for (let n = 0; n < steps.length; n++) {
             const task = steps[n];

@@ -1,4 +1,4 @@
-// Verify that skipping, getting help and watching a demo cannot pass a check.
+// Verify that getting help and watching a demo cannot pass a check.
 const { chromium } = require("playwright"),
   assert = require("node:assert/strict");
 (async () => {
@@ -43,12 +43,11 @@ const { chromium } = require("playwright"),
     await checkTask();
     await p.evaluate(() => localStorage.removeItem("ctrlAcademyWeek"));
     await p.reload({ timeout: 30000 });
-    await click(".acFeature .acLink");
-    await click("#beginCheck");
-    await click("#skipScreen");
-    for (let n = 0; n < 6; n++) await click("footer button:first-of-type");
-    assert.match(await p.innerText("dialog"), /0 of 6/);
-    await click("dialog .primary");
+    assert.doesNotMatch(await p.innerText("#hub"), /Skill Scan/i);
+    await require("./prerequisites.cjs")(p, 0);
+    await click(".acFeature .acPrimary");
+    assert.doesNotMatch(await p.innerText("#hub"), /Skill Scan/i);
+    assert.equal(await p.locator(".acModule:enabled").count(), 1);
     const challenge = p.locator(".acModule[data-skill='8']");
     assert.ok(await challenge.isDisabled());
     assert.match(await challenge.innerText(), /Complete skill 09/);
@@ -143,6 +142,7 @@ const { chromium } = require("playwright"),
     );
     await click("#backHome");
     await click(".acNav button:last-child");
+    await click("#skipScreen");
     await p.waitForSelector("body.inLab");
     await click("footer .primary");
     await p.waitForSelector(".acFeature");
@@ -167,7 +167,7 @@ const { chromium } = require("playwright"),
     }
     assert.deepEqual(errors, []);
     console.log(
-      "Direct entry, diagnostic skip, gating, help, resume, Show me isolation, task-only checks, Practice PC and responsive layouts passed.",
+      "Direct entry, sequential gating, help, resume, Show me isolation, task-only checks, Practice PC and responsive layouts passed.",
     );
   } finally {
     await b.close();

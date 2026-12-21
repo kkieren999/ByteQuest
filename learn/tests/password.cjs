@@ -226,7 +226,8 @@ const assert = require("node:assert/strict");
     await click(".acTabs button:nth-child(3)");
     assert.match(await p.innerText(".acGame"), /Earn Proficiency/);
     assert.equal(await p.locator(".acGame a").count(), 0);
-    // A device with pre-update qualifications can use the bonus without resitting.
+    // Keep previously earned certificates and replays. A gap in Essentials
+    // still blocks new work in Mastery Challenges on the same device.
     await p.evaluate(() => {
       const book = progressBook();
       delete book.passed[passwordSkill];
@@ -237,13 +238,14 @@ const assert = require("node:assert/strict");
     await p.reload();
     assert.equal(
       await p.evaluate(
-        () => unlocked(8) && unlocked(18) && certified(0) && certified(1),
+        () => unlocked(8) && !unlocked(18) && certified(0) && certified(1),
       ),
       true,
     );
     assert.equal(await p.evaluate(() => nextSkill()), 21);
     await click(".acNav button:has-text('Missions')");
     await click(".acTabs button:nth-child(3)");
+    assert.ok(await p.locator('.acModule[data-skill="18"]').isDisabled());
     const game = p.locator(".acGame a");
     assert.equal(
       await game.getAttribute("href"),

@@ -124,6 +124,8 @@ const academy = (() => {
       `
       <button class="choice" onclick="academy.home('awards')">${icon("Trophy")} Achievements · ${experience(state)} XP</button>
       <button class="choice" onclick="academy.basics()">${icon("MousePointer2")} ${state.basicsComplete ? "Replay Computer Basics" : "Computer Basics"}</button>
+      <button class="choice" onclick="openProgressReport()">${icon("FileText")} Progress report</button>
+      <button class="choice" onclick="openBridgeLibrary()">${icon("BookOpen")} Skill practice</button>
       <button class="choice" id="acOpenShop">${icon("Gift")} ByteShop · ${coins()} coins</button>
       <button class="choice" onclick="practice.settings()">${icon("Settings")} Settings</button>`,
     );
@@ -171,19 +173,12 @@ const academy = (() => {
   }
 
   function today() {
-    const b = progressBook(),
-      d = b.diagnostic;
-    const last = b.runs[b.last];
-    // Placement checks can leave a partially completed skill without a last run.
-    const next = nextSkill();
-    const saved =
-      last && last.mode !== "diagnostic" && canLaunch(last.i, last.mode)
-        ? last
-        : b.runs[next + "test"] || b.runs[next + "learn"];
-    const checking = d.started && !d.declined && d.index < 6;
-    const i = checking ? d.index : (saved?.i ?? next);
-    const fresh =
-      !saved && !courseCount() && !d.started && !d.declined;
+    const b = progressBook(), next = nextSkill(), last = b.runs[b.last];
+    const saved = last && canLaunch(last.i, last.mode)
+      ? last : b.runs[next + "test"] || b.runs[next + "learn"];
+    const i = saved?.i ?? next;
+    const fresh = !saved && !courseCount() && !b.started &&
+      !b.diagnostic?.started && !b.diagnostic?.declined;
     const t = i < 0 ? 2 : trackOf(i);
     const name = state.agent
       ? `, <span class="${state.agent.length > 12 ? "acLongName" : ""}">${esc(state.agent)}</span>`
@@ -197,38 +192,23 @@ const academy = (() => {
       label = '<div class="bqEyebrow">Your digital adventure starts here</div>';
       body =
         "Join Byte to master real-world digital skills through hands-on missions, earn XP and unlock rewards.";
-      action =
-        button("Start learning", "academy.begin()") +
-        button(
-          "Skill Scan · 5-minute skills check",
-          "academy.diagnostic()",
-          "Target",
-          "acLink",
-        );
+      action = button("Start learning", "academy.begin()");
     } else if (i < 0) {
       title = "You’ve mastered every skill!";
       body =
         "All three certificates are ready. Revisit your missions or explore Byte’s Sandbox (Practice PC).";
       action = button("View certificates", "academy.home('awards')");
-    } else if (checking) {
-      body = `Skill Scan ${i + 1} of 6 · ${catalogue[i][0]}`;
-      action = button("Continue check", `academy.launch(${i},'diagnostic')`);
-      if (next >= 0)
-        action += button(
-          "Start learning",
-          "academy.begin()",
-          "BookOpen",
-          "acLink",
-        );
     } else {
-      body = saved ? resumeText(saved) : catalogue[i][3];
+      body = saved ? resumeText(saved) : t === 2
+        ? "You’ve completed the core missions. Try this optional challenge or revisit your progress report."
+        : catalogue[i][3];
       action = button(
         saved ? "Continue mission" : "Start next mission",
         `academy.choose(${i})`,
       );
     }
     const heading =
-      !fresh && !checking && i >= 0
+      !fresh && i >= 0
         ? `<h2>${catalogue[i][0]}</h2>`
         : "";
     return `<section class="acFeature ${fresh ? "bqFresh" : ""}">
@@ -251,7 +231,7 @@ const academy = (() => {
   function skillCard(i) {
     const locked = !unlocked(i),
       passed = passedSkill(i),
-      // A diagnostic or an older save may already cover the preceding card.
+      // An older save may already cover the preceding card.
       prior =
         locked &&
         skillOrder
@@ -305,7 +285,6 @@ const academy = (() => {
     if (motion()) card.classList.add("acCertificateNew");
   }
   function skills(result) {
-    const b = progressBook();
     const hint =
       track && !certified(track - 1)
         ? "Earn " + tracks[track - 1] + " to unlock these skills."
@@ -318,7 +297,7 @@ const academy = (() => {
     ${result ? completion(result) : ""}
     <div class="acRow acIntro"><div><h2>${tracks[track]} · ${count(track)} / ${courseIds(track).length}</h2>
     <p>${hint}</p></div>
-    ${track === 0 && b.diagnostic.index < 6 ? button(b.diagnostic.started ? "Resume Skill Scan" : "5-minute Skill Scan", "academy.diagnostic()", "Target", "acWhite") : ""}</div>
+    ${button("Progress report", "openProgressReport()", "FileText", "acWhite")}</div>
     <div class="acModules tier${track}">${courseIds(track)
       .map(skillCard)
       .join("")}
@@ -385,7 +364,8 @@ const academy = (() => {
       .join("")}</div>
    <div class="acExtras acPair">${card(mascot("zap"), "ByteShop", `<span data-coin-count>${coins()}</span> coins to spend`, "shop()")}${card(rewardArt.profile(), "Nickname and avatar", esc(state.agent || "Choose an avatar"), "locker()")}</div>
    ${state.basicsComplete ? `<div class="bqBasicsBadge">${icon("Medal", 34)}<span><strong>Computer Ready</strong>Computer Basics completed</span></div>` : ""}
-   <div class="acIntro"><h2>My skills passport</h2><p>Earn 100 XP for demonstrating every task on your own. If you use help, you earn 25 XP for practice before checking just those tasks. Each reward is paid once.</p></div>
+   ${practiceBadges().map(name => `<div class="bqBasicsBadge">${icon("Medal",34)}<span><strong>${name}</strong>Practice badge earned</span></div>`).join("")}
+   <div class="acIntro"><h2>My skills passport</h2><p>Earn 100 XP per independent skill. Using help in the simulator earns 25 practice XP when you reach the recheck. Practice activities earn badges. Each reward is paid once.</p></div>
    <div class="acPassport">${tracks
      .map(
        (title, t) =>
@@ -416,31 +396,20 @@ const academy = (() => {
   }
   function begin() {
     const b = progressBook();
-    b.diagnostic.declined = true;
+    b.started = true;
     save();
     home("skills");
     const card = $(".acCurrent");
     card?.focus({ preventScroll: true });
     card?.scrollIntoView({ block: "nearest", behavior: "instant" });
   }
-  function diagnostic() {
-    const d = progressBook().diagnostic;
-    if (d.index >= 6) return summary();
-    modal(
-      d.started ? "Continue your Skill Scan" : "Skill Scan · Find your starting point",
-      `<div class="briefing">${byteArt}<p>Hi, I’m Byte! Try six skill checks with 17 short steps in total. Each skill you demonstrate counts towards Digital Essentials.</p></div><p class="note">About five minutes · No timer. Choose <b>Practise later</b> to pause this skill and keep completed steps. Your progress saves here.</p>
-   <button class="primary" id="beginCheck" onclick="academy.launch(${d.index},'diagnostic')">${d.started ? "Continue" : "Start Skill Scan"} ${icon("ArrowRight")}</button>`,
-    );
-  }
   function launch(i, mode, reset = false, freshCheck = false) {
     if (!catalogue[i] || !canLaunch(i, mode)) return;
     const b = progressBook(),
       k = i + mode;
-    if (mode === "diagnostic") {
-      b.diagnostic.started = true;
-      b.diagnostic.declined = false;
-    } else if (b.diagnostic.index < 6) b.diagnostic.declined = true;
-    if (b.reveal === i && mode !== "diagnostic") delete b.reveal;
+    if (startBridge(i, () => launch(i, mode, reset, freshCheck))) return;
+    b.started = true;
+    if (b.reveal === i) delete b.reveal;
     if (reset && mode === "test") delete b.runs[i + "learn"];
     const createRun = () => ({ ...coursePC(i), i, mode });
     let run = reset ? createRun() : b.runs[k] || createRun();
@@ -459,48 +428,10 @@ const academy = (() => {
     b.last = k;
     save();
 
-    const open = () => startPC({ i, mode, k, steps, run: b.runs[k] });
-    if (mode === "diagnostic") return launchScreen(open);
-    open();
-  }
-  function diagnosticNext(ok) {
-    const b = progressBook(),
-      d = b.diagnostic,
-      i = activity.i;
-    if (!d.passed.includes(i) && !d.skips.includes(i))
-      d[ok ? "passed" : "skips"].push(i);
-    if (!ok && r.step && !b.runs[i + "test"] && !passedSkill(i)) {
-      rememberExplorer();
-      b.runs[i + "test"] = { ...structuredClone(r), mode: "test" };
-    }
-    delete b.runs[activity.k];
-    delete b.last;
-    d.index = i + 1;
-    save();
-    if (d.index >= 6) return summary();
-    if (!ok) return launch(d.index, "diagnostic");
-    home();
-    modal(
-      "Skill demonstrated",
-      `<p>${i === 1 && !passedSkill(i) ? "You’ve covered the File Explorer tasks. Continue with tabs and split screen in Windows & multitasking." : catalogue[i][0] + " counts towards Digital Essentials. You can move on."}</p>
-    <button class="primary" id="nextCheck" onclick="academy.launch(${d.index},'diagnostic')">Next · ${catalogue[d.index][0]} ${icon("ArrowRight")}</button>`,
-    );
-  }
-  function summary() {
-    const d = progressBook().diagnostic;
-    home();
-    modal(
-      "Your starting point",
-      `<div class="briefing">${mascot("zap")}<p>You passed <b>${d.passed.length} of 6 checks</b>.</p></div>
-   ${d.passed.includes(1) && !passedSkill(1) ? `<p>${d.passed.length - 1} full skills complete. File Explorer basics are done too. Continue with tabs and split screen.</p>` : ""}
-   ${d.passed.length ? '<p class="note">Already covered · ' + d.passed.map((i) => (i === 1 && !passedSkill(i) ? "File Explorer basics" : catalogue[i][0])).join(", ") + "</p>" : ""}
-   <p>${d.skips.length ? "Practise next · " + d.skips.map((i) => catalogue[i][0]).join(", ") : "You can move straight to the remaining challenges."}</p>
-   <button class="primary" onclick="academy.home('skills',0)">See my pathway</button>`,
-    );
-    chime(state.gear?.Sound || "level");
+    startPC({ i, mode, k, steps, run: b.runs[k] });
   }
   function finish() {
-    const { i, k, mode } = activity,
+    const { i, k } = activity,
       b = progressBook(),
       t = trackOf(i),
       before = experience(state);
@@ -509,18 +440,6 @@ const academy = (() => {
     const locked = rewardBook.items.filter(
       (x) => x.unlock && !rewardBook.owns(x),
     );
-    // The short diagnostic covers only the original Explorer section.
-    if (mode === "diagnostic" && i === 1) {
-      if (!passedSkill(i) && !b.runs["1test"] && !b.runs["1learn"])
-        b.runs["1test"] = {
-          ...freshPC(i),
-          i,
-          mode: "test",
-          step: activity.steps.length,
-          boot: 3,
-        };
-      return diagnosticNext(true);
-    }
     if ([1, 9].includes(i))
       b.workspacePassed = { ...b.workspacePassed, [i]: true };
     const completedFiles = r.review?.courseFiles || r.files;
@@ -540,7 +459,6 @@ const academy = (() => {
     save();
     score();
     chime(state.gear?.Sound || "level");
-    if (mode === "diagnostic") return diagnosticNext(true);
     const xp = experience(state) - before,
       earned = certified(t) && !was;
     // Only this render celebrates the pass. Reloads and later visits resume normally.
@@ -558,11 +476,8 @@ const academy = (() => {
     home("skills", earned ? t : reveal === undefined ? t : trackOf(reveal), { i, earned, xp, details });
     playEffect($(".acComplete"), state.gear?.Effect || "classic");
   }
-  function skipDiagnostic() {
-    if (activity?.mode === "diagnostic") diagnosticNext(false);
-  }
   function restart() {
-    const { i, mode } = activity;
+    const { i } = activity;
     if (r.review?.total)
       return modal(
         "Restart this task?",
@@ -570,7 +485,7 @@ const academy = (() => {
       );
     modal(
       "Restart this skill?",
-      `<p>Start again from task 1 of this skill. You keep completed skills and XP.</p><button class="primary" onclick="academy.launch(${i},'${mode === "diagnostic" ? mode : "test"}',true)">Restart skill</button>`,
+      `<p>Start again from task 1 of this skill. You keep completed skills and XP.</p><button class="primary" onclick="academy.launch(${i},'test',true)">Restart skill</button>`,
     );
   }
   function help() {
@@ -583,15 +498,15 @@ const academy = (() => {
           ${mascot("click")}
         </div>
         <ol>
-          <li><h3>Pick a starting point</h3>Jump into your first mission or take the optional 5-minute Skill Scan to see what you already know.</li>
-          <li><h3>Try it yourself</h3>Stuck? Choose <b>Hint</b> for a clue or <b>Show me</b> for a demo. Then give it another go.</li>
+          <li><h3>Start with Laptop basics</h3>Read each mission and try it yourself. Work through the cards in order. You can pause and return on this browser.</li>
+          <li><h3>Ask for help</h3>Stuck? Choose <b>Hint</b> for a clue, <b>Show steps</b> in practice or <b>Show me</b> in the simulator. Then give it another go.</li>
           <li><h3>Unlock the next skill</h3>Complete a skill to open the next card. You can replay any skill you’ve finished.</li>
         </ol>
         <div class="bqGuideSave">${icon("Monitor", 20)}${practice.statusText()}</div>
         <div class="bqGuideActions">
           <details>
             <summary>Levels &amp; safety tips ${icon("ChevronDown", 18)}</summary>
-            <div><b>Pace.</b> Aim for 15–20 minutes a day. You can finish Essentials in one sitting or over two or three days.</div>
+            <div><b>Pace.</b> Work at your own pace. Pause between skills or open your progress report to see what to do next.</div>
             <div><b>Checks.</b> If you use help, you’ll try a new example on your own at the end. Pass ten checks for Essentials and nine more for Proficiency. Mastery is optional and includes four challenges. Completing a pathway unlocks your personalised certificate.</div>
             <div><b>Stay safe.</b> Files, emails and uploads are simulated. Always use made-up information.</div>
           </details>
@@ -698,10 +613,8 @@ const academy = (() => {
     enterPC,
     choose,
     launch,
-    diagnostic,
     begin,
     finish,
-    skipDiagnostic,
     restart,
     help,
     basics: firstSteps,
@@ -792,7 +705,7 @@ function drawCertificate(canvas, tier, name, date, skills, mascotImage) {
     circle(-39,-20,5,rule);circle(0,-38,5,rule);circle(39,-20,5,rule);
   }
   ctx.restore();
-  text("LEVEL " + (tier + 1), 1370, 131, 24, 700, deep, "right", 220);
+  text(tier === 2 ? "OPTIONAL" : "LEVEL " + (tier + 1), 1370, 131, 24, 700, deep, "right", 220);
   text("PATHWAY COMPLETE", 1370, 160, 20, 600, muted, "right", 260);
   line(100, 213, 1584, 213, rule);
   text("CERTIFICATE OF ACHIEVEMENT", w / 2, 275, 30, 700, deep);
@@ -820,7 +733,7 @@ function drawCertificate(canvas, tier, name, date, skills, mascotImage) {
   });
   line(112, 1061, 1572, 1061, rule);
   text("Awarded " + date, 120, 1111, 29, 600, deep, "left", 690);
-  text("ByteQuest · Year 7 digital skills", 1560, 1111, 27, 600, muted, "right", 690);
+  text("ByteQuest · Years 7–10 digital skills", 1560, 1111, 27, 600, muted, "right", 690);
   spark(842, 1102, 16, accent);
 }
 function certificatePDF(title) {

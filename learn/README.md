@@ -1,12 +1,31 @@
-# ByteQuest · Year 7 digital skills
+# ByteQuest Learn · Years 7–10 digital skills
 
-For a single-file version, download [Ctrl-Academy.html](./Ctrl-Academy.html) and open the saved file in your browser. Run `python3 build.py` after changing the sources to regenerate it.
+A free Windows 11 and Microsoft 365 learning simulator for Australian schools. Use a desktop browser with a keyboard and mouse. Run `python3 -m http.server 3000` from this directory and visit http://localhost:3000 for a local preview. The [published game](https://kkieren999.github.io/ByteQuest/learn/) follows the main branch.
 
-A self-paced Windows 11 learning simulator for a desktop browser with a keyboard and mouse. Open [ByteQuest](https://kkieren999.github.io/Ctrl-Academy/) to start on the dashboard. For development, run `python3 -m http.server 3000` and visit http://localhost:3000.
+Run `python3 build.py` from this directory to generate a standalone copy named `Ctrl-Academy.html`. Regenerate it after any source change. Browser file storage behaves differently from hosted storage.
+
+## Phase 1 review
+
+Build a separate test copy from this directory using the following command.
+
+```sh
+python3 build.py --preview ../ByteQuest-Phase-1-Preview.html
+```
+
+Open the generated file in a desktop browser. The student journey uses a separate preview save. Sample missions use temporary progress that clears on refresh. The test chooser only exists in the preview. Keep generated previews out of the published site.
+
+The following checks use Node without installing packages. The state checks use simulated DOM controls and cover both linked scripts and the standalone build. Passing these tests does not qualify layout or PDF output.
+
+```sh
+python3 build.py
+node tests/lab-scenarios.cjs
+node tests/phase1-state.cjs ../ByteQuest-Phase-1-Preview.html
+node tests/password-engine.cjs
+```
+
+With Playwright and Chromium installed, run `node tests/phase1-browser.cjs` against the local game on port 3000. Use `STANDALONE=1 node tests/phase1-browser.cjs` to exercise the normal offline build. See [release checks](../docs/phase-1.md#release-checks) for manual review.
 
 ## ByteQuest
-
-![ByteQuest home with Start learning, the optional skills check and Practice PC](docs/digital-playground.png)
 
 ByteQuest uses shared colours, typography, control styles and motion preferences in `design-system.css`. The dashboard and passport are in `academy.js` and `academy.css`. Windows applications keep their own interface styles. The three fonts and their licences live in `assets/`.
 
@@ -27,27 +46,27 @@ Open **ByteQuest menu → ByteShop** on Home or the coin balance during a task. 
 
 Run `node tests/rewards.cjs` with the development server running to exercise purchase, setup, lesson continuity and persistence.
 
-## Start a self-paced week
+## Start a classroom pilot
 
-1. On **Quest Hub**, choose **Skill Scan · 5-minute skills check** or **Start learning**. The optional diagnostic includes the first six Essentials skills. It has no timer. **Practise later** keeps the finished steps of the current skill. Students can continue it from Skills. Both starting routes offer the same optional full-screen warm-up. The Windows check gives credit for the File Explorer tasks. Students continue with tabs and multitasking. The other five checks give credit for the whole skill.
-2. On **Missions**, complete the numbered cards in order. Future cards show a lock and the skill to complete first. Completed skills stay open for practice. The optional skills check can give credit for later cards, so the next card is the first unfinished one. **Hint** points to the next action. **Show me** demonstrates it on a copy, leaving the student's work in place. At the end, only tasks where the student used help come back for a quick check. Each check gives a different example of the same action, with the required files or data already in place. Using help again moves that task to the end of the remaining checks and alternates between two examples. Reloading or resuming keeps the current target and the student’s work. Closing the page saves the queue in this browser.
-3. A first independent pass shows the completed mission, earned rewards and the next available mission on Home. Choose **Start next mission** to go straight in, or select **Missions** to see the new card unlock. The reveal respects sound and motion settings. Each pathway ends with a certificate level, unlocked by independent completion. Enter your name to update the live A4 preview, then download or print it. All three certificates remain available in **ByteQuest menu → Achievements**.
-4. Return to **Home** to resume a saved task or quick check. The progress bar opens the current pathway. **Sandbox** is the separate Practice PC.
-5. On **Achievements**, review the skills passport, rewards and certificates. Completing a skill with help earns 25 practice XP once. Demonstrating every task independently, including any quick checks, earns 100 XP once. Printed and downloaded certificates include the qualification, earned date, entered name and the skills the student passed. Names stay in the preview only, never in the browser progress record. A student can download another copy later by entering the name again.
+1. Choose **Start learning** and read the first instruction. Try the task before asking for a hint or demonstration. Help remains available.
+2. Complete the numbered missions in order. Future cards show a lock and the skill needed first. Completed skills stay open for practice. When students use **Hint** or **Show me**, a follow-up check asks them to complete the task independently. Earlier earned credits remain visible.
+3. Work through the ten integrated practice tasks when they appear. Examples include reading a portal announcement, choosing the right assignment resource, using feedback to plan a revision, snipping an area without private details, adjusting contrast, saving a PDF and checking an AI draft against a source.
+4. Return to **Home** to resume. **Sandbox** opens the separate Practice PC. In **Achievements**, review progress and earned certificates. All core skills and optional challenges are free.
+5. Open the progress report from the skills view or ByteQuest menu. Choose **Print or save as PDF**. An optional reflection appears in the printed copy and is discarded when the report closes. Keep identifying details out of reflections.
 
-| Pathway | What students do | Suggested pace |
+| Learning sequence | What students do | Pilot plan |
 | --- | --- | --- |
-| Digital Essentials | Connect to Wi-Fi, adjust volume, arrange windows, manage tabs, research in Edge, save notes in Word, select files, organise folders, check OneDrive, locate downloads, submit a report, recover work, protect an account and practise making a secure password | Roughly 40–55 minutes across one to three days |
-| Digital Proficiency | Recover, pin and group tabs, compare sources, paste plain text, edit Word documents, use formulas and charts, present findings, reference sources, email and share safely, troubleshoot and complete an integrated challenge | Roughly 85–115 minutes including Essentials, across one week |
-| Digital Mastery | Four optional challenges in file organisation, spreadsheet accuracy, safe research and multitasking, plus a link to The Password Game | Extra time for fast finishers |
+| Digital Essentials · 10 skills | Manage the laptop, switch windows, organise files, use a school portal, submit work, recover files and practise account safety. | Lessons 1–2 |
+| Digital Proficiency · 9 skills | Edit documents, work with data and charts, present findings, check sources, communicate safely and solve technical problems. | Lessons 3–4 |
+| Mastery Challenges · 4 optional challenges | Organise archives, correct a spreadsheet, check an AI claim and practise advanced multitasking. | Lessons 5–6 if needed |
 
-Essentials has ten skills and Proficiency has nine. Each ends with a practical challenge followed by a certificate level. Digital Proficiency opens after Essentials. Mastery is optional and earns a badge and a personalised certificate. Time estimates need classroom testing. Browser-only progress and certificates are intended for formative practice. For assessed work, observe the student completing an unfamiliar example on their own.
+The core estimate of four 50-minute lessons needs classroom testing. Use the [pilot guide](../docs/pilot-guide.md) to observe independent transfer before and after practice. Reports reflect one browser profile. Use a fresh document outside the simulator for classroom evidence.
 
 The Windows environment and school software are simulations. The spreadsheet, presentation, email, OneDrive, Wi-Fi and research activities offer the controls needed for those tasks. They do not connect to real apps or accounts. Use the supplied practice data. The school portal is generic.
 
 ## Starting on a shared PC
 
-Choose **ByteQuest menu → Computer Basics** for optional two-minute practice with the mouse, files and windows. Finish to earn the **Computer Ready** badge in Achievements. The menu then offers **Replay Computer Basics**. Both dashboard routes use the same 19 core skills. The four optional challenges are separate. Progress belongs to this browser profile, so different students should use separate browser profiles. Reset progress in Settings only when the next student can start fresh.
+Choose **ByteQuest menu → Computer Basics** for optional two-minute practice with the mouse, files and windows. Finish to earn the **Computer Ready** badge in Achievements. The menu then offers **Replay Computer Basics**. The four optional challenges are separate. Progress belongs to this browser profile, so different students should use separate browser profiles. Reset progress in Settings only when the next student can start fresh.
 
 ## What counts as independent work
 
@@ -62,7 +81,7 @@ Choose **ByteQuest menu → Computer Basics** for optional two-minute practice w
 
 - **Digital Essentials → Windows & multitasking** starts with an interactive desktop guide. Students open a library page, move a tab out and back, snap Edge beside Word, adjust the divider, copy a fact, save the document and close both windows. Byte can restore accidentally closed tabs.
 - **Digital Proficiency → Efficient workflows** includes switching apps, recovering tabs, returning to a pinned page, grouping tabs by subject and comparing articles to answer a question. Students paste a visibly formatted fact into Word as plain text. Right-click a group label to change its name or colour. The Word lesson keeps an assignment brief alongside the document on laptop-sized displays.
-- **Digital Mastery → Productivity power user** includes Task view, virtual desktops, two simulated displays, three- and four-window layouts, two tab groups, clipboard history, a keyboard round and an assignment challenge.
+- **Mastery Challenges → Productivity power user** includes Task view, virtual desktops, two simulated displays, three- and four-window layouts, two tab groups, clipboard history, a keyboard round and an assignment challenge.
 - During a multitasking activity, the simulator keeps the open tabs, window positions and documents between related tasks. It saves a practice clipboard and the current workspace in this browser. New scenarios and quick checks set up their own examples. In Task view, use the pencil to rename a desktop or drag a window preview onto a different desktop.
 - **Practice PC** includes the same window and tab controls. Open a new Edge tab to find the simulated library. Drag a tab along its row to move it or down to make a second window. Hover over maximise for Snap Layouts or drag a title bar to an edge or corner. Drag the divider to resize both halves.
 - Use **On-screen keys** in a task or **Shortcuts** at the top for combinations reserved by the operating system or browser. Physical shortcuts work when the page receives them. The simulation cannot intercept every shortcut, even in full screen. It supports two Edge windows, up to six virtual desktops and a practice clipboard. The display exercise divides one browser area into two monitors.
@@ -82,10 +101,10 @@ Double-click **Password Forge** on the **Practice PC** desktop (or select it and
 ## Saving work in class
 
 - Each browser profile has **one shared practice save**. Return to the same site in the same browser profile on the same device. Use individual school browser profiles on shared devices. Clearing site data, closing a private window or signing out of a temporary school profile can remove progress.
-- Diagnostics, module checkpoints, simulated files, Open lab work, XP, rewards and preferences save automatically to `localStorage` under `ctrlAcademyWeek`. The app reuses existing Guest practice saves. No account, class code, external service or teacher approval is required. There is no live teacher dashboard or cross-device sync. Previous encrypted accounts and remote records are separate and are neither imported nor erased.
+- Module checkpoints, simulated files, Open lab work, XP, rewards and preferences save automatically to `localStorage` under `ctrlAcademyWeek`. The app reuses existing Guest practice saves. Students can start without an account or class code. Check school approvals before classroom use. There is no live teacher dashboard or cross-device sync. Previous encrypted accounts and remote records are separate and are neither imported nor erased.
 - **Progress saved** confirms a local save. If browser storage is blocked or full, the app warns you. Use one tab. File storage for a downloaded HTML copy varies by browser and is separate from the hosted site.
 - Use the **Settings** gear for sound, read-aloud, hints, demonstration speed, contrast, text size, shortcut display, motion and an optional made-up nickname and avatar. Use practice information only. The certificate name stays on screen and is excluded from the practice save.
-- **Settings → Reset progress → Reset progress** clears both qualifications, badges, module progress, the diagnostic, warm-up, Open lab files, rewards, nickname and avatar for this browser profile. Sound and learning preferences remain. **Cancel** or **Esc** leaves progress intact. Restart level and Reset lab are separate controls.
+- **Settings → Reset progress → Reset progress** clears qualifications, badges, module progress, warm-up, Open lab files, rewards, nickname and avatar for this browser profile. Sound and learning preferences remain. **Cancel** or **Esc** leaves progress intact. Restart level and Reset lab are separate controls.
 - For previous administrators, the app no longer uses the old GitHub sync service. If you connected a token specifically for that service and have finished with it, you can revoke it in GitHub settings. The old service and private repository are managed separately.
 
 ## Full screen and shortcuts
@@ -112,7 +131,7 @@ The technique on the lesson card is a suggestion. Use the toolbar, a context men
 
 Run `node tests/unlocks.cjs` to check skill order across all three pathways, card reveals, sound, reduced motion and replays. Run `node tests/certificates.cjs` to exercise all three locked and earned certificate levels, live previews, PDF downloads and name privacy; set `STANDALONE=1` to test the offline copy. Isolated lesson tests use `tests/prerequisites.cjs` to start with the required skills complete.
 
-Run `node tests/multitask.cjs` for all three multitasking sections, `node tests/workspace-recovery.cjs` for mistakes, alternative layouts, document repair and shortcut assessment, and `node tests/workspace-checks.cjs` for alternate tasks, demonstrations and resume. Run `node tests/password.cjs` to exercise the temporary inputs, rule feedback, demonstration, quick checks and optional game link. Run `node tests/pathways.cjs` for qualifications, PDF downloads and the three project challenges. Set `SMALL=1` for the 1024 × 640 laptop walkthrough. Use `node tests/classroom.cjs` to test incorrect answers, alternate formulas, file attachments, direct Wi-Fi recovery and coaching. Use `node tests/coaching.cjs` for diagnostic skips, demonstrations and the responsive dashboard. Run `node tests/rechecks.cjs` to verify the practice queue, a repeat PDF export and resuming a hand-in. Use `node tests/examples.cjs` to check changed folder names, file moves and spreadsheet ranges.
+Run `node tests/multitask.cjs` for all three multitasking sections, `node tests/workspace-recovery.cjs` for mistakes, alternative layouts, document repair and shortcut assessment, and `node tests/workspace-checks.cjs` for alternate tasks, demonstrations and resume. Run `node tests/password.cjs` to exercise the temporary inputs, rule feedback, demonstration, quick checks and optional game link. Run `node tests/pathways.cjs` for qualifications, PDF downloads and the three project challenges. Set `SMALL=1` for the 1024 × 640 laptop walkthrough. Use `node tests/classroom.cjs` to test incorrect answers, alternate formulas, file attachments, direct Wi-Fi recovery and coaching. Use `node tests/coaching.cjs` for demonstrations and the responsive dashboard. Run `node tests/rechecks.cjs` to verify the practice queue, a repeat PDF export and resuming a hand-in. Use `node tests/examples.cjs` to check changed folder names, file moves and spreadsheet ranges.
 
 Install Playwright using `npm install --no-save playwright`, then `npx playwright install chromium`. Alternatively set `CHROMIUM` to a local Chromium executable. Use `URL` to specify a different server address.
 

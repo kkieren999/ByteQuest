@@ -20,29 +20,26 @@ const { chromium } = require("playwright");
     await p.goto(process.env.URL || "http://localhost:3000");
     async function start(id, v = 0) {
       await p.mouse.move(350, 5);
+      const target = await p.evaluate((id) =>
+        [1, 9, 22].find((i) => courseSteps(i, "test").some((s) => s.multi === id)),
+      id);
+      assert.ok(target, "Unknown workspace task " + id);
+      await require("./prerequisites.cjs")(p, target);
       await p.evaluate(
-        ([id, v]) => {
+        ([i, id, v]) => {
           const b = progressBook();
-          progressBook().awards = { 0: 123, 1: 234 };
-          for (const id of [0, 18, 19, 20]) progressBook().passed[id] = true;
-          for (const i of [1, 9, 22]) {
-            const step = courseSteps(i, "test").findIndex(
-              (s) => s.multi === id,
-            );
-            if (step < 0) continue;
-            const run = { ...freshPC(i), i, mode: "test", step };
-            if (v) {
-              const original = structuredClone(run);
-              original.alternate = v === 2;
-              run.review = { pending: [original], total: 1 };
-            }
-            delete b.passed[i];
-            b.runs[i + "test"] = run;
-            academy.launch(i, "test", false, !!v);
-            return;
+          const step = courseSteps(i, "test").findIndex((s) => s.multi === id);
+          const run = { ...freshPC(i), i, mode: "test", step };
+          if (v) {
+            const original = structuredClone(run);
+            original.alternate = v === 2;
+            run.review = { pending: [original], total: 1 };
           }
+          delete b.passed[i];
+          b.runs[i + "test"] = run;
+          academy.launch(i, "test", false, !!v);
         },
-        [id, v],
+        [target, id, v],
       );
       await stage(id);
     }

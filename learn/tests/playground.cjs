@@ -73,6 +73,7 @@ const url = offline
     await p.waitForSelector(".acCurrent");
     assert.ok(await guide.isHidden());
 
+    await require("./prerequisites.cjs")(p, 0);
     // Exercise an old save with a mascot ID and perk. Opening the shop and
     // spending credits should immediately update both visible balances.
     await p.evaluate(() => {

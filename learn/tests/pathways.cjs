@@ -1,4 +1,4 @@
-// Walk both qualifications through the student UI with a disposable browser.
+// Walk all 23 simulator missions in order through the student UI.
 const { chromium } = require("playwright"),
   assert = require("node:assert/strict");
 (async () => {
@@ -44,7 +44,7 @@ const { chromium } = require("playwright"),
       assert.ok(await p.evaluate((i) => passedSkill(i), i), "skill " + i);
       console.log("Passed", i, await p.evaluate((i) => catalogue[i][0], i));
     };
-    const moduleStart = async (i) => {
+    const launch = async (i) => {
       await key("Escape");
       await click(".acNav button:has-text('Missions')");
       await click(
@@ -57,10 +57,6 @@ const { chromium } = require("playwright"),
       assert.equal(await p.locator("dialog[open]").count(), 0);
       await p.waitForFunction((i) => activity?.i === i, i);
     };
-    const launch = async (i) => {
-      if (i < 6) await click("#nextCheck");
-      else await moduleStart(i);
-    };
     const verify = async (i) => {
       await click(".acComplete button:has-text('Get my certificate')");
       await fill("#award input", "Avery Quick");
@@ -70,7 +66,8 @@ const { chromium } = require("playwright"),
         p.waitForEvent("download"),
         click("#certDownload"),
       ]);
-      assert.match(d.suggestedFilename(), /Digital .*\.pdf/);
+      const names = ["Digital Essentials", "Digital Proficiency", "Mastery Challenges"];
+      assert.equal(d.suggestedFilename(), "ByteQuest - " + names[i] + ".pdf");
       if (process.env.CERT_DIR)
         await d.saveAs(process.env.CERT_DIR + "/certificate" + i + ".pdf");
       assert.equal(
@@ -146,9 +143,8 @@ const { chromium } = require("playwright"),
       await click('[data-show="' + id + '"]');
     };
     await p.goto(url);
-    await click(".acFeature .acLink");
-    await click("#beginCheck");
-    await require("./warmup.cjs")(p);
+    await require("./prerequisites.cjs")(p, 0);
+    await launch(0);
     await connect();
     await step(1);
     await click("#tray");
@@ -160,8 +156,10 @@ const { chromium } = require("playwright"),
     await click("#win [title=Minimise]");
     await click(explorer);
     await go("pics");
-    await wait("#nextCheck");
+    await step(4);
     assert.equal(await p.evaluate(() => passedSkill(1)), false);
+    await require("./multitask.cjs")(p, 1);
+    await passed(1);
     await launch(2);
     await multi(2, 8);
     await step(1);
@@ -206,9 +204,6 @@ const { chromium } = require("playwright"),
     await go("docs");
     await key("Control+v");
     await passed(5);
-    await moduleStart(1);
-    await require("./multitask.cjs")(p, 1);
-    await passed(1);
     await launch(6);
     await download(90);
     await open(90);
@@ -386,7 +381,13 @@ const { chromium } = require("playwright"),
     await doIt("cite");
     await ai();
     await passed(20);
+    await launch(22);
+    await require("./multitask.cjs")(p, 22);
+    await passed(22);
+    assert.equal(await p.evaluate(() => courseCount()), 23);
+    assert.equal(await p.evaluate(() => nextSkill()), -1);
     await key("Escape");
+    await verify(2);
     await click(".acTools button[title=Settings]");
     await click("#resetProgress");
     await click("#confirmReset");
@@ -398,7 +399,7 @@ const { chromium } = require("playwright"),
     );
     assert.deepEqual(errors, []);
     console.log(
-      "Both certificates, resume, reset and independent progression passed.",
+      "All three certificates, resume, reset and independent progression passed.",
     );
   } catch (e) {
     console.error(

@@ -1,4 +1,4 @@
-// Practice, checks and the diagnostic have separate PCs.
+// The practice PC and checks have separate workspaces.
 const catalogue = [
   [
     "Laptop basics",
@@ -15,8 +15,8 @@ const catalogue = [
   [
     "Keyboard & mouse",
     "MousePointerClick",
-    5,
-    "Select separate files and copy them together.",
+    9,
+    "Edit a heading, make a safe snip and copy files together.",
   ],
   [
     "Files & folders",
@@ -33,20 +33,20 @@ const catalogue = [
   [
     "Downloads",
     "Download",
-    4,
-    "Download a school resource, locate it and put it away.",
+    8,
+    "Find an assignment in the school portal, choose a resource and organise your download.",
   ],
   [
     "Save & submit",
     "ClipboardCheck",
-    6,
-    "Complete a Word assignment, submit a PDF and check the receipt.",
+    10,
+    "Print to PDF, act on feedback, plan a deadline and submit a Word assignment.",
   ],
   [
     "Safety & recovery",
     "ShieldCheck",
-    4,
-    "Protect your password and recover a deleted draft.",
+    7,
+    "Check sign-ins, protect your digital footprint and recover a deleted draft.",
   ],
   [
     "Essentials challenge",
@@ -57,8 +57,8 @@ const catalogue = [
   [
     "Efficient workflows",
     "Keyboard",
-    9,
-    "Find files, switch apps, organise tabs and compare two sources in Edge.",
+    13,
+    "Set up an accessible workspace, plan a focus session and compare sources.",
   ],
   [
     "Microsoft Word",
@@ -81,8 +81,8 @@ const catalogue = [
   [
     "Research & references",
     "Globe",
-    5,
-    "Search for a reliable source and acknowledge its author.",
+    8,
+    "Verify an AI draft against a source, credit its author and respect copyright.",
   ],
   [
     "Email & sharing",
@@ -166,7 +166,7 @@ const skillMascot = (i) =>
     "click",
     "inky",
   ][i] || "click";
-const tracks = ["Digital Essentials", "Digital Proficiency", "Digital Mastery"];
+const tracks = ["Digital Essentials", "Digital Proficiency", "Mastery Challenges"];
 // Codes also identify saved runs, so presentation order is independent of ID.
 const passwordSkill = 21;
 const pathwayOrder = [
@@ -198,13 +198,9 @@ const unlocked = (i) => {
   if (t < 0) return false;
   if (passedSkill(i)) return true;
   if (t && !certified(t - 1)) return false;
-  return i === courseIds(t).find((id) => !passedSkill(id));
+  return i === nextSkill();
 };
-// The optional placement check uses its own sequence, including after skips.
-const canLaunch = (i, mode) =>
-  mode === "diagnostic"
-    ? i < 6 && i === progressBook().diagnostic.index
-    : unlocked(i);
+const canLaunch = (i, mode) => ["learn", "test"].includes(mode) && unlocked(i);
 const nextSkill = () => skillOrder.find((i) => !passedSkill(i)) ?? -1;
 const goal = (s, objective) => ({ ...s, objective });
 function networkTasks(test, fix = false, variant = 0) {
@@ -838,7 +834,6 @@ function pathwayLesson() {
   const { mode, i, steps } = activity,
     s = current();
   if (!s) return;
-  const diag = mode === "diagnostic";
   coaching = null;
   activity.misses = 0;
   clearCue();
@@ -899,7 +894,7 @@ function pathwayLesson() {
   const total = checking ? r.review.total : steps.length;
   const position = checking ? total - r.review.pending.length : r.step;
   const milestone =
-    i === 1 && !checking && !diag
+    i === 1 && !checking
       ? position < 4
         ? "1 · File Explorer"
         : position < 8
@@ -910,16 +905,14 @@ function pathwayLesson() {
       : "";
   const label =
     milestone ||
-    (diag ? "Skill Scan " + (i + 1) + " / 6" : tracks[trackOf(i)]);
+    tracks[trackOf(i)];
   $("#lesson").innerHTML =
     `<div id="hero">${rewardArt.buddy(skillMascot(i))}<div><label>${label}</label><h1>${catalogue[i][0]}</h1></div></div>
  <div class="between">${checking ? "Quick check" : "Task"} ${position + 1} of ${total}<span class="points">${icon("Zap", 15)} 100 XP per skill</span></div>
  <div id="progress">${Array.from({ length: total }, (_, j) => '<i class="' + (j <= position ? "on" : "") + '"></i>').join("")}</div>
  ${checking ? `<div class="checkIntro">${icon("RotateCcw", 16)} Your turn${r.variant ? " · New example" : ""}</div>` : ""}
  <h2>${s.title}</h2><p>${body}</p>`;
-  $("footer").innerHTML = diag
-    ? `<button onclick="academy.skipDiagnostic()">${icon("BookOpen")} Practise later</button><button class="reset" onclick="restart()">${icon("RotateCcw")} Retry</button>`
-    : `<small class="helpNote">${taskHelpNote()}</small><button id="taskHint" onmousedown="event.preventDefault()" onclick="hint(true)">${icon("Lightbulb")} Hint</button><button class="primary" onmousedown="event.preventDefault()" onclick="guide()">${icon("Play")} Show me</button><button class="reset" onclick="restart()">${checking ? "Restart this check" : "Restart this skill"}</button>`;
+  $("footer").innerHTML = `<small class="helpNote">${taskHelpNote()}</small><button id="taskHint" onmousedown="event.preventDefault()" onclick="hint(true)">${icon("Lightbulb")} Hint</button><button class="primary" onmousedown="event.preventDefault()" onclick="guide()">${icon("Play")} Show me</button><button class="reset" onclick="restart()">${checking ? "Restart this check" : "Restart this skill"}</button>`;
   if (s.multi) multiControls(s);
   $("#feedback").removeAttribute("role");
   $("#feedback").textContent = "";
@@ -939,14 +932,13 @@ function checkFeedback(title, msg, wrong = true) {
   $("#feedback").setAttribute("role", "alert");
   const s = current();
   const detail = independentFeedback(s, title, msg);
-  const attempts = (activity.misses = (activity.misses || 0) + 1);
+  const attempts = wrong ? (activity.misses = (activity.misses || 0) + 1) : 0;
   $("#feedback").textContent =
     (wrong && rewardArt.reaction(3) ? rewardArt.reaction(3) + " " : "") +
     detail +
     (wrong ? " Please try again." : "");
   if (
     attempts >= 2 &&
-    activity.mode !== "diagnostic" &&
     state.hints !== false
   ) {
     const action = courseAdvice(s) || nextAction(s);
@@ -955,7 +947,10 @@ function checkFeedback(title, msg, wrong = true) {
       document
         .querySelectorAll(target)
         .forEach((el) => el.classList.add("glow"));
-    $("#feedback").textContent += " Hint gives you the next step.";
+    $("#feedback").textContent += attempts >= 4
+      ? " Ask your teacher to help you work through this step."
+      : attempts === 3 ? " Choose Show me to see the steps."
+      : " Hint gives you the next step.";
   }
   $("aside").scrollTop = 0;
   animateIn($("#feedback"), "shake");

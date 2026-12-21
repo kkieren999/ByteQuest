@@ -28,6 +28,7 @@ const url = offline ? "http://localhost/Ctrl-Academy.html" : process.env.URL || 
     }
     // Existing earned awards are the entitlement. Use a disposable synthetic
     // record to isolate the certificate UI without replaying all 23 skills.
+    await require("./prerequisites.cjs")(p, 0);
     await p.evaluate(() => {
       const book = progressBook();
       for (let t = 0; t < 3; t++) {
@@ -39,7 +40,7 @@ const url = offline ? "http://localhost/Ctrl-Academy.html" : process.env.URL || 
     });
     const xp = await p.evaluate(() => experience(state));
     const names = ["Avery Quick", "Jordan-Lee Nguyễn", "Avery Elizabeth McDonald-Smith"];
-    const tracks = ["Digital Essentials", "Digital Proficiency", "Digital Mastery"];
+    const tracks = ["Digital Essentials", "Digital Proficiency", "Mastery Challenges"];
     for (let t = 0; t < 3; t++) {
       await p.locator(`.acTabs button:nth-child(${t+1})`).click();
       await p.locator(`[data-certificate="${t}"]:enabled`).click();

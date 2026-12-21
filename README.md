@@ -1,35 +1,34 @@
 # ByteQuest — Digital skills for life
 
-ByteQuest is an independent educational project designed to develop students' digital literacy and independence. The core learning experience is free for learners.
+ByteQuest Learn is a free, account-free simulator for Years 7–10 in Australian schools. Students practise Windows 11 and Microsoft 365 workflows in a desktop browser using fictional files and school tasks. All Phase 1 content, including the optional challenges, will remain free for students.
 
-## Repository structure
+The two core pathways cover **19 skills** and **10 integrated practice tasks**. Students complete the skills in order. Four optional Mastery Challenges unlock after Digital Proficiency. Students can print or save a progress report as a PDF. Teachers can record observations separately using a printable tally.
 
-- `index.html` — Brand landing page.
-- `learn/` — Exact source snapshot of the existing ByteQuest game (previously hosted in Ctrl-Academy), including its assets, tests, documentation and standalone file.
-- `educators/` — Classroom pilot and curriculum context.
-- `partnerships/` — Educational partnership vision.
-- `privacy/` — Current privacy and safe-use information.
-- `site-assets/` — Landing-page styling, separate from the game.
-- `docs/pilot-guide.md` — Initial teacher implementation guide.
+## Start here
+
+- [Classroom pilot guide](docs/pilot-guide.md) — suggested lessons, independent tasks and success measures.
+- [Phase 1 specification](docs/phase-1.md) — product decisions and scope.
+- [Game documentation](learn/README.md) — gameplay, local saves and tests.
+- [Educators](educators/index.html) — teaching sequence and printable class tally.
+- [Privacy and safety](privacy/index.html) — local storage, sharing and school review.
+- [Partnerships](partnerships/index.html) — potential collaboration.
 
 ## Run locally
 
-From the repository root:
+From the repository root, run the following command.
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Visit http://localhost:8000/ for the landing site or http://localhost:8000/learn/ for the original game. To run original game development/tests, run its server from `learn/` and follow [the preserved original README](learn/README.md).
+Visit http://localhost:8000/ for the landing site or http://localhost:8000/learn/ for the game. Run the game-specific development server and tests from `learn/` using the [game documentation](learn/README.md). The public site uses the root `index.html` and `site-assets/`. All classroom simulations and game assets live in `learn/`.
 
-## GitHub Pages
+## Publishing and saved progress
 
-Deploy this repository's `main` branch from the root folder using Settings → Pages. The intended landing page is https://kkieren999.github.io/ByteQuest/ and the intended game link is https://kkieren999.github.io/ByteQuest/learn/. These URLs require Pages to be enabled.
+GitHub Pages publishes the root of `main`. Review and test development branches before merging. Changes on a development branch do not publish to the [live homepage](https://kkieren999.github.io/ByteQuest/) or [live game](https://kkieren999.github.io/ByteQuest/learn/).
 
-All new navigation and assets are relative so project-site deployment works beneath the repository path. Existing game files are preserved in `learn/` from source commit `d212c70eb5d1fb64330807becaed1b03a9e1117d`. The source repository was not modified. Original documentation may still reference the old URL. The historical `_sync/` code is preserved as source; no cloud worker is deployed by this site.
-
-The game relies on browser-local storage; both project paths share the same GitHub Pages origin. Keeping the existing save key unchanged should allow the same browser profile to access earlier progress. A move to a different domain, browser or profile does not automatically migrate that data.
+The game builds on Ctrl-Academy commit `d212c70eb5d1fb64330807becaed1b03a9e1117d`. The original repository remains separate. Both hosted projects use the same origin and browser storage key. A change in domain, device or browser profile does not automatically carry progress across. Use a separate browser profile for each learner and test changes with fictional data.
 
 ## Responsible use
 
-The landing pages add no analytics, sign-up forms or student accounts. Refer to [Privacy & safety](privacy/) and [the original game's documentation](learn/README.md). The game includes simulations and third-party artwork; rights and school approval should be reviewed before wider use. The initiative is not represented as endorsed or formally approved. No new software licence is imposed by this restructure.
+ByteQuest has no central student database. Individual reports remain under the control of the person who prints or saves them. Use school-approved processes for student records. Check school approvals, accessibility and third-party artwork permissions before wider distribution. This independent project has no official school, departmental or Microsoft endorsement. See the [game asset notes](learn/README.md#assets).

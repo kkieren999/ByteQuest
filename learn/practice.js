@@ -205,7 +205,7 @@ const practice = (() => {
     modal(
       "Reset progress?",
       `<div id="resetNotice">
-      <p>This clears <b>all pathways, diagnostics and certificates</b>, the full screen warm-up, Open lab files, XP, coins, rewards, your nickname and avatar for everyone using this browser profile.</p>
+      <p>This clears <b>all missions, practice tasks and certificates</b>, the full screen warm-up, Open lab files, XP, coins, rewards, your nickname and avatar for everyone using this browser profile.</p>
       <p>Your sound and learning settings stay. Your real school files are safe. <b>You can’t undo this.</b></p>
       <p role="alert" id="resetError" hidden></p>
       <div><button id="cancelReset">Cancel</button><button id="confirmReset">Reset progress</button></div>
@@ -271,6 +271,18 @@ const practice = (() => {
       const { passed, taught, runs, awards, diagnostic: d } = s.pathways;
       for (const item of [passed, taught, runs, awards, d])
         if (!item || typeof item !== "object" || Array.isArray(item)) reject();
+      const { bridge, started } = s.pathways;
+      if (started !== undefined && typeof started !== "boolean") reject();
+      if (bridge !== undefined) {
+        if (!bridge || typeof bridge !== "object" || Array.isArray(bridge)) reject();
+        const ids = new Set(window.bridgeTasks.map(task => task.id));
+        for (const [id, entry] of Object.entries(bridge)) {
+          if (!ids.has(id) || !entry || typeof entry !== "object" || Array.isArray(entry)) reject();
+          for (const key of ["helped", "passed", "needsCheck"])
+            if (key in entry && typeof entry[key] !== "boolean") reject();
+          if ("variant" in entry && ![0, 1, 2].includes(entry.variant)) reject();
+        }
+      }
       const skill = (id) =>
         Number.isInteger(id) && id >= 0 && id < catalogue.length;
       if (

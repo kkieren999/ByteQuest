@@ -1,0 +1,97 @@
+.practicalLab {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  color: var(--ink);
+  font: 15px/1.45 var(--body);
+  overflow-wrap: anywhere;
+}
+.practicalLab > *, .practicalLab > label {
+  min-width: 0;
+  max-width: 100%;
+}
+.practicalLab p { color: var(--ink); font: inherit; margin: 0; }
+.practicalLab label {
+  display: grid;
+  gap: 5px;
+  font: 600 14px/1.4 var(--body);
+  color: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.practicalLab :is(input[type="text"], select, button) {
+  color: var(--ink);
+  font: 500 15px/1.4 var(--body);
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 9px 12px;
+}
+.practicalLab :is(input[type="text"], select) {
+  min-width: 0;
+  width: 100%;
+  font-size: 16px;
+  text-overflow: ellipsis;
+}
+.practicalLab select { white-space: normal; cursor: pointer; }
+.practicalLab button { white-space: normal; }
+.practicalLab button:hover { background: var(--lavender); }
+.practicalLab button.practicalAction { color: white; background: var(--purple); border-color: var(--purple); }
+.practicalLab button.practicalAction:hover { background: var(--hover); }
+.practicalLab .practicalRow { display: flex; gap: 8px; flex-wrap: wrap; }
+.practicalLab .practicalRow button { flex-grow: 1; }
+.practicalLab .practicalToggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.practicalLab .practicalToggle input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--purple);
+}
+.practicalLab .practicalExample {
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--cloud);
+}
+.practicalLab .practicalExample strong { font-size: 14px; }
+.practicalLab .practicalExample[data-contrast="Light"] { background: white; color: black; outline: 2px solid; }
+.practicalLab .practicalExample[data-contrast="Dark"] { background: black; color: white; }
+.practicalLab .practicalStatus { font-size: 14px; color: var(--muted); }
+.practicalLab .practicalSnip {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: 1fr 1fr;
+  user-select: none;
+}
+.practicalLab .practicalSnip button {
+  cursor: crosshair;
+  min-width: 0;
+  justify-content: flex-start;
+  text-align: left;
+}
+.practicalLab .practicalSnip button[aria-pressed="true"] {
+  color: var(--hover);
+  border-color: var(--purple);
+  background: var(--lavender);
+  box-shadow: inset 0 0 0 1px var(--purple);
+}
+.practicalLab :is(input, select, button):focus-visible {
+  outline: 3px solid var(--hover);
+  outline-offset: 2px;
+}
+.practicalLab .practicalPhrases {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.practicalLab .practicalPhrases legend { font-weight: 650; }
+.practicalLab .practicalPhrases .practicalToggle { font-weight: 450; }

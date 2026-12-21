@@ -39,6 +39,8 @@ const notes = [659, 831, 988, 1319, 1661];
       await p.context().setOffline(true);
     }
     await p.goto(url);
+    // Isolate the simulator unlocks without granting any simulator passes.
+    await require("./prerequisites.cjs")(p, 0);
     const grid = () => p.click(".acNav button:has-text('Missions')");
     const card = (id) => p.locator(`.acModule[data-skill="${id}"]`);
     await grid();
@@ -52,8 +54,21 @@ const notes = [659, 831, 988, 1319, 1661];
       academy.choose(1);
       academy.launch(3, "test");
       academy.launch(3, "diagnostic");
+      academy.launch(0, "diagnostic"); // Even the old first entry is disabled.
     });
     assert.ok(await p.evaluate(() => !activity));
+    // Legacy awards and gaps in a save cannot unlock a later pathway.
+    assert.deepEqual(await p.evaluate(() => {
+      const book = progressBook();
+      book.awards[0] = Date.now();
+      book.passed[2] = true;
+      academy.launch(9, "test");
+      const result = [nextSkill(), unlocked(9), !!activity];
+      delete book.passed[2];
+      delete book.awards[0];
+      save();
+      return result;
+    }), [0, false, false]);
     await p.click(".acLogo");
     await p.click(".acFeature .acPrimary");
     assert.equal(await p.innerText(".acTitle h1"), "Your missions");

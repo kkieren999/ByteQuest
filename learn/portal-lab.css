@@ -1,0 +1,76 @@
+.bq-portal {
+  background: var(--white);
+  color: var(--ink);
+  font: 15px/1.5 var(--body);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+  text-align: left;
+  min-width: 0;
+}
+.bq-portal .bqp-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: var(--lavender);
+  color: var(--hover);
+  border-radius: 13px 13px 0 0;
+  padding: 10px 16px;
+  font: 700 18px/1.4 var(--display);
+}
+.bq-portal .bqp-top span {
+  font: 600 13px/1.45 var(--body);
+}
+.bq-portal .bqp-panel {
+  padding: 14px 16px;
+}
+.bq-portal .bqp-body {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 8px;
+  margin-top: 5px;
+}
+.bq-portal .bqp-body p {
+  font: inherit;
+  color: inherit;
+  margin: 0 0 6px;
+}
+.bq-portal .bqp-body label {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+  align-items: center;
+  gap: 4px;
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: normal;
+  font: 600 14px/1.45 var(--body);
+}
+.bq-portal .bqp-body :is(button,select) {
+  color: var(--ink);
+  font: 600 14px/1.35 var(--body);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 10px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 42px;
+  text-align: left;
+  justify-content: flex-start;
+  cursor: pointer;
+}
+.bq-portal .bqp-body button:hover {
+  background: var(--lavender);
+  border-color: var(--purple);
+}
+.bq-portal .bqp-body button.bqp-save {
+  background: var(--purple);
+  color: var(--white);
+  border-color: transparent;
+  justify-content: center;
+}
+.bq-portal .bqp-body button.bqp-save:hover {
+  background: var(--hover);
+}
