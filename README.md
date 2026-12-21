@@ -4,7 +4,9 @@ ByteQuest Learn is a free, account-free simulator for Years 7–10 in Australian
 
 The two core pathways cover **17 missions** and **six integrated practice tasks**. Students complete eight Digital Essentials missions followed by nine in Digital Proficiency. Four optional Mastery Challenges unlock after Digital Proficiency.
 
-In the **Phase 2A and 2B development build**, Word and Excel each have nine core skills and six free extensions. Mission 11 asks learners to compare club votes, calculate results and check a chart after correcting a miscount. The printable progress report shows which skills students completed independently and where they needed a fresh attempt. The [six-lesson pilot](docs/pilot-guide.md) includes a choice of classroom assessments to check whether students can apply those skills in Microsoft 365.
+Word, Excel and PowerPoint each include **nine core skills and six free extensions**. Students correct a club survey in Excel (mission 11), then use their saved chart in a three-slide PowerPoint pitch (mission 12). They check the workbook version and support their recommendation with a vote count.
+
+The printable progress report shows which skills students completed independently and where they needed a fresh attempt. The [six-lesson pilot](docs/pilot-guide.md) includes a choice of classroom assessments to check whether students can apply those skills in Microsoft 365.
 
 Students organise downloads in OneDrive by school year, subject and term. They practise creating a strong passphrase, edit and export a document, and compose a message in an Outlook web simulation. These activities use fictional data and do not connect to a real Microsoft account.
 
@@ -29,7 +31,7 @@ Visit http://localhost:8000/ for the landing site or http://localhost:8000/learn
 
 ## Publishing and saved progress
 
-GitHub Pages publishes the root of `main`. Review and test development branches before merging. Changes on a development branch do not publish to the [live homepage](https://kkieren999.github.io/ByteQuest/) or [live game](https://kkieren999.github.io/ByteQuest/learn/).
+GitHub Pages publishes the root of `main`. Run the [release checks](learn/README.md#teacher-preview-and-release-checks) on the development branch before merging. After deployment, verify the [live homepage](https://kkieren999.github.io/ByteQuest/) and [live game](https://kkieren999.github.io/ByteQuest/learn/). Keep the separate teacher preview out of the published files.
 
 The game builds on Ctrl-Academy commit `d212c70eb5d1fb64330807becaed1b03a9e1117d`. The original repository remains separate. Both hosted projects use the same origin and browser storage key. A change in domain, device or browser profile does not automatically carry progress across. Use a separate browser profile for each learner and test changes with fictional data.
 

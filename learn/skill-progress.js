@@ -2,7 +2,7 @@
 // when the pathway is reordered. No task text or student input is stored here.
 window.skillProgress = (() => {
   const coreCount = 9, optionalCount = 6;
-  const studios = { 10: "wordStudio", 11: "excelStudio" };
+  const studios = { 10: "wordStudio", 11: "excelStudio", 12: "pptStudio" };
   const object = value => !!value && typeof value === "object" && !Array.isArray(value);
   const count = value => Number.isSafeInteger(value) && value > 0 ? value : 0;
   const done = (studio, index) => index < coreCount

@@ -28,6 +28,9 @@ jobs:
           node tests/skill-progress.cjs
           node tests/excel-engine.cjs
           node tests/excel-tasks.cjs
+          node tests/ppt-source.cjs
+          node tests/ppt-tasks.cjs
+          node tests/ppt-art.cjs
       - name: Check the classroom workflows in Chrome
         run: |
           npm install --ignore-scripts --no-save --no-package-lock playwright@1.56.1
@@ -49,9 +52,11 @@ jobs:
           lessons=$!
           export BQ_SCREENSHOTS="$RUNNER_TEMP/worksheets"
           mkdir -p "$BQ_SCREENSHOTS"
+          run_suite ppt-studio
           run_suite excel-grid
           run_suite excel-studio
           unset BQ_SCREENSHOTS
+          STANDALONE=1 run_suite ppt-studio
           STANDALONE=1 run_suite excel-studio
           run_suite word-studio
           run_suite phase1-browser
@@ -60,7 +65,7 @@ jobs:
           run_suite unlocks
           wait "$journey" "$lessons"
           if compgen -G "$RUNNER_TEMP/failed-*" > /dev/null; then exit 1; fi
-      - name: Keep temporary worksheet layout samples from fictional test data
+      - name: Keep temporary classroom layout samples from fictional test data
         if: always()
         uses: actions/upload-artifact@v4
         with:

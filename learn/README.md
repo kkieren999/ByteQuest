@@ -11,6 +11,7 @@ The sequence contains 17 core missions and four optional Mastery Challenges. The
 - **OneDrive and Downloads.** Students create folders, name, move and find files, keep a copy and check sync status. Organise OneDrive by year, then subject, then term. For example, use `OneDrive → 2026 → English → Term 3`. Every subject gets all four terms. Downloads asks students to file new material in the appropriate folder.
 - **Microsoft Word.** Nine core skills cover editing, fonts, text emphasis, alignment, headings, lists, images, proofreading and saving with a PDF export. Optional practice covers spacing, tables, headers and footers with page numbers, breaks and margins, a table of contents, and comments and tracked changes.
 - **Microsoft Excel (mission 11).** Compare club requests from two classes. The nine core skills cover worksheet navigation, data entry, formatting, formulas, AutoFill, SUM and AVERAGE, sorting and filtering, charts, and checking and saving a corrected result. Six free extensions cover summary statistics, percentages with a fixed reference, conditional formatting, IF, dropdown lists and chart choice.
+- **Microsoft PowerPoint (mission 12).** Pitch a lunchtime club in three slides. The nine core skills cover purpose and audience, layouts, slide order, concise writing, accessible design, images with alternative text, inserting an Excel chart, explaining the result, and presenting and saving. Six free extensions cover speaker notes, reading order, object alignment, cropping, labelled diagrams and internal links.
 - **Email & sharing.** Learners select the access a recipient needs and practise composing a message with an attachment in a simulation of Outlook on the web. No real email is sent.
 - **Create a secure password.** Learn how length, unpredictability and unique passphrases protect accounts. Practise with invented examples.
 - **Windows & multitasking.** Complete 13 required tasks. Once the mission unlocks, open the ByteQuest menu, choose **Skill practice** and expand **Optional windows and tabs** to try five extra tasks without changing progress.
@@ -20,10 +21,10 @@ The sequence contains 17 core missions and four optional Mastery Challenges. The
 Build a separate test copy from this directory using the following command.
 
 ```sh
-python3 build.py --preview ../../ByteQuest-Phase-2-Preview.html
+python3 build.py --preview ../../ByteQuest-Phase-2C-Teacher-Preview.html
 ```
 
-Open the generated file in a desktop browser. The teacher preview starts with Excel selected. Pick a core skill or an optional extension in the task list, or switch to Word to try its 15 tasks. Sample missions use temporary progress that clears on refresh. The student journey uses a separate preview save. The test chooser only exists in the preview. Keep generated previews out of the published site.
+Open the generated file in a desktop browser. The teacher preview starts at PowerPoint’s first skill. Choose any of its 15 tasks, or switch to Word or Excel for their task lists. Sample missions use temporary progress that clears on refresh. The student journey uses a separate preview save. Keep the preview and its shortcuts out of the published site.
 
 The following checks use Node without installing packages. The state checks use simulated DOM controls and cover both linked scripts and the standalone build. Passing these tests does not qualify layout or PDF output.
 
@@ -32,13 +33,19 @@ python3 build.py
 node tests/lab-scenarios.cjs
 node tests/marking.cjs
 node tests/password-rules.cjs
-node tests/phase1-state.cjs ../../ByteQuest-Phase-2-Preview.html
+node tests/phase1-state.cjs ../../ByteQuest-Phase-2C-Teacher-Preview.html
 node tests/skill-progress.cjs
 node tests/excel-engine.cjs
+node tests/excel-tasks.cjs
+node tests/ppt-art.cjs
+node tests/ppt-source.cjs
+node tests/ppt-tasks.cjs
 node tests/password-engine.cjs
 ```
 
-With Playwright and Chromium installed, run `node tests/phase1-browser.cjs` against the local game on port 3000. Use `STANDALONE=1 node tests/phase1-browser.cjs` to exercise the normal offline build. See [release checks](../docs/phase-1.md#release-checks) for manual review.
+With Playwright and Chromium installed, run `node tests/phase1-browser.cjs` against the local game on port 3000. Use `STANDALONE=1 node tests/phase1-browser.cjs` to exercise the normal offline build. Run `node tests/ppt-studio.cjs` for PowerPoint and `node tests/pathways.cjs` for the full journey.
+
+Before publishing, test missions 11 and 12 in the same browser profile. Insert the current chart, change the winning club in the completed Excel survey and save the workbook. Confirm the slide keeps its earlier figures until you refresh or reinsert the chart. Update the claim, run the show and save the deck. Check that a returning learner with Excel credit and no saved workbook can use the labelled sample. See the [release checklist](../docs/phase-1.md#release-checks) for the wider classroom checks.
 
 ## ByteQuest
 
@@ -75,7 +82,7 @@ Run `node tests/rewards.cjs` with the development server running to exercise pur
 | Digital Proficiency · 9 missions | Practise efficient workflows, edit documents, investigate club votes, present findings, check sources, communicate safely and solve technical problems. | End of lesson 2 to lesson 6 |
 | Mastery Challenges · 4 optional challenges | Organise archives, correct a spreadsheet, check an AI claim and practise advanced multitasking. | After Proficiency |
 
-Allow six 50-minute lessons as a planning estimate for the Phase 2A and 2B trial. Record the time students need, particularly for OneDrive, Word and Excel. Reports reflect one browser profile. Use the [pilot guide](../docs/pilot-guide.md) to compare independent work in real Microsoft 365 before and after the pilot.
+Allow six 50-minute lessons as a planning estimate. Record the time students need, particularly for OneDrive, Word, Excel and PowerPoint. Reports reflect one browser profile. Use the [pilot guide](../docs/pilot-guide.md) to compare independent work in real Microsoft 365 before and after the pilot.
 
 The Windows environment and school software are simulations. The activities offer the controls needed for practice. They do not connect to real apps or accounts. Use the supplied practice data.
 
@@ -88,7 +95,9 @@ Choose **ByteQuest menu → Computer Basics** for optional two-minute practice w
 - Byte gives feedback on an error, such as moving a file when the task asks for a copy. Using **Hint**, **Show steps** or **Show me** can lead to a fresh check. A second mistake can highlight the relevant control.
 - Some completed files carry over between activities. Challenges and quick checks can supply their own examples. The OneDrive status, Wi-Fi connection and email are simulated.
 - In mission 11, save and reopen **Club votes.xlsx** in the Excel simulation. Check that a change to an input updates its calculated total, mean and chart. Double-click a cell or press F2 to edit it. This exercise supports a limited set of formulas. The workbook and drafts stay in local browser storage, so use only fictional data.
-- PowerPoint (12), the Proficiency challenge (17) and Data detective (19) still use separate preset exercises. Their practice files are **Clubs.xlsx**, **Challenge Clubs.xlsx** and **Corrected Clubs.xlsx** respectively. They do not import the results from mission 11.
+- In mission 12, compare the earlier and current workbook versions. Insert the chart from the current **Club votes.xlsx** and check its labels and counts. The slide stores a snapshot. If the source changes, refresh or reinsert the chart and update the recommendation. Present and save **Club pitch.pptx**. Both practice files stay inside the simulation. Learners with earlier credit and no saved survey can use a labelled sample.
+- If the chart cannot be used, reopen the completed survey in Excel. Check that the titled bar or column chart includes all five clubs, labels in A2:A6 and totals in D2:D6. Clear filters and check the counts. This exercise needs a single leader.
+- The Proficiency challenge (17) and Data detective (19) still use their own short exercises with **Challenge Clubs.xlsx** and **Corrected Clubs.xlsx**. Their data stays separate from missions 11 and 12.
 - For the Proficiency challenge students save a workbook, insert its chart into a presentation, check both slides, save the deck and attach it to an Outlook draft. The finding must identify the winner and vote count. Entering a club and its vote count in the sentence builder updates the slide immediately. **From Beginning** starts at slide 1. **From Current Slide** starts at the selected slide. Outlook accepts a short request about the work or a message explaining the attachment. **Build message** lets students assemble a greeting, work type and request. The checks cover structure, recipient, subject and the attached file. They can miss valid wording or accept an awkward message. Read the message with the student to assess the quality of their writing.
 - Mastery lets students choose the order of their archive folders and sorting, correct a survey error and explain the change in the winning club, and check Glitch’s claim against a source. Productivity power user remains a separate optional challenge.
 
@@ -144,7 +153,7 @@ The technique on the lesson card is a suggestion. Use the toolbar, a context men
 
 ## Tests
 
-With the development server running, use `node tests/excel-studio.cjs` to check the Excel simulation. Run `node tests/preview.cjs ../../ByteQuest-Phase-2-Preview.html` to check the isolated teacher copy.
+With the development server running, use `node tests/excel-studio.cjs` to check the Excel simulation. Run `node tests/preview.cjs ../../ByteQuest-Phase-2C-Teacher-Preview.html` to check the isolated teacher copy.
 
 Run `node tests/unlocks.cjs` to check skill order across all three pathways, card reveals, sound, reduced motion and replays. Run `node tests/certificates.cjs` to exercise all three locked and earned certificate levels, live previews, PDF downloads and name privacy. Set `STANDALONE=1` to test the offline copy. Isolated lesson tests use `tests/prerequisites.cjs` to start with the required skills complete.
 

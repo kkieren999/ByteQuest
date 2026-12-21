@@ -245,12 +245,15 @@ window.excelStudio = (() => {
 
   function storeSurvey() {
     const workbook=clone(w.saved);
-    const content={...X.chartData(workbook),chart:true,type:workbook.chart.type,
-      ranges:[workbook.chart.labels,workbook.chart.values],formula:workbook.cells.D7};
+    const content={...X.chartData(workbook),chart:!!workbook.chart,type:workbook.chart?.type,
+      ranges:[workbook.chart?.labels,workbook.chart?.values],formula:workbook.cells.D7};
     const file={id:1101,alternate:alt,p:"docs",name:filename,lessonDoc:true,modified:Date.now(),content,workbook};
-    // Keep any previous-version Clubs.xlsx on the same shelf.
+    // Keep one comparison version inside this file and leave legacy Clubs.xlsx intact.
     const shelf=progressBook().shelf??={};
-    shelf[11]=[file,...(shelf[11]||[]).filter(old=>old.name!==filename)];
+    const files=Array.isArray(shelf[11])?shelf[11]:[];
+    const prior=studio.checkpoint?.next===8 && validBook(studio.checkpoint.book)?studio.checkpoint.book:null;
+    const current=PptSource.versioned(file,files.find(old=>old?.name===filename),prior);
+    shelf[11]=[current,...files.filter(old=>old?.name!==filename)];
   }
   function check(){
     if(w.inspecting) return;

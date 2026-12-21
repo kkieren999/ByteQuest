@@ -6,6 +6,7 @@ const vm = require("node:vm");
 
 const context = vm.createContext({
   state: {}, structuredClone,
+  pptStudio: { titles: Array.from({ length: 15 }, (_, i) => "PowerPoint task " + (i + 1)) },
   wordStudio: { titles: Array.from({ length: 15 }, (_, i) => "Word task " + (i + 1)) },
   excelStudio: { titles: Array.from({ length: 15 }, (_, i) => "Excel task " + (i + 1)) },
 });
@@ -23,7 +24,7 @@ const book = () => context.progressBook();
 const xp = () => run("pathwayXP(state)");
 const unlocked = id => run("unlocked(" + id + ")");
 
-for (const id of [10, 11]) {
+for (const id of [10, 11, 12]) {
   context.state = {};
   const ledger = book();
   for (const key of run("skillOrder")) {
@@ -83,15 +84,16 @@ for (const id of [10, 11]) {
 // does a legacy Word completion invent unrecorded help history.
 context.state = {};
 Object.assign(book(), {
-  passed: { 3: true, 10: true, 11: true }, awards: { 0: 435, 1: 1200, 2: 5678 },
+  passed: { 3: true, 10: true, 11: true, 12: true }, awards: { 0: 435, 1: 1200, 2: 5678 },
   wordStudio: { completed: 3, extensions: [true, false, false, false, false, false],
     alternate: [false, false, false, true], usedCoreHelp: true },
 });
 reload();
 assert.equal(skills.rows(book(), 11).length, 0);
+assert.equal(skills.rows(book(), 12).length, 0);
 assert.equal(skills.rows(book(), 10).filter(t => t.earlier).length, 4);
 assert.equal(skills.open(10).retries[3], 1);
-assert.equal(xp(), 300);
+assert.equal(xp(), 400);
 assert.deepEqual(book().awards, { 0: 435, 1: 1200, 2: 5678 });
 
 // Play a one-step desktop lesson using the actual help, check and reward paths.
@@ -156,4 +158,17 @@ assert.match(view.innerHTML, /1 of 9 core tasks · 1 of 6 optional extensions/);
 assert.match(view.innerHTML, /Try “Excel task 2” in Microsoft Excel/);
 assert.match(view.innerHTML, /Independent check due/);
 assert.equal(JSON.stringify(book()), beforeReport);
+for (let i = 1; i < 9; i++) skills.pass(excel, i);
+book().passed[11] = true;
+const slides = skills.open(12);
+skills.pass(slides, 0);
+skills.help(slides, 1);
+skills.pass(slides, 1);
+skills.pass(slides, 10);
+reload();
+context.openProgressReport();
+assert.match(view.innerHTML, /12 · Microsoft PowerPoint/);
+assert.match(view.innerHTML, /Try “PowerPoint task 2” in Microsoft PowerPoint/);
+assert.match(view.innerHTML, /Microsoft PowerPoint<\/b> · 1 of 9 core tasks · 1 of 6 optional extensions/);
+assert.match(view.innerHTML, /Microsoft Excel<\/b> · 9 of 9 core tasks/);
 console.log("Shared task records, repeated help, optional work, retries, earlier credit, replay XP and reporting passed.");

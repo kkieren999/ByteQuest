@@ -13,7 +13,7 @@
       // Historical partial credit for Explorer did not complete skill 1.
       if (id !== 1 && book.diagnostic?.passed?.includes(id)) return "Earlier credit";
       if ([1, 9].includes(id) && !book.workspacePassed?.[id]) return "Earlier credit";
-      const help = book.taught[id] || studio?.usedCoreHelp || drive?.usedHelp;
+      const help = key ? studio.usedCoreHelp : book.taught[id] || drive?.usedHelp;
       return help ? "Independent after practice" : "Independent";
     }
     if (studio) {
@@ -21,6 +21,9 @@
       const check = studio.retries?.[studio.completed] || studio.assisted?.[studio.completed];
       return studio.completed + " of 9 core tasks" + (check ? " · Check due" : "");
     }
+    // A retired desktop checkpoint retains its XP, but carries no checks
+    // into the replacement studio.
+    if (key) return "Not yet completed";
     if ([4, 5].includes(id) && drive) return "In progress";
     if (run?.review?.total || book.taught[id]) return "Independent check due";
     if (!run && window.bridgeTasks.some(t => t.i === id && book.bridge?.[t.id]))
@@ -103,7 +106,7 @@
       return "Continue " + title + " with “" + row.name + "”.";
     }
     const run = book.runs[id + "test"] || book.runs[id + "learn"];
-    if (book.taught[id] || run?.review?.total)
+    if (!skillProgress.studios[id] && (book.taught[id] || run?.review?.total))
       return "Return to “" + title + "” and complete the remaining checks without help.";
     if (trackOf(id) === 2) return "Core missions complete. Try “" + title + "” as an optional challenge.";
     return "Continue with “" + title + "”. " + catalogue[id][3];

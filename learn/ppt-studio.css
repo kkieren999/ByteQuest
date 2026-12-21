@@ -1,0 +1,161 @@
+/* Keep the learning controls in the academy theme and the editor in Office colours. */
+dialog#pptStudio {
+  --pq-red:#ac3519;
+  --pq-dark:#78290e;
+  --pq-stroke:#d6d6da;
+  width:min(98vw,1580px);
+  height:min(97vh,1020px);
+  height:min(97dvh,1020px);
+  max-width:100vw;
+  max-height:100dvh;
+  padding:0;
+  border:1px solid #fff8;
+  border-radius:17px;
+  background:white;
+  box-shadow:0 20px 80px #10113555;
+  overflow:hidden;
+  color:var(--ink);
+  font:400 15px/1.5 var(--body);
+}
+#pptStudio[open] {display:grid;grid-template-rows:auto minmax(0,1fr)}
+#pptStudio::backdrop {background:#10112dbd}
+#pptStudio [hidden] {display:none!important}
+#pptStudio :is(button,input,textarea,select):focus-visible {outline:3px solid var(--purple);outline-offset:1px}
+#pptStudio .pq-top {display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid var(--border)}
+#pptStudio .pq-top img {width:32px;height:32px;object-fit:contain;margin:0}
+#pptStudio .pq-top strong {font:700 21px/1 var(--display);letter-spacing:-.8px}
+#pptStudio .pq-top strong span {color:var(--purple)}
+#pq-count {font:var(--nav);color:var(--muted);margin-left:10px}
+#pq-progress {flex:1;max-width:335px;display:flex;gap:4px}
+#pq-progress i {height:8px;border-radius:6px;flex:1;background:var(--border)}
+#pq-progress i:nth-child(10) {margin-left:10px}
+#pq-progress .done {background:var(--good)}
+#pq-progress .here {background:var(--purple)}
+#pptStudio #pq-exit {margin-left:auto;background:var(--lavender);color:var(--hover);padding:8px 13px;font:var(--nav)}
+#pptStudio .pq-work {min-height:0;display:grid;grid-template-columns:clamp(260px,23vw,334px) minmax(0,1fr)}
+#pq-guide {display:flex;flex-direction:column;gap:11px;overflow-y:auto;overscroll-behavior:contain;
+  min-width:0;padding:clamp(16px,1.7vw,25px);border-right:1px solid var(--border);
+  background:linear-gradient(180deg,#f8f7ff,white 42%)}
+#pq-guide>* {flex-shrink:0;margin:0}
+#pq-guide label {font:var(--nav);margin-bottom:-6px}
+#pq-pick {min-width:0;width:100%;font:var(--nav);color:var(--ink);background:white;
+  border:1px solid #c2c5d9;border-radius:9px;min-height:39px;padding:7px 6px}
+#pq-guide .pq-meta {font:var(--meta);color:var(--hover);text-transform:uppercase;letter-spacing:.7px;margin-top:9px}
+#pq-guide h2 {font:var(--section);letter-spacing:-.5px;outline:none}
+#pq-guide p {font:400 16px/1.55 var(--body);overflow-wrap:anywhere}
+#pq-guide small {font:500 12px/1.45 var(--body);color:var(--muted)}
+#pq-guide #pq-storage,#pq-guide .pq-warning {color:var(--error);font-weight:650}
+#pq-storage:empty {display:none}
+#pq-help {display:flex;gap:7px}
+#pq-help button {background:var(--lavender);color:var(--hover);font:var(--nav);padding:9px;gap:6px;flex:auto}
+#pq-help button:hover,#pptStudio #pq-exit:hover {background:#ded6ff}
+#pq-advice,#pq-feedback,#pq-version {font:500 14px/1.5 var(--body);overflow-wrap:anywhere;border-radius:10px;padding:11px 13px}
+#pq-advice {color:#443393;background:#f3f0ff}
+#pq-feedback,#pq-version {background:var(--cream);color:#754400}
+#pq-feedback.pq-good {background:var(--success);color:#055d54}
+#pq-guide .pq-actions button {font:var(--button);color:white;background:var(--purple);width:100%;padding:13px;border-radius:10px}
+#pq-guide .pq-actions button:hover {background:var(--hover)}
+#pq-app {display:flex;flex-direction:column;min-height:0;min-width:0;background:#f4f4f5;color:#242326;font:14px/1.32 "Segoe UI",Arial,sans-serif}
+#pq-app .pq-bar,#pq-tabs,#pq-tools,#pq-app .pq-status {
+  display:flex;align-items:center;gap:5px;flex-shrink:0;white-space:nowrap;
+}
+#pq-app .pq-bar {background:#ad361b;color:white;padding:5px 13px;gap:9px}
+#pq-app .pq-bar img {width:26px;height:26px;object-fit:contain;margin:0}
+#pq-app .pq-bar strong {font-size:16px}
+#pq-app .pq-sim {font-size:12px;border:1px solid #ffffff87;padding:2px 6px;border-radius:4px}
+#pq-app .pq-filename {font-weight:600;margin-left:auto}
+#pq-saved {font-size:12px;margin-right:auto;color:#ffeadd}
+#pq-app :is(.pq-bar,#pq-tabs,#pq-tools,.pq-status) button {font:500 14px/1.3 "Segoe UI",Arial,sans-serif;gap:5px;padding:6px 8px;min-height:31px;border-radius:4px}
+#pq-app .pq-bar button:hover {background:#ffffff22}
+#pq-app .pq-bar button:focus-visible {outline-color:white}
+#pq-tabs {gap:6px;padding:3px 9px 0;overflow-x:auto;scrollbar-width:thin}
+#pq-app #pq-tabs button {border-bottom:3px solid transparent;border-radius:0;padding:6px 10px 5px}
+#pq-app #pq-tabs button[aria-pressed=true] {color:var(--pq-dark);border-bottom-color:#c74322;font-weight:650}
+#pq-app :is(#pq-tabs,#pq-tools,.pq-status) button:hover {background:#f8e3dc;color:var(--pq-dark)}
+#pq-tools {min-height:51px;margin:4px 7px 5px;border:1px solid var(--pq-stroke);border-radius:7px;
+  background:white;padding:6px;gap:6px;box-shadow:0 1px 3px #00000008;overflow-x:auto;scrollbar-width:thin}
+#pq-tools svg {color:var(--pq-red)}
+#pq-tools .pq-rule {border-left:1px solid var(--pq-stroke);height:24px;margin:0 4px}
+#pq-app :is(input,textarea,select) {font:14px/1.25 "Segoe UI",Arial,sans-serif;color:#282223;
+  background:white;border:1px solid #bdb8b6;min-height:30px;border-radius:5px;padding:4px 7px}
+#pq-app label {display:flex;align-items:center;gap:6px;font:500 13px/1.3 "Segoe UI",Arial,sans-serif;color:#504948;letter-spacing:0;text-transform:none}
+#pq-tools .pq-flex {flex:1}
+#pq-alt {width:100%;min-width:145px}
+#pq-width {width:59px}
+#pq-tools span {font-size:13px;color:#595455}
+#pq-app .pq-body {min-height:0;min-width:0;flex:1;display:grid;grid-template-columns:clamp(122px,11.5vw,190px) minmax(0,1fr)}
+#pq-slides {border-right:1px solid var(--pq-stroke);background:#f5f5f6;display:flex;flex-direction:column;gap:11px;padding:10px 8px 12px 4px;overflow-y:auto}
+#pq-slides button {display:grid;grid-template-columns:19px minmax(0,1fr);gap:2px;align-items:start;text-align:center;font:500 13px "Segoe UI",Arial,sans-serif;
+  border:0;color:#58575e;flex:none;padding:3px;width:100%;min-width:0}
+#pq-slides button:hover {background:#ebe5e2}
+#pq-slides button[aria-pressed=true] {font-weight:bold;color:var(--pq-red)}
+#pq-slides .pq-thumb {background:#fff;aspect-ratio:16/9;box-shadow:0 1px 4px #11111d25;border:1px solid #0001;min-width:0}
+#pq-slides button[aria-pressed=true] .pq-thumb {outline:2px solid #c43e21;outline-offset:2px}
+#pq-slides .pq-thumb>svg,#pq-canvas>svg,#pq-show .pq-present>svg {width:100%;height:100%;display:block}
+#pq-app .pq-edit {min-width:0;min-height:0;display:flex;flex-direction:column}
+#pq-app .pq-stage {min-height:0;flex:1;display:grid;place-items:center;background:#e6e7eb;container-type:size}
+#pq-canvas {width:min(95cqw,164cqh);aspect-ratio:16/9;background:#fff;box-shadow:0 2px 11px #21243126}
+#pq-app .pq-fields {flex:none;display:grid;gap:6px;padding:9px 13px;background:white;border-top:1px solid var(--pq-stroke)}
+#pq-app .pq-fields label {display:grid;grid-template-columns:88px minmax(0,1fr)}
+#pq-app .pq-fields :is(input,textarea) {width:100%;min-width:0;resize:none;min-height:29px;border-color:#ccced3}
+#pq-app .pq-fields #pq-notes:focus {height:60px}
+#pq-chart-data {overflow-wrap:anywhere;font-size:13px;font-weight:500;color:#555258;white-space:pre-wrap}
+#pq-app .pq-status {justify-content:space-between;padding:1px 12px;border-top:1px solid var(--pq-stroke);background:#f8f8f9;color:#565156;font-size:12px}
+#pq-app .pq-status button {font-size:13px;min-height:25px;padding:3px 5px}
+#pq-stale.pq-alert {color:#9d360f;font-weight:700}
+#pq-dialog,#pq-show {position:absolute;inset:0;z-index:9}
+#pq-dialog {display:grid;place-items:center;background:#15132165;padding:22px}
+#pq-dialog>section {padding:18px 22px 22px;border-radius:14px;width:min(600px,100%);max-height:90dvh;overflow:auto;background:white;box-shadow:0 15px 60px #19193240}
+#pq-dialog .pq-picker-title {display:flex;align-items:center;justify-content:space-between;gap:10px}
+#pq-dialog h3 {margin:0;font:var(--section)}
+#pq-dialog .pq-path {font-size:14px;background:var(--cloud);color:var(--muted);padding:8px 12px;border-radius:7px}
+#pq-dialog .pq-files {display:grid;gap:6px}
+#pq-dialog .pq-files button {display:flex;justify-content:flex-start;border:1px solid var(--border);text-align:left;gap:15px;padding:9px 12px}
+#pq-dialog .pq-files button[aria-pressed=true] {background:#f5f0ff;border-color:var(--purple)}
+#pq-dialog .pq-files button span:last-child {margin-left:auto;color:var(--purple)}
+#pq-dialog .pq-files img {margin:0;width:31px;height:31px;object-fit:contain}
+#pq-dialog .pq-files small {display:block;font-weight:500;color:var(--muted)}
+#pq-dialog .pq-preview {margin:14px 0;padding:12px;background:#eef7f3;color:#154c3d;border-radius:9px;overflow-wrap:anywhere}
+#pq-dialog .pq-data {display:flex;gap:5px;flex-wrap:wrap;margin:9px 0}
+#pq-dialog .pq-data>div {display:grid;min-width:65px;flex:1;background:white;padding:6px;border-radius:6px;text-align:center;font-size:13px}
+#pq-dialog .pq-data b {font-size:17px}
+#pq-dialog .pq-end {text-align:right}
+#pq-dialog [data-p=import] {background:var(--pq-red);color:white;padding-inline:16px}
+#pq-dialog .pq-pictures {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:15px}
+#pq-dialog .pq-pictures button {display:grid;padding:8px;gap:7px;border:1px solid var(--border)}
+#pq-dialog .pq-pictures button>svg {display:block;width:100%;aspect-ratio:4/3}
+#pq-show {display:grid;grid-template-rows:minmax(0,1fr) auto;background:#12121b;color:white;outline:none}
+#pq-show .pq-present {min-height:0}
+#pq-show .pq-show-bar {display:flex;align-items:center;justify-content:center;gap:15px;padding:10px 6px}
+#pq-show button {color:white;background:#303246}
+#pq-show button:hover,#pq-show #pq-follow {background:var(--purple)}
+.bigText #pq-guide p {font-size:19px}
+.contrast #pptStudio :is(select,input,textarea,button) {outline:1px solid currentColor}
+@media (max-height:700px),(max-width:1140px) {
+  #pq-guide {padding:15px;gap:9px}
+  #pq-guide p {font-size:15px;line-height:1.44}
+  #pptStudio .pq-top {padding:6px 14px}
+  #pq-guide .pq-meta {margin-top:5px}
+  #pq-app #pq-tools button {padding:5px;font-size:13px}
+  #pq-tools {min-height:42px;gap:2px;padding:4px}
+  #pq-tools :is(select,input) {font-size:13px}
+  #pq-app .pq-fields {gap:4px;padding:6px 10px}
+}
+@media (max-width:950px) {
+  #pq-app .pq-sim,#pq-saved,#pq-progress {display:none}
+  #pq-app .pq-filename {margin-right:auto}
+  #pq-app .pq-bar {gap:3px;padding-inline:5px}
+  #pq-slides {padding-right:4px}
+  #pq-app .pq-body {grid-template-columns:95px minmax(0,1fr)}
+}
+@media (max-width:800px) {
+  dialog#pptStudio {width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+  #pptStudio .pq-work {display:flex;flex-direction:column;overflow-y:auto}
+  #pq-guide {flex:none;max-height:37dvh;overflow-y:auto;overscroll-behavior:auto}
+  #pq-app {flex:1 0 505px}
+  #pq-app .pq-bar,#pq-tabs {overflow-x:auto}
+  #pptStudio .pq-top {gap:6px;padding-inline:7px}
+  #pptStudio .pq-top strong {display:none}
+  #pq-count {font-size:12px;margin:0}
+  #pq-show .pq-show-bar {gap:6px;flex-wrap:wrap}
+}

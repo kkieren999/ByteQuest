@@ -13,24 +13,28 @@ The pilot asks whether students can complete familiar schoolwork independently o
 
 ## Teach in sequence
 
-Plan for **six 50-minute lessons** in the Phase 2A and 2B trial. These times are estimates. Use the remaining minutes for setup, explanations, retries and reflection. Record where learners stop each lesson and let them resume in sequence. Six short practice tasks appear along the way.
+Plan for **six 50-minute lessons**. These times are estimates. Use the remaining minutes for setup, explanations, retries and reflection. Record where learners stop each lesson and let them resume in sequence. Six short practice tasks appear along the way.
 
 | Lesson | Focus | Suggested use of 50 minutes |
 | --- | --- | --- |
 | 1 | Baseline and setup, missions 1–4 | Allow 10 minutes for the baseline, then 34 for laptop controls, windows, keyboard and OneDrive. |
 | 2 | Organise and protect, missions 5–9 | Allow 24 minutes for downloads, safety, passphrases and the Essentials challenge. Spend about 13 minutes on efficient workflows. |
 | 3 | Write and calculate, missions 10–11 | Allow 20 minutes for Word and 15 to start Excel. Pause at a saved checkpoint. |
-| 4 | Interpret data, missions 11–12 | Finish Excel in about 15 minutes. Check the corrected chart together, then try the separate PowerPoint task. |
+| 4 | From data to slides, missions 11–12 | Allow 15 minutes to finish Excel and 25 minutes to use the corrected chart in a three-slide PowerPoint pitch. |
 | 5 | Check and communicate, missions 13–15 | Check sources, choose Outlook sharing permissions and assess suspicious messages. Ask students to justify their choices. |
 | 6 | Solve and demonstrate, missions 16–17 | Troubleshoot a connection and complete the Proficiency challenge. Allow 10 minutes for the independent follow-up, then review reports. |
 
-If students need longer, move the follow-up and reflection to the end of the core sequence. Word and Excel each include nine required skills and six free extensions. Offer extensions separately. The four Mastery Challenges are optional and unlock after Proficiency.
+If students need longer, move the follow-up and reflection to the end of the core sequence. Word, Excel and PowerPoint each include nine required skills and six free extensions. Offer extensions separately. The four Mastery Challenges are optional and unlock after Proficiency.
 
 **OneDrive example.** In OneDrive, create a 2026 folder. Add folders for Maths, English, Science, Humanities, Health and PE, Technologies and Arts. Inside every subject, create Term 1, Term 2, Term 3 and Term 4. Ask a student to explain why a second-term Science worksheet belongs in `OneDrive → 2026 → Science → Term 2`. Have them find it again from the year folder.
 
 **Word and Outlook.** Have students preserve the text of a notice as they edit, format and proofread it. Ask them to explain why they would keep an editable copy and export a PDF. In the Outlook simulation, ask how they decide who should receive the message and which file to attach. No real email is sent.
 
-**Excel.** In the club survey, Sport leads Music by 12 votes to 11. Ask what should change if one Sport vote belongs to Music. After the correction, Music leads 12 to 11 and the overall total stays the same. Ask students to reopen the simulated **Club votes.xlsx** and check the result. PowerPoint, the Proficiency challenge and Data detective still use separate practice data.
+**Excel.** In the first club survey, Sport leads Music by 12 votes to 11. Ask what should change if one Sport vote belongs to Music. After the correction, Music leads 12 to 11 and the overall total stays the same. Ask students to reopen the simulated **Club votes.xlsx** and check the result. Retry examples may have different clubs and counts.
+
+**PowerPoint.** Ask students to present the question, show the current chart and recommend a lunchtime club using its vote count. Have them compare the workbook versions and explain which one they used. A slide keeps a snapshot, so after a change students must refresh or reinsert the chart and check their recommendation. Run the show, fix one issue and save **Club pitch.pptx**.
+
+Returning learners without a saved survey can use the labelled sample. The Proficiency challenge and Data detective have their own practice data.
 
 Have students read the instructions and attempt the task. Let them use **Hint** or **Show me** when needed. A learner who used help should retry independently. If they remain stuck, model a similar example, then return control to the learner. Provide normal accessibility adjustments throughout.
 

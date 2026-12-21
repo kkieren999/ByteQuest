@@ -285,7 +285,7 @@ const practice = (() => {
     // Obsolete simulated PCs cannot be resumed inside the replacement studios.
     // Keep old passes, XP, certificates and files. Only retire their checkpoints.
     for (const [key, run] of Object.entries(book.runs || {})) {
-      if (![3, 4, 5, 6, 10, 11].includes(run?.i)) continue;
+      if (![3, 4, 5, 6].includes(run?.i) && !skillProgress.studios[run?.i]) continue;
       delete book.runs[key];
       if (book.last === key) delete book.last;
     }

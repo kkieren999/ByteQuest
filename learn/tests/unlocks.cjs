@@ -105,12 +105,10 @@ const notes = [659, 831, 988, 1319, 1661];
 
     const finish = (id) =>
       p.evaluate((id) => {
-        if (id === 11) {
-          progressBook().excelStudio = { completed:9, extensions:Array(6).fill(false) };
-          completeExcelCore();
-        } else if (id === 10) {
-          progressBook().wordStudio = { completed:9, extensions:Array(6).fill(false) };
-          completeWordCore();
+        if (skillProgress.studios[id]) {
+          progressBook()[skillProgress.studios[id]] = { completed:9, extensions:Array(6).fill(false) };
+          const complete = {10:completeWordCore, 11:completeExcelCore, 12:completePptCore};
+          complete[id]();
         } else if ([4,5].includes(id)) {
           (progressBook().driveStudio ??= {})[id] = { done:true };
           completeDriveSkill(id);

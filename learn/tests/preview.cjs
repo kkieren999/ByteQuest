@@ -12,11 +12,15 @@ const assert = require("node:assert/strict");
     p.setDefaultNavigationTimeout(30000);
     await p.context().setOffline(true);
     await p.goto(pathToFileURL(process.env.PREVIEW || process.argv[2]).href);
+    assert.equal(await p.inputValue("#previewPick"),"12");
+    assert.equal(await p.inputValue("#previewSlide"),"0");
+    assert.equal(await p.locator("#previewSlide option").count(),15);
     await p.click("#previewFull");
     await p.waitForSelector(".acFeature");
     const original = await p.evaluate(() => localStorage.byteQuestClassroomPreview);
     assert.ok(original);
     for (const [id, selector, index] of [
+      [12,"#pq-pick",0], [12,"#pq-pick",6], [12,"#pq-pick",8], [12,"#pq-pick",14],
       [11,"#xq-pick",0], [11,"#xq-pick",8], [11,"#xq-pick",14],
       [10,"#wq-pick",0], [10,"#wq-pick",8], [10,"#wq-pick",14],
       [4,'.ds-app[data-step="year"]'], [5,'.ds-app[data-step="sort"]'],
@@ -26,7 +30,9 @@ const assert = require("node:assert/strict");
       await p.selectOption("#previewPick",String(id));
       assert.equal(await p.isVisible("#previewPart"),id===10);
       assert.equal(await p.isVisible("#previewSheet"),id===11);
-      if (index!=null) await p.selectOption(id===11 ? "#previewSheet" : "#previewPart",String(index));
+      assert.equal(await p.isVisible("#previewSlide"),id===12);
+      const selectors = {10:"#previewPart",11:"#previewSheet",12:"#previewSlide"};
+      if (index!=null) await p.selectOption(selectors[id],String(index));
       if (selector === "#outlookNew") await p.selectOption("#previewMail","inbox");
       await p.click("#previewSample");
       await p.waitForSelector(selector);

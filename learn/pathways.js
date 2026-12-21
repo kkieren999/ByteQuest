@@ -63,10 +63,10 @@ const catalogue = [
     "Compare club votes, build formulas and check a live chart in 9 core tasks. Try 6 optional extensions.",
   ],
   [
-    "PowerPoint",
+    "Microsoft PowerPoint",
     "PanelTop",
-    6,
-    "Create a title slide, add findings and present your work.",
+    25,
+    "Pitch a club in 3 slides using your Excel chart. Complete 9 core tasks and try 6 optional extensions.",
   ],
   [
     "Research & references",

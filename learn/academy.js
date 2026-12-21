@@ -39,7 +39,7 @@ const academy = (() => {
   const lessonTag = (i) => {
     const b = progressBook();
     const run = b.runs[i + "test"] || b.runs[i + "learn"];
-    const studio = i === 10 ? b.wordStudio : i === 11 ? b.excelStudio : null;
+    const studio = b[skillProgress.studios[i]];
     if (studio && studio.completed < 9 && !passedSkill(i))
       return studio.completed + " / 9 core";
     if ([4, 5].includes(i) && b.driveStudio?.[i] && !b.driveStudio[i].done)
@@ -204,7 +204,7 @@ const academy = (() => {
         "All three certificates are ready. Revisit your missions or explore Byte’s Sandbox (Practice PC).";
       action = button("View certificates", "academy.home('awards')");
     } else {
-      const studio = i === 10 ? b.wordStudio : i === 11 ? b.excelStudio : null;
+      const studio = b[skillProgress.studios[i]];
       body = saved ? resumeText(saved) : studio ? studio.completed + " of 9 core skills complete. " + catalogue[i][3] : t === 2
         ? "You’ve completed the core missions. Try this optional challenge or revisit your progress report."
         : catalogue[i][3];
@@ -416,12 +416,12 @@ const academy = (() => {
     if (startBridge(i, () => launch(i, mode, reset, freshCheck))) return;
     b.started = true;
     if (b.reveal === i) delete b.reveal;
-    if ([4, 5, 10, 11].includes(i)) {
+    const studio = skillProgress.studios[i];
+    if (studio || [4, 5].includes(i)) {
       if (dialog.open) dialog.close();
       delete b.last;
       save();
-      if (i === 11) return window.excelStudio.open();
-      return i === 10 ? window.wordStudio.open() : window.driveStudio.open(i);
+      return studio ? window[studio].open() : window.driveStudio.open(i);
     }
     if (reset && mode === "test") delete b.runs[i + "learn"];
     const createRun = () => ({ ...coursePC(i), i, mode });
@@ -445,20 +445,21 @@ const academy = (() => {
   }
   // The larger simulations work directly from the hub. They share all the
   // completion, unlock and certificate logic with the practice PC.
-  window.completeWordCore = () => {
-    if (unlocked(10) && progressBook().wordStudio?.completed === 9) finish(10);
-  };
-  window.exitWordStudio = window.exitExcelStudio = () => home("skills", 1);
-  window.completeExcelCore = () => {
-    if (unlocked(11) && progressBook().excelStudio?.completed === 9) finish(11);
-  };
+  function finishCore(id) {
+    if (unlocked(id) && progressBook()[skillProgress.studios[id]]?.completed === 9)
+      finish(id);
+  }
+  window.completeWordCore = () => finishCore(10);
+  window.completeExcelCore = () => finishCore(11);
+  window.completePptCore = () => finishCore(12);
+  window.exitWordStudio = window.exitExcelStudio = window.exitPptStudio = () => home("skills", 1);
   window.completeDriveSkill = (id) => {
     if ([4, 5].includes(id) && unlocked(id) && progressBook().driveStudio?.[id]?.done)
       finish(id);
   };
   window.exitDriveStudio = () => home("skills", 0);
   function finish(studioId) {
-    const studio = [4, 5, 10, 11].includes(studioId);
+    const studio = [4, 5].includes(studioId) || !!skillProgress.studios[studioId];
     const { i, k } = studio ? { i: studioId } : activity,
       b = progressBook(),
       t = trackOf(i),
@@ -538,7 +539,7 @@ const academy = (() => {
           <details>
             <summary>Levels &amp; safety tips ${icon("ChevronDown", 18)}</summary>
             <div><b>Pace.</b> Work at your own pace. Pause between skills or open your progress report to see what to do next.</div>
-            <div><b>Checks.</b> If you use help, you’ll try a new example on your own at the end. Pass eight missions for Essentials and nine more for Proficiency. Word and Excel each have nine core tasks and six free optional extensions. Mastery is optional and includes four challenges. Completing a pathway unlocks your personalised certificate.</div>
+            <div><b>Checks.</b> After using help, try a fresh example on your own. Pass eight missions for Essentials and nine more for Proficiency. Word, Excel and PowerPoint each have nine core tasks and six free optional extensions. Mastery is optional and includes four challenges. Completing a pathway unlocks your personalised certificate.</div>
             <div><b>Stay safe.</b> Files, emails and uploads are simulated. Always use made-up information.</div>
           </details>
           <button onclick="dialog.close(); academy.begin()">Start learning ${icon("ArrowRight", 20)}</button>

@@ -24,6 +24,8 @@ const previewStorage = {
     <select id="previewPart" style="${style}"></select></div>
     <div id="previewExcel"><label for="previewSheet">Excel task</label>
     <select id="previewSheet" style="${style}"></select></div>
+    <div id="previewSlides"><label for="previewSlide">PowerPoint task</label>
+    <select id="previewSlide" style="${style}"></select></div>
     <div id="previewOutlook" hidden><label for="previewMail">Outlook starting point</label>
     <select id="previewMail" style="${style}">
       <option value="share">Choose sharing permissions first</option>
@@ -36,7 +38,11 @@ const previewStorage = {
     <button class="choice" id="previewFull">Start or resume student journey</button>`;
   document.body.append(pane);
   const picker = pane.querySelector("#previewPick");
-  const part = pane.querySelector("#previewPart");
+  const choices = {
+    10: pane.querySelector("#previewPart"),
+    11: pane.querySelector("#previewSheet"),
+    12: pane.querySelector("#previewSlide"),
+  };
   const add = (parent, title, list, label) => {
     const group = document.createElement("optgroup");
     group.label = title;
@@ -47,17 +53,15 @@ const previewStorage = {
     add(picker, name, courseIds(t), id =>
       (skillOrder.indexOf(id)+1) + ". " + catalogue[id][0] + (id===14 ? " · Outlook" : ""));
   }
-  const tasks = window.wordStudio.titles;
-  add(part,"Core tasks", [0,1,2,3,4,5,6,7,8], i => (i+1) + ". " + tasks[i]);
-  add(part,"Optional extensions", [9,10,11,12,13,14], i => (i-8) + ". " + tasks[i]);
-  const sheet = pane.querySelector("#previewSheet");
-  const excel = window.excelStudio.titles;
-  add(sheet,"Core tasks",[0,1,2,3,4,5,6,7,8],i => (i+1) + ". " + excel[i]);
-  add(sheet,"Optional extensions",[9,10,11,12,13,14],i => (i-8) + ". " + excel[i]);
-  picker.value = "11";
-  sheet.value = "0";
-  part.value = "0";
+  for (const [id, menu] of Object.entries(choices)) {
+    const tasks = window[skillProgress.studios[id]].titles;
+    add(menu,"Core tasks", [0,1,2,3,4,5,6,7,8], i => (i+1) + ". " + tasks[i]);
+    add(menu,"Optional extensions", [9,10,11,12,13,14], i => (i-8) + ". " + tasks[i]);
+    menu.value = "0";
+  }
+  picker.value = "12";
   picker.onchange = () => {
+    pane.querySelector("#previewSlides").hidden = picker.value !== "12";
     pane.querySelector("#previewExcel").hidden = picker.value !== "11";
     pane.querySelector("#previewWord").hidden = picker.value !== "10";
     pane.querySelector("#previewOutlook").hidden = picker.value !== "14";
@@ -78,12 +82,13 @@ const previewStorage = {
     for (const task of window.bridgeTasks)
       if (b.passed[task.i]) (b.bridge ??= {})[task.id] = { passed: true };
     for (let t = 0; t < trackOf(id); t++) b.awards[t] = Date.now();
-    const n = Number(id === 11 ? sheet.value : part.value);
-    if (id === 11 || b.passed[11])
-      b.excelStudio = {completed: b.passed[11] ? 9 : n < 9 ? n : 0, extensions: Array(6).fill(false)};
-    if (id === 10)
-      b.wordStudio = { completed: n < 9 ? n : 0, extensions: Array(6).fill(false) };
-    if (b.passed[10]) b.wordStudio = { completed: 9, extensions: Array(6).fill(false) };
+    const n = Number(choices[id]?.value || 0);
+    for (const [mission, key] of Object.entries(skillProgress.studios)) {
+      if (Number(mission) === id || b.passed[mission]) {
+        const completed = b.passed[mission] ? 9 : n < 9 ? n : 0;
+        b[key] = { completed, extensions: Array(6).fill(false) };
+      }
+    }
     if (id === 14 && pane.querySelector("#previewMail").value === "inbox") {
       const step = courseSteps(id,"test").findIndex(s => s.app === "email");
       b.runs["14test"] = { ...coursePC(id), i:id, mode:"test", step };
@@ -91,8 +96,7 @@ const previewStorage = {
     b.started = true;
     save();
     academy.home("skills", trackOf(id));
-    if (id === 11 && n >= 9) window.excelStudio.open(n - 9);
-    else if (id === 10 && n >= 9) window.wordStudio.open(n - 9);
+    if (choices[id] && n >= 9) window[skillProgress.studios[id]].open(n - 9);
     else academy.choose(id);
   }
   pane.addEventListener("cancel", event => { event.preventDefault(); enter(false); });
