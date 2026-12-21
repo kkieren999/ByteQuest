@@ -22,9 +22,7 @@ const dashboard = (() => {
       [1,2,3,4,5,6].map(n=>'<i class="glint s'+n+'">'+svg(sparkle,'0 0 24 24','shine')+'</i>').join('')+'</div>'
   }
   extras.Layers='<path d="m12 3 10 5-10 5L2 8ZM2 12l10 5 10-5M2 16l10 5 10-5"/>';
-  extras.Chart='<path d="M4 20V12M12 20V4M20 20V8" stroke-width="3.3"/>';
   extras.Uptrend='<path d="m2 17 7-7 4 4 9-10M15 4h7v7"/>';
-  extras.Equal='<path d="M4 8h16M4 16h16"/>';
   const bare=(text,act)=>'<button class="link" data-act="'+act+'">'+text+'</button>';
   const gbtn=(text,act,icon)=>'<button class="ghost" data-act="'+act+'">'+ico(icon)+text+'</button>';
   function metric(col,name,val,pic,act,desc=''){
@@ -63,12 +61,13 @@ const dashboard = (() => {
       ${publicView ? `<button class="sampleInfo" data-act="method">Sample data ${ico("Info")}</button>` :
       `<div class="dashTools"><button class="dashCoins" data-act="shop" title="ByteShop" aria-label="ByteShop">
         ${coin} <span data-coin-count>${coins()}</span></button>
+        <button class="dashAvatar" data-act="profile" aria-label="Nickname and avatar" title="Nickname and avatar">${avatar(state.avatar)}</button>
         <button class="acMenu" aria-label="ByteQuest menu" aria-haspopup="dialog" onclick="academy.menu()">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>`}
     </div></div>`;
   }
   function hero(title, subtitle, label, action, id) {
-    const line = id == null ? "" : `<div class="missionName">${ico("Flag")}Mission ${skillOrder.indexOf(id)+1} · <h2>${esc(catalogue[id][0])}</h2></div>`;
+    const line = id == null ? "" : `<div class="missionName">${ico("Flag")}Mission ${skillOrder.indexOf(id)+1}<h2>${esc(catalogue[id][0])}</h2></div>`;
     return `<section class="acFeature hero student"><div class="heroCopy">
       <h1>${title}</h1>${line}${subtitle?`<p>${subtitle}</p>`:""}
       <div class="actions"><button data-act="${action}" class="primary acPrimary">
@@ -144,6 +143,7 @@ const dashboard = (() => {
       case "awards":return academy.home("awards");
       case "help":return academy.help();
       case "shop":return shop();
+      case "profile":return locker();
       case "close":return close();
       case "checks":{
         const {checks,afterPractice}=learningInsights.summary();

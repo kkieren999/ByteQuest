@@ -79,6 +79,11 @@ window.learningInsights = (() => {
       add(5, "basics", "Clicks, files and windows", "Try a short guided warm-up.", "MousePointerClick", "mint",
         "Practise", () => academy.basics());
     }
+    if (!book.passed[0] && unlocked(0)) {
+      const resume = book.runs?.["0test"] || book.runs?.["0learn"];
+      add(6, 0, "Laptop basics", "Connect to the school Wi-Fi and adjust the sound.",
+        "Laptop", "violet", resume ? "Resume" : "Start", () => academy.choose(0));
+    }
     add(7, "pc", "Explore the practice PC", "Try tools and shortcuts at your own pace.",
       "Monitor", "blue", "Explore", () => academy.home("pc"));
 

@@ -18,9 +18,9 @@ const assert = require("node:assert/strict");
     await page.goto(url.href);
     await page.waitForSelector(".acFeature");
     assert.equal(await page.locator("#map,[data-icon=Map],#stop0").count(), 0);
-    assert.equal(await page.locator(".acHomeLinks button").count(), 2);
-    assert.doesNotMatch(await page.innerText("#hub"), /Computer Basics|My progress/i);
-    await click(".bqBalance button:first-child");
+    assert.equal(await page.locator(".bqDash .metric").count(), 4);
+    assert.match(await page.innerText(".dashTop"), /My progress/i);
+    await click(".bqDash .metric.gold");
     assert.doesNotMatch(
       await page.innerText("#hub"),
       /File Rescue|bonus missions/i,
@@ -67,7 +67,7 @@ const assert = require("node:assert/strict");
     });
     await page.reload();
     await page.waitForSelector(".acFeature");
-    await click(".bqBalance button:first-child");
+    await click(".bqDash .metric.gold");
     assert.equal(await page.innerText(".acStats button:first-child"), "350 XP");
     assert.equal(await page.innerText("[data-coin-count]"), "95");
     // A fully completed profile retains every old task and completion bonus.
@@ -86,7 +86,7 @@ const assert = require("node:assert/strict");
     });
     await page.reload();
     await page.waitForSelector(".acFeature");
-    await click(".bqBalance button:first-child");
+    await click(".bqDash .metric.gold");
     assert.equal(
       await page.innerText(".acStats button:first-child"),
       "2300 XP",

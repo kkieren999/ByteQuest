@@ -60,6 +60,11 @@ async function student(p) {
     await p.waitForSelector(".bqDash .acFeature");
     assert.match(await p.innerText(".bqDash .metrics"), /\b0\s*\/\s*21/);
     await capture(p, "fresh", errors);
+    assert.equal(await p.locator(".bqDash .rec").count(), 3);
+    await p.click(".bqDash [data-act='checks']");
+    await p.click("dialog.bqDashDialog [data-act='report']");
+    await p.waitForSelector("#progressReport");
+    await p.keyboard.press("Escape");
 
     // Earlier mission credits and two completed studios, then a real hint on Research.
     await require("./prerequisites.cjs")(p, 13);
@@ -121,6 +126,15 @@ async function student(p) {
     assert.equal(await p.inputValue("#project-case"), "0");
     assert.match(await p.innerText("#project-heading"), /Ask a question/i);
     assert.equal(await p.evaluate(() => pathwayXP(state)), 1200);
+    await p.click("#project-exit");
+    await p.click(".acLogo");
+    for (const [index,prefix] of [[1,"pq"],[2,"xq"]]) {
+      await p.locator(".bqDash button.rec").nth(index).click();
+      assert.equal(await p.inputValue("#"+prefix+"-pick"), "4");
+      await p.reload();
+      await student(p);
+      assert.equal(await p.evaluate(() => pathwayXP(state)), 1200);
+    }
     assert.deepEqual(errors, []);
     console.log(offline ? "Offline" : "Online", "dashboards passed profile, recommendation, community, privacy and layout checks.");
   } finally {

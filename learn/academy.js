@@ -65,7 +65,10 @@ const academy = (() => {
     }
     // Clear the fictional key from memory when leaving the practice desktop.
     passwordForge.clear();
-    if (view === "pc") return launchScreen(() => startLab());
+    if (view === "pc") {
+      dashboard.syncAddress(view);
+      return launchScreen(() => startLab());
+    }
     if (!$("main").hidden && r && !activity?.finished) {
       rememberExplorer();
       save();

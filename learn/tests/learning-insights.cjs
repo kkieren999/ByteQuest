@@ -33,6 +33,9 @@ const snapshot=()=>{
   return data;
 };
 assert.equal(snapshot().checks,0);
+assert.equal(snapshot().recommendations[1].title,"Laptop basics");
+practise(1);
+assert.equal(opened,0);
 practise(0);
 assert.equal(opened,"basics");
 practise(-1);

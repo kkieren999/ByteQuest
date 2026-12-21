@@ -139,10 +139,10 @@ const assert = require("node:assert/strict");
     assert.equal(await p.locator(".rpGoal").count(), 0);
     assert.equal(await p.locator(".rpSummary .rpBanner").count(), 1);
     assert.equal(
-      await p.locator(".acScene .pal .pet").getAttribute("alt"),
+      await p.locator(".bqDash .scene .pal .pet").getAttribute("alt"),
       "Inky",
     );
-    assert.equal(await p.locator(".acScene .pal > svg").count(), 1);
+    assert.equal(await p.locator(".bqDash .scene .pal > svg").count(), 1);
     assert.deepEqual(
       await p.evaluate(() => [
         experience(state),

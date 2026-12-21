@@ -51,7 +51,7 @@ const url = offline
           .map((f) => f.family.replaceAll('"', ""))
           .sort(),
         tagline: $(".acFeature h1").innerText,
-        visible: $(".acHomeLinks").getBoundingClientRect().bottom <= innerHeight,
+        visible: $(".bqDash .metrics").getBoundingClientRect().bottom <= innerHeight,
       };
     });
     assert.deepEqual(assets, {
@@ -94,11 +94,11 @@ const url = offline
     await p.waitForSelector("body.lowMotion.contrast.bigText .acFeature");
     assert.equal(await p.innerText(".acFeature h1"), "Welcome back, Demo!");
     assert.equal(await p.evaluate(() => document.getAnimations().length), 0);
-    await p.click(".acProgress");
+    await p.click(".bqDash .pathItem:first-child");
     assert.equal(await p.innerText(".acStats [data-coin-count]"), "120");
     assert.equal(await p.evaluate(() => document.getAnimations().length), 0);
     await p.click(".acNav button:nth-child(3)");
-    assert.equal(await p.locator(".acPassport .acRow").count(), 23);
+    assert.equal(await p.locator(".acPassport .acRow").count(), 21);
     assert.equal(await p.locator(".acPassport .acPassed").count(), 1);
     await p.click(".acTools [title='Rewards shop']");
     await p.click('[data-item="mint"]');
@@ -134,7 +134,7 @@ const url = offline
     await p.click("#backHome");
     await p.reload({ timeout: 30000 });
     assert.equal(await p.innerText(".acFeature h2"), "Windows & multitasking");
-    await p.click(".acProgress");
+    await p.click(".bqDash .pathItem:first-child");
     assert.equal(await p.innerText(".acStats [data-coin-count]"), "70");
     assert.deepEqual(errors, []);
     console.log(

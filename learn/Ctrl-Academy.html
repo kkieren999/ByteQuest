@@ -13211,6 +13211,42 @@ body.bigText #hub .bqDash .rec small,body.bigText #hub .bqDash .stat {font-size:
 @media(prefers-color-scheme:dark){
   body.atHome:not(.contrast):has(.bqDash) {background:#f6f7fc}
 }
+
+/* Personalisation lives only on the student side of the dashboard. */
+#hub .dashTop .dashAvatar {width:42px;height:42px;padding:0;background:var(--lav);border-radius:50%;border:1px solid var(--border)}
+#hub .dashTop .dashAvatar:hover {background:#ded6ff}
+#hub .dashTop .dashAvatar img {display:block;width:100%;height:100%;object-fit:contain}
+#hub .bqDash .heroCopy>p {margin-inline:0}
+#hub .bqDash .missionName h2:before {content:"·";margin-right:6px}
+#hub .bqDash .scene {max-height:280px;top:50%;transform:translateY(-50%)}
+#hub .bqDash .heroCopy .actions .primary {flex:none}
+@media(max-width:1030px){
+  #hub .dashTop .dashTools {gap:8px}
+  #hub .dashTop .acNav {gap:10px}
+  #hub .dashTop .acNav button {font-size:.85rem}
+}
+@media(max-width:880px){
+  #hub .dashTop .acNav button {font-size:.82rem}
+  #hub .dashTop .dashWrap {gap:6px}
+  #hub .dashTop .dashCoins {padding-inline:8px}
+}
+@media(max-width:590px){
+  #hub .bqDash .scene {top:9%;transform:none}
+  #hub .bqDash .missionName h2:before {content:none}
+  #hub .bqDash .heroCopy .actions .primary {flex:auto}
+  #hub .dashTop .acNav button {font-size:.8rem}
+}
+@media(max-width:420px){
+  #hub .dashTop .dashAvatar,#hub .dashTop .acMenu {width:36px;height:36px}
+  #hub .dashTop .dashCoins {min-height:35px;padding:4px 8px}
+  #hub .dashTop .dashTools {gap:6px}
+  #hub .bqDash .heroCopy .actions .primary {padding-inline:7px}
+}
+@media(max-width:365px){
+  #hub .dashTop .acLogo .bqMascot {width:30px;height:30px}
+  #hub .dashTop .acLogo {font-size:1.2rem}
+  #hub .dashTop .dashTools {gap:3px}
+}
 </style>
   <style>/* Public, sample-only dashboard. All controls live in the shared free dashboard. */
 #hub .bqDash.isPublic :is(.note, .legend, .legend span, .period, .sort, .chartRead, .chartRead span) {
@@ -30428,7 +30464,10 @@ const academy = (() => {
     }
     // Clear the fictional key from memory when leaving the practice desktop.
     passwordForge.clear();
-    if (view === "pc") return launchScreen(() => startLab());
+    if (view === "pc") {
+      dashboard.syncAddress(view);
+      return launchScreen(() => startLab());
+    }
     if (!$("main").hidden && r && !activity?.finished) {
       rememberExplorer();
       save();
@@ -39426,6 +39465,11 @@ window.learningInsights = (() => {
       add(5, "basics", "Clicks, files and windows", "Try a short guided warm-up.", "MousePointerClick", "mint",
         "Practise", () => academy.basics());
     }
+    if (!book.passed[0] && unlocked(0)) {
+      const resume = book.runs?.["0test"] || book.runs?.["0learn"];
+      add(6, 0, "Laptop basics", "Connect to the school Wi-Fi and adjust the sound.",
+        "Laptop", "violet", resume ? "Resume" : "Start", () => academy.choose(0));
+    }
     add(7, "pc", "Explore the practice PC", "Try tools and shortcuts at your own pace.",
       "Monitor", "blue", "Explore", () => academy.home("pc"));
 
@@ -39707,9 +39751,7 @@ const dashboard = (() => {
       [1,2,3,4,5,6].map(n=>'<i class="glint s'+n+'">'+svg(sparkle,'0 0 24 24','shine')+'</i>').join('')+'</div>'
   }
   extras.Layers='<path d="m12 3 10 5-10 5L2 8ZM2 12l10 5 10-5M2 16l10 5 10-5"/>';
-  extras.Chart='<path d="M4 20V12M12 20V4M20 20V8" stroke-width="3.3"/>';
   extras.Uptrend='<path d="m2 17 7-7 4 4 9-10M15 4h7v7"/>';
-  extras.Equal='<path d="M4 8h16M4 16h16"/>';
   const bare=(text,act)=>'<button class="link" data-act="'+act+'">'+text+'</button>';
   const gbtn=(text,act,icon)=>'<button class="ghost" data-act="'+act+'">'+ico(icon)+text+'</button>';
   function metric(col,name,val,pic,act,desc=''){
@@ -39748,12 +39790,13 @@ const dashboard = (() => {
       ${publicView ? `<button class="sampleInfo" data-act="method">Sample data ${ico("Info")}</button>` :
       `<div class="dashTools"><button class="dashCoins" data-act="shop" title="ByteShop" aria-label="ByteShop">
         ${coin} <span data-coin-count>${coins()}</span></button>
+        <button class="dashAvatar" data-act="profile" aria-label="Nickname and avatar" title="Nickname and avatar">${avatar(state.avatar)}</button>
         <button class="acMenu" aria-label="ByteQuest menu" aria-haspopup="dialog" onclick="academy.menu()">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>`}
     </div></div>`;
   }
   function hero(title, subtitle, label, action, id) {
-    const line = id == null ? "" : `<div class="missionName">${ico("Flag")}Mission ${skillOrder.indexOf(id)+1} · <h2>${esc(catalogue[id][0])}</h2></div>`;
+    const line = id == null ? "" : `<div class="missionName">${ico("Flag")}Mission ${skillOrder.indexOf(id)+1}<h2>${esc(catalogue[id][0])}</h2></div>`;
     return `<section class="acFeature hero student"><div class="heroCopy">
       <h1>${title}</h1>${line}${subtitle?`<p>${subtitle}</p>`:""}
       <div class="actions"><button data-act="${action}" class="primary acPrimary">
@@ -39829,6 +39872,7 @@ const dashboard = (() => {
       case "awards":return academy.home("awards");
       case "help":return academy.help();
       case "shop":return shop();
+      case "profile":return locker();
       case "close":return close();
       case "checks":{
         const {checks,afterPractice}=learningInsights.summary();
