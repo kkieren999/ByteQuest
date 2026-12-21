@@ -480,7 +480,7 @@ window.excelStudio = (() => {
     panel.showModal();
     by("heading").focus({preventScroll:true});
   }
-  function open(extension=null) {
+  function open(extension=null, coreIndex=null) {
     if(panel?.open || !unlocked(11)) return;
     studio=P.open(11);
     if(studio.completed===9 && !passedSkill(11)) return window.completeExcelCore();
@@ -489,7 +489,8 @@ window.excelStudio = (() => {
     const choice=Number.isInteger(extension)&&extension>=0&&extension<6?extension+9:null;
     const resume=Number.isInteger(studio.active) && studio.active>=0 && studio.active<15 &&
       (studio.active>=9 || studio.active<=studio.completed) && !done(studio.active);
-    launch(choice??(resume?studio.active:studio.completed===9?0:studio.completed));
+    const core=Number.isInteger(coreIndex) && coreIndex>=0 && coreIndex<9 && coreIndex<=studio.completed;
+    launch(core ? coreIndex : (choice??(resume?studio.active:studio.completed===9?0:studio.completed)));
     panel.showModal();
     by("heading").focus({preventScroll:true});
   }

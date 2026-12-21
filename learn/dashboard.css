@@ -1,0 +1,285 @@
+/* Quest Hub uses the same local fonts, icons, mascot and preferences as the missions. */
+#hub .dashTop, #hub .bqDash, dialog.bqDashDialog {
+  --ink:#191932; --text:#555971; --muted:#62667f; --border:#e1e3f0;
+  --p:#6246ea; --shade:#5334da; --lav:#f0edff; --paper:#f6f7fc;
+  --shadow:0 3px 8px #26205104,0 2px 2px #26205103;
+  font:400 16px/1.45 var(--body); color:var(--ink);
+}
+#hub .dashTop {background:white;border-bottom:1px solid var(--border)}
+#hub .dashWrap {width:min(1168px,calc(100% - 80px));margin:auto}
+#hub .dashTop .dashWrap {display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:76px}
+#hub .dashTop .acLogo {font-size:1.8rem;letter-spacing:-.065em;line-height:1;color:var(--ink);margin-left:-6px}
+#hub .dashTop .acNav {height:76px;gap:clamp(12px,2vw,27px)}
+#hub .dashTop .acNav button {height:100%;display:flex;align-items:center;gap:8px;white-space:nowrap;position:relative;
+  color:var(--text);font:600 .95rem/1.3 var(--body);letter-spacing:-.018em;padding:0 3px;background:transparent}
+#hub .dashTop .acNav button:is([aria-current],:hover) {color:var(--shade)}
+#hub .dashTop .acNav button[aria-current]::after {position:absolute;content:"";height:3px;background:var(--p);
+  bottom:0;left:0;right:0;border-radius:3px 3px 0 0}
+#hub .dashTop .dashTools {display:flex;align-items:center;gap:14px}
+#hub .dashTop .dashCoins {border:1px solid var(--border);border-radius:25px;min-height:40px;gap:6px;padding:6px 13px;color:var(--ink)}
+#hub .dashTop .sampleInfo {gap:6px;color:var(--text);font-weight:550;white-space:nowrap}
+#hub .dashTop .sampleInfo .icon {width:17px}
+#hub .dashTop .acMenu {border-radius:50%;padding:0;background:var(--lav);color:var(--shade)}
+#hub .dashTop .acMenu:hover {background:#ded6ff}
+#hub .dashTop .icon, #hub .bqDash .icon, .bqDashDialog .icon {flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+#hub .bqDash {padding-block:26px}
+#hub .bqDash button, dialog.bqDashDialog button {display:block;cursor:pointer;background:transparent;border:0;padding:0;color:inherit;font:inherit;letter-spacing:inherit}
+#hub .bqDash :where(button,select):focus-visible,dialog.bqDashDialog button:focus-visible {outline:3px solid #5134c5;outline-offset:3px}
+#hub .bqDash button:hover, dialog.bqDashDialog button:hover {background:transparent;color:var(--shade)}
+#hub .bqDash :is(.actions,.primary,.ghost,.sectionHead,.link,.pathItem,.pathLabel,.fraction,.rec,.smallBtn,.hero p,.help,.period,.note,.dashFoot) {display:flex;align-items:center}
+#hub .bqDash .hero {padding:0;gap:0;text-align:left}
+#hub .bqDash .heroCopy {max-width:61%;min-width:0;overflow-wrap:anywhere}
+#hub .bqDash .heroCopy p {max-width:470px}
+#hub .bqDash .companion {aspect-ratio:1}
+#hub .bqDash .companion>.mascot {width:100%;height:100%;max-width:none;position:relative;display:block;inset:auto;transform:none}
+#hub .bqDash .hero h1, #hub .bqDash h2, #hub .bqDash .metric strong {font-family:var(--display);font-weight:700;letter-spacing:-.04em;line-height:1.18;margin:0}
+#hub .bqDash h2 {font-size:1.45rem}
+#hub .bqDash .missionName {margin-top:14px;display:flex;gap:6px;align-items:center;color:#f4efff;font-weight:510;font-size:1.1rem;letter-spacing:-.02em;flex-wrap:wrap}
+#hub .bqDash .missionName h2 {font:inherit;color:inherit;letter-spacing:inherit}
+#hub .bqDash .missionName .icon {color:#4ef0d3;margin-right:3px}
+#hub .bqDash .missionName+p {margin-top:4px;color:#ddd8ff;font-size:.945rem}
+#hub .bqDash .dashFoot {gap:9px;font-size:.82rem;color:var(--muted);margin-top:20px}
+#hub .bqDash .dashFoot .link {margin-left:auto;font-size:inherit}
+#hub .bqDash .dashFoot .icon {width:17px}
+#hub .bqDash .stat strong small {display:inline}
+#hub .bqDash .primary {padding-block:8px}
+#hub .bqDash .metric {justify-content:flex-start}
+#hub .bqDash .rec,#hub .bqDash .pathItem,#hub .bqDash .link,#hub .bqDash .help {border-radius:0}
+#hub .bqDash .metric:hover {background:white}
+#hub .bqDash .hero :focus-visible {outline-color:white}
+#hub .bqDash .actions .ghost:hover {background:#ffffff26;color:white}
+#hub .bqDash .actions .acPrimary:enabled:hover {background:#85ffe8;color:#191932}
+#hub .bqDash .pathItem:hover strong, #hub .bqDash .rec:hover strong {color:var(--shade)}
+#hub .bqDash .rpSummary button {display:flex;font-size:.9rem;gap:10px}
+#hub .bqDash .rpSummary {margin-top:18px}
+#hub .bqDash .acFeature p {text-wrap:pretty}
+#hub .bqDash .rec small {font-weight:430}
+#hub .bqDash .track {width:100%;position:static}
+#hub .bqDash .stat {text-align:left}
+#hub .bqDash .hero { display:flex; align-items:center; overflow:hidden; position:relative; isolation:isolate; min-height:clamp(222px,19.4vw,246px); border-radius:24px; background:#382075 url(assets/dashboard-range.svg) center/100% 100% no-repeat; color:white; box-shadow:0 7px 10px #30257c08 }
+#hub .bqDash .heroCopy { padding:34px 0 34px 4.1%; position:relative; z-index:1 }
+#hub .bqDash h1 { font-size:clamp(2.5rem,3.75vw,3.25rem); line-height:1.08; letter-spacing:-.054em }
+#hub .bqDash h2 { font-size:1.45rem }
+#hub .bqDash .hero p { margin-top:12px; color:#f4efff; font-size:1.125rem; letter-spacing:-.014em; gap:10px; font-weight:500 }
+#hub .bqDash .hero p .icon { color:#4ef0d3; width:19px; height:19px }
+#hub .bqDash .hero em { font-style:normal; margin:0 3px }
+#hub .bqDash .actions { gap:12px; flex-wrap:wrap; margin-top:26px }
+#hub .bqDash .primary, #hub .bqDash .ghost, #hub .bqDash .period { justify-content:center; gap:9px; min-height:46px; border-radius:12px; padding:0 21px; font-weight:680; font-size:.97rem; letter-spacing:-.012em }
+#hub .bqDash .primary { background:var(--p); color:white }
+#hub .bqDash .primary:hover:not(:disabled) { color:#fff; background:#5134d3 }
+#hub .bqDash .hero .primary { background:#46f0d0; color:#171a36; box-shadow:0 3px 0 #139f99 }
+#hub .bqDash .hero .primary:hover:not(:disabled) { background:#85ffe8; color:#191932 }
+#hub .bqDash .primary .icon { width:18px; height:18px }
+#hub .bqDash .primary .icon:has(polygon), #hub .bqDash .student .primary .icon { fill:currentColor }
+#hub .bqDash .ghost, #hub .bqDash .period { border:1px solid #ffffff5e; background:#ffffff15; color:white }
+#hub .bqDash .ghost:hover:not(:disabled), #hub .bqDash .period:hover { color:white; background:#ffffff26 }
+#hub .bqDash .hero :focus-visible { outline-color:white }
+#hub .bqDash .ghost .icon { width:18px; height:18px }
+#hub .bqDash .scene { position:absolute; width:40%; right:5.7%; height:100%; pointer-events:none; top:0; z-index:0 }
+#hub .bqDash .companion, #hub .bqDash .launch, #hub .bqDash .aura, #hub .bqDash .orbit, #hub .bqDash .star, #hub .bqDash .gem, #hub .bqDash .glint { position:absolute; display:block; left:50%; top:50%; transform:translate(-50%,-50%) }
+#hub .bqDash .aura { width:92%; height:128%; background:radial-gradient(closest-side,#ffe7ff65,transparent) }
+#hub .bqDash .companion { height:103%; left:48.3%; top:46.5%; transform:translate(-50%,-50%) rotate(-1deg); filter:drop-shadow(1px 7px 0 #36138448) }
+#hub .bqDash .launch { width:43%; height:9.3%; top:92%; left:50%; background:radial-gradient(ellipse closest-side,#faf6ff 0%,#bcdfff 26%,#a17ffd 60%,#7949c2 72%,#70bdff 85%,#cbb6ff 90%,#936af6 98%); border-radius:50%; box-shadow:0 0 25px 5px #dbbfff80,0 4px 1px #431b9b,0 5px 1px #9e70e8,0 10px 0 #361e82 }
+#hub .bqDash .orbit { width:80%; height:47%; border:1.5px solid #e9dcff6b; transform:translate(-49%,-51%) rotate(-17deg); border-radius:50% }
+#hub .bqDash .star, #hub .bqDash .gem { line-height:0; filter:drop-shadow(0 4px 0 #2b0c7e45) }
+#hub .bqDash .star { left:19%; top:36%; width:11.6%; transform:translate(-50%,-50%) rotate(-16deg) }
+#hub .bqDash .gem { left:82%; top:59%; width:10.5%; transform:translate(-50%,-50%) rotate(14deg) }
+#hub .bqDash .glint { width:4%; line-height:0; color:white }
+#hub .bqDash .s1 { left:30%; top:67%; width:4.5% }
+#hub .bqDash .s2 { left:26%; top:74%; width:2%; color:#4afce1 }
+#hub .bqDash .s3 { left:72%; top:28%; width:5.2%; color:#ffda63 }
+#hub .bqDash .s4 { left:76%; top:22%; width:2.3% }
+#hub .bqDash .s5 { left:14%; top:48%; width:2.7% }
+#hub .bqDash .s6 { left:90%; top:61%; width:2.9%; color:#fff3ae }
+#hub .bqDash .illus, #hub .bqDash .shine { width:100%; height:auto; display:block }
+#hub .bqDash .metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin:22px 0 }
+#hub .bqDash .metric, #hub .bqDash .sheet { background:white; border:1px solid var(--border); box-shadow:var(--shadow); border-radius:19px }
+#hub .bqDash .metric { display:flex; text-align:left; align-items:center; gap:16px; padding:21px 8.2%; min-width:0 }
+#hub .bqDash .metric:hover:not(:disabled) { border-color:#c7bbf8; box-shadow:0 4px 14px #4326980d; transform:translateY(-2px); color:var(--ink) }
+#hub .bqDash .violet { --fg:#6546eb; --bg:#eeebff; --bar:#6b4ef4 }
+#hub .bqDash .mint { --fg:#009683; --bg:#def9f2; --bar:#20c8aa }
+#hub .bqDash .aqua { --fg:#008f8b; --bg:#dff9f6 }
+#hub .bqDash .gold { --fg:#b76a00; --bg:#fff3d6; --bar:#ffb344 }
+#hub .bqDash .pink { --fg:#d04486; --bg:#ffe9f1 }
+#hub .bqDash .blue { --fg:#206ed8; --bg:#e7f2ff }
+#hub .bqDash .green { --fg:#087b54; --bg:#e1f7ed }
+#hub .bqDash .peach { --fg:#d25229; --bg:#ffede5 }
+#hub .bqDash .stamp, #hub .bqDash .badge { display:grid; place-items:center; flex:none; width:54px; height:54px; border-radius:16px; background:var(--bg); color:var(--fg) }
+#hub .bqDash .stamp .illus { width:35px; filter:drop-shadow(0 1.5px 0 #64378e16) }
+#hub .bqDash .stamp .icon { height:27px; width:27px; stroke-width:2.2 }
+#hub .bqDash .stat { display:flex; flex-direction:column; gap:3px; letter-spacing:-.017em; color:var(--text); font-size:.875rem; font-weight:550 }
+#hub .bqDash .stat strong { font-size:2rem; color:var(--ink); white-space:nowrap }
+#hub .bqDash .stat strong small { font:600 1.125rem/1 var(--display); color:var(--muted); letter-spacing:-.02em }
+#hub .bqDash .columns { display:grid; grid-template-columns:1fr 1fr; gap:22px }
+#hub .bqDash .sheet { padding:26px 28px 13px; min-width:0 }
+#hub .bqDash .sectionHead, #hub .bqDash .pathLabel { justify-content:space-between }
+#hub .bqDash .sectionHead { gap:12px; min-height:29px }
+#hub .bqDash .sectionHead h2 { flex:auto }
+#hub .bqDash .link, #hub .bqDash .smallBtn { gap:6px; font-size:.875rem; letter-spacing:-.01em; font-weight:650; flex:none; color:var(--shade) }
+#hub .bqDash .link:hover:not(:disabled) { text-decoration:underline; text-underline-offset:3px }
+#hub .bqDash .help { justify-content:center; color:var(--muted); height:28px; width:28px; margin-right:-4px; border-radius:50% }
+#hub .bqDash .help:hover { background:var(--lav) }
+#hub .bqDash .pathList, #hub .bqDash .recList { margin-top:11px }
+#hub .bqDash .badge { width:46px; height:46px; border-radius:14px }
+#hub .bqDash .badge .icon { width:23px; height:23px }
+#hub .bqDash .pathItem, #hub .bqDash .rec { width:100%; text-align:left; min-height:83px; gap:16px; padding:12px 0 }
+#hub .bqDash .pathItem+.pathItem, #hub .bqDash .rec+.rec { border-top:1px solid #ececf4 }
+#hub .bqDash .pathItem strong, #hub .bqDash .rec strong { font-size:1rem; letter-spacing:-.023em; font-weight:660; line-height:1.35 }
+#hub .bqDash .progressRow, #hub .bqDash .rec>span:nth-child(2) { flex:1; min-width:0 }
+#hub .bqDash .fraction { font-size:.9rem; font-weight:620; gap:7px; letter-spacing:-.022em; color:var(--text) }
+#hub .bqDash .fraction .icon { color:#069e87; width:17px; height:17px }
+#hub .bqDash .track, #hub .bqDash .samplebar { display:block; border-radius:20px; background:#eeeff6; height:9px; margin-top:10px; overflow:hidden }
+#hub .bqDash .track i, #hub .bqDash .samplebar i { display:block; border-radius:inherit; height:100%; background:var(--bar) }
+#hub .bqDash .rec small { display:block; font-size:.842rem; color:var(--muted); margin-top:3px; letter-spacing:-.01em; line-height:1.4 }
+#hub .bqDash .smallBtn { font-size:.84375rem; justify-content:center; min-width:85px; padding:8px 13px; border-radius:10px; background:#f2efff }
+#hub .bqDash .rec:hover .smallBtn { background:#e9e4ff }
+#hub .bqDash .rec .icon:not(.badge .icon) { width:14px; height:14px }
+dialog.bqDashDialog{width:min(510px,calc(100vw - 28px));position:fixed;background:#fff;max-height:90dvh;border-radius:22px;border:0;box-shadow:0 24px 70px #14084138;color:var(--ink);padding:0}
+dialog.bqDashDialog::backdrop{background:#1b163e83;backdrop-filter:blur(4px)}
+
+dialog.bqDashDialog .modal { position:relative; overflow:auto; max-height:90dvh; padding:32px }
+dialog.bqDashDialog .dismiss { position:absolute; top:18px; right:18px; width:33px; height:33px; border-radius:50%; background:#f3f2f9; display:grid; place-items:center }
+dialog.bqDashDialog .over { color:var(--shade); font-size:.77rem; font-weight:710; letter-spacing:.06em; text-transform:uppercase; padding-right:29px; margin-bottom:8px }
+dialog.bqDashDialog .modal h2 { font-size:1.75rem; letter-spacing:-.04em; margin-bottom:16px }
+dialog.bqDashDialog .modal h3 { font-size:1.15rem; margin-top:24px; margin-bottom:8px }
+dialog.bqDashDialog .modal p { color:var(--text); margin-bottom:18px; line-height:1.58 }
+dialog.bqDashDialog .modal p:last-child { margin-bottom:0 }
+dialog.bqDashDialog .modal .actions { gap:18px }
+dialog.bqDashDialog .modal .link { font-size:.94rem }
+dialog.bqDashDialog .aside { background:var(--paper); padding:14px 16px; border-radius:12px; font-size:.88rem }
+dialog.bqDashDialog .modal .aside { margin-top:22px }
+/* Keep header controls and the game settings usable on smaller classroom screens. */
+dialog.bqDashDialog .link {color:var(--shade);font-weight:650}
+dialog.bqDashDialog h2,dialog.bqDashDialog h3,dialog.bqDashDialog p {margin:0}
+#hub .bqDash .stat small {white-space:nowrap}
+#hub .bqDash .dashFoot .link {flex:none}
+#hub .bqDash .heroCopy h1 {font-family:var(--display);font-weight:700;letter-spacing:-.054em;color:#fff;line-height:1.08}
+#hub .bqDash .heroCopy .missionName+p {margin-top:4px;font-size:.94rem}
+#hub .bqDash .heroCopy .actions .primary {padding-block:8px}
+#hub .bqDash .heroCopy .actions .ghost {color:white}
+#hub .bqDash .rec>span:nth-child(2) {overflow-wrap:anywhere}
+#hub .bqDash .metric .stat {min-width:0}
+#hub .bqDash .dashFoot button {padding:5px}
+#hub .bqDash .sheet .sectionHead .link {white-space:nowrap}
+#hub .dashTop .acLogo .bqWord {color:var(--ink)}
+#hub .dashTop .acLogo .bqWord span {color:var(--p)}
+#hub .bqDash .heroCopy>p {max-width:445px}
+#hub .bqDash .dashFoot button:hover, #hub .bqDash .rec:hover, #hub .bqDash .pathItem:hover {background:#f8f7ff}
+@media(max-width:1130px){
+  #hub .dashWrap {width:calc(100% - 52px)}
+  #hub .dashTop .acNav {gap:14px}
+  #hub .dashTop .acNav button {font-size:.88rem;gap:6px}
+  #hub .bqDash .metrics {gap:14px}
+  #hub .bqDash .metric {padding:18px 7%;gap:12px}
+  #hub .bqDash .stamp {width:46px;height:46px;border-radius:14px}
+  #hub .bqDash .stamp .illus {width:30px}
+  #hub .bqDash .stat {font-size:.82rem}
+  #hub .bqDash .stat strong {font-size:1.78rem}
+  #hub .bqDash .sheet {padding:22px 20px 12px}
+  #hub .bqDash .columns {gap:16px}
+  #hub .bqDash .pathItem,#hub .bqDash .rec {gap:12px;min-height:86px}
+  #hub .bqDash .rec small {font-size:.815rem}
+  #hub .bqDash .hero {border-radius:20px}
+  #hub .bqDash .scene {right:3%}
+  #hub .bqDash .smallBtn {min-width:72px;padding:8px 10px}
+  #hub .bqDash .badge {width:41px;height:41px;border-radius:12px}
+}
+@media(max-width:980px){
+  #hub .dashWrap {width:calc(100% - 34px)}
+  #hub .dashTop .acLogo {font-size:1.45rem}
+  #hub .dashTop .acLogo .bqMascot {width:42px;height:42px}
+  #hub .dashTop .acNav .icon {display:none}
+  #hub .dashTop .acNav {gap:12px}
+  #hub .bqDash .metric {flex-direction:column;align-items:flex-start;gap:10px;padding:16px}
+  #hub .bqDash .stat {font-size:.865rem}
+  #hub .bqDash .columns {grid-template-columns:1fr}
+  #hub .bqDash .sheet {padding:22px 26px 12px}
+  #hub .bqDash .pathItem,#hub .bqDash .rec {min-height:78px}
+  #hub .bqDash .hero {background-size:114% 100%;background-position:right center;min-height:213px}
+  #hub .bqDash .scene {width:44%;right:0}
+  #hub .bqDash .companion {height:93%}
+  #hub .bqDash .orbit {width:88%}
+  #hub .bqDash .metric .stamp {width:38px;height:38px;border-radius:12px}
+  #hub .bqDash .stamp .illus {width:25px}
+  #hub .bqDash .stamp .icon {width:22px;height:22px}
+}
+@media(max-width:810px){
+  #hub .dashTop .dashWrap {flex-wrap:wrap;gap:0;padding-top:8px}
+  #hub .dashTop .acNav {order:3;width:100%;height:48px;justify-content:space-around;gap:0}
+  #hub .bqDash {padding-block:18px}
+  #hub .bqDash .heroCopy {width:70%;max-width:70%;padding:27px 0 27px 5%}
+  #hub .bqDash .scene {width:40%;right:-1%;height:83%}
+  #hub .bqDash .hero h1 {font-size:clamp(1.95rem,5.6vw,2.55rem)}
+  #hub .bqDash .heroCopy>p {font-size:.96rem;max-width:93%}
+  #hub .bqDash .actions {gap:10px;margin-top:20px}
+  #hub .bqDash .primary,#hub .bqDash .ghost {min-height:42px;font-size:.9rem;padding:0 14px}
+  #hub .bqDash .metrics {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+  #hub .bqDash .metric {flex-direction:row;align-items:center;gap:12px;padding:17px}
+}
+@media(max-width:590px){
+  #hub .dashWrap {width:calc(100% - 28px)}
+  #hub .dashTop .acNav {justify-content:space-between}
+  #hub .dashTop .acNav button {font-size:.80rem;padding:0;letter-spacing:-.035em}
+  #hub .bqDash .hero {min-height:215px;background-size:auto 100%;background-position:71% 50%;border-radius:18px}
+  #hub .bqDash .hero:before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#271661df 0%,#311d76ce 38%,#29156824 88%)}
+  #hub .bqDash .heroCopy {padding:24px 20px 22px;width:100%;max-width:none}
+  #hub .bqDash .hero h1 {font-size:clamp(1.82rem,7.8vw,2.1rem);max-width:65%;line-height:1.05}
+  #hub .bqDash .heroCopy>p,#hub .bqDash .missionName {max-width:64%;font-size:.9rem;line-height:1.45;margin-top:10px}
+  #hub .bqDash .missionName {display:block}
+  #hub .bqDash .missionName h2 {font-weight:650}
+  #hub .bqDash .missionName svg {display:none}
+  #hub .bqDash .hero .actions {margin-top:22px}
+  #hub .bqDash .hero button {font-size:.86rem;gap:7px;min-height:42px;border-radius:10px;padding-inline:10px;flex:auto}
+  #hub .bqDash .scene {height:132px;width:155px;top:9%;right:-2%}
+  #hub .bqDash .companion {height:106%}
+  #hub .bqDash .orbit {width:92%;height:41%}
+  #hub .bqDash .gem {width:14%;left:88%}
+  #hub .bqDash .star {left:8%;top:42%;width:16%}
+  #hub .bqDash .launch {width:54%}
+  #hub .bqDash .metrics {gap:10px}
+  #hub .bqDash .metric {gap:9px;padding:13px 10px;border-radius:15px}
+  #hub .bqDash .metric .stamp {width:35px;height:35px;border-radius:11px}
+  #hub .bqDash .stat {font-size:.8rem;line-height:1.3}
+  #hub .bqDash .stat strong {font-size:1.55rem}
+  #hub .bqDash .stat strong small {font-size:.98rem}
+  #hub .bqDash .sheet {padding:19px 17px 8px;border-radius:17px}
+  #hub .bqDash .sectionHead {gap:6px}
+  #hub .bqDash .sectionHead h2 {font-size:1.23rem}
+  #hub .bqDash .link {font-size:.83rem}
+  #hub .bqDash .pathList,#hub .bqDash .recList {margin-top:4px}
+  #hub .bqDash .pathItem,#hub .bqDash .rec {gap:10px;min-height:76px;padding:13px 0}
+  #hub .bqDash .pathItem strong,#hub .bqDash .rec strong {font-size:.92rem}
+  #hub .bqDash .progressRow .track {margin-top:8px;height:7px}
+  #hub .bqDash .fraction {font-size:.8rem;gap:4px}
+  #hub .bqDash .badge {width:36px;height:36px;border-radius:10px}
+  #hub .bqDash .badge .icon {width:20px;height:20px}
+  #hub .bqDash .rec small {font-size:.79rem}
+  #hub .bqDash .smallBtn {min-width:62px;padding:7px 8px;font-size:.78rem;border-radius:8px}
+  dialog.bqDashDialog .modal {padding:26px 21px}
+  dialog.bqDashDialog .modal h2 {font-size:1.5rem}
+  dialog.bqDashDialog .dismiss {right:12px;top:12px}
+}
+@media(max-width:430px){
+  #hub .bqDash .scene {width:138px;height:122px;top:10%}
+  #hub .bqDash .metric {padding:13px 9px;gap:6px}
+  #hub .bqDash .metric .stamp {width:27px;height:34px;background:transparent}
+  #hub .bqDash .stamp .illus {width:26px}
+  #hub .bqDash .stat {font-size:.77rem;letter-spacing:-.025em}
+  #hub .bqDash .hero .actions {gap:8px}
+  #hub .bqDash .hero button {font-size:.81rem;padding-inline:8px}
+  #hub .bqDash .hero button .icon {width:16px;height:16px}
+}
+@media(max-width:374px){
+  #hub .dashTop .acNav {display:grid;grid-template-columns:1fr 1fr;height:auto}
+  #hub .dashTop .acNav button {min-height:37px}
+  #hub .bqDash .heroCopy {padding:21px 13px}
+  #hub .bqDash .ghost .icon,#hub .bqDash .metric .stamp,#hub .bqDash .rec .badge {display:none}
+  #hub .bqDash .scene {width:122px;height:107px;top:14%}
+  #hub .bqDash .metric {padding:12px}
+}
+body.contrast #hub .bqDash,body.contrast #hub .dashTop {--muted:#191932;--text:#191932;--border:#191932}
+body.contrast #hub .bqDash .hero {background:#16182c}
+body.bigText #hub .bqDash .rec small,body.bigText #hub .bqDash .stat {font-size:1rem}
+@media(prefers-color-scheme:dark){
+  body.atHome:not(.contrast):has(.bqDash) {background:#f6f7fc}
+}

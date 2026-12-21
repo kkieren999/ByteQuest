@@ -131,6 +131,8 @@ Ask students before and after, “How confident are you that you could complete 
 
 ## Review reports
 
+Ask students to open **My progress**, choose one practice suggestion and explain what they will try independently next. **Community insights** uses fictional results. Keep those figures out of your class tally.
+
 Students can open the progress report from the skills view or ByteQuest menu and choose **Print or save as PDF**. An optional reflection appears in the printout and disappears from the game when they leave the report. Keep personal details out of the reflection. On shared devices, check whose progress is showing first. Use approved storage for any reports collected.
 
 The report describes activity in one browser profile. Expand a mission to see recorded skills, optional work and independent retries. A student who used help and passed a changed example has demonstrated independence after practice. Earlier credit preserves previous results. Use the real tasks above to judge transfer.

@@ -18,6 +18,8 @@ Students organise downloads in OneDrive by school year, subject and term. They p
 
 ## Start here
 
+- [My progress](https://kkieren999.github.io/ByteQuest/learn/) shows achievements and practice suggestions from the current browser profile.
+- [Community insights](https://kkieren999.github.io/ByteQuest/learn/#community) uses fictional task results to demonstrate before-and-after comparisons. Both dashboards are free and keep student progress on the device.
 - [Classroom pilot guide](docs/pilot-guide.md) — suggested lessons, independent tasks and success measures.
 - [Phase 1 specification](docs/phase-1.md) — product decisions and scope.
 - [Game documentation](learn/README.md) — gameplay, local saves and tests.

@@ -85,37 +85,32 @@ const academy = (() => {
     $("header").hidden = $("#awardPage").hidden = $("main").hidden = true;
     $("#awardPage").replaceChildren();
     hub.hidden = false;
-    hub.innerHTML = `<div class="acBar"><div class="acWrap">
+    const isDashboard = page === "home" || page === "community";
+    dashboard.syncAddress(page);
+    if (isDashboard) {
+      dashboard.show(page === "community", page === "home" ? today() : "");
+    } else {
+      hub.innerHTML = `<div class="acBar"><div class="acWrap">
    <button class="acLogo bqBrand" aria-label="ByteQuest home" onclick="academy.home()"><img class="logo bqMascot" src="assets/mascots/click.png" alt=""><span class="bqWord">Byte<span>Quest</span></span></button>
-   ${
-     page === "home"
-       ? `<div class="acNav acShort" role="navigation" aria-label="ByteQuest navigation">
-     ${link("skills", "BookOpen", "Missions")}${link("pc", "Monitor", "Sandbox")}
-   </div>
-   <button class="acMenu" aria-label="ByteQuest menu" aria-haspopup="dialog" onclick="academy.menu()">
-     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-   </button>`
-       : `<div class="acNav" role="navigation" aria-label="ByteQuest navigation">${link("home", "House", "Quest Hub")}${link("skills", "BookOpen", "Missions")}${link("awards", "Trophy", "Achievements")}${link("pc", "Monitor", "Sandbox")}</div>
-   <div class="acTools"><button title="Rewards shop" aria-label="Rewards shop" onclick="shop()">${icon("Gift", 20)} <span>ByteShop</span></button><button title="Settings" aria-label="Settings" onclick="practice.settings()">${icon("Settings", 21)}</button></div>`
-   }
+   <div class="acNav" role="navigation" aria-label="ByteQuest navigation">${link("home", "House", "Quest Hub")}${link("skills", "BookOpen", "Missions")}${link("awards", "Trophy", "Achievements")}${link("pc", "Monitor", "Sandbox")}</div>
+   <div class="acTools"><button title="Rewards shop" aria-label="Rewards shop" onclick="shop()">${icon("Gift", 20)} <span>ByteShop</span></button><button title="Settings" aria-label="Settings" onclick="practice.settings()">${icon("Settings", 21)}</button></div>
    </div></div>
    <div class="acWrap acBody">
-   ${
-     page === "home"
-       ? today()
-       : `<div class="acRow acTitle">
+   <div class="acRow acTitle">
     <h1>${view === "skills" ? "Your missions" : "Achievements"}</h1>
     <div class="acStats">
       <button onclick="academy.home('awards')" title="See achievements">${icon("Zap", 22)} ${experience(state)} XP</button>
       <button onclick="academy.home('awards')" title="Skills completed">${icon("CheckCircle2", 21)} ${courseCount()} ${courseCount() === 1 ? "skill" : "skills"}</button>
       <button onclick="shop()" title="Spend coins">${coin} <span data-coin-count>${coins()}</span> coins</button>
     </div></div>
-    ${page === "skills" ? skills(result) : awards()}`
-   }
+    ${page === "skills" ? skills(result) : awards()}
     <div class="acBottom">${icon("Monitor", 16)}<span id="saveNote" role="status">${practice.statusText()}</span><button onclick="academy.help()">How it works ${icon("CircleHelp", 16)}</button></div>
    </div>`;
-    score();
-    save();
+    }
+    if (page !== "community") {
+      score();
+      save();
+    }
     scrollTo(0, 0);
     animateIn($(".acBody"));
     if (view === "skills")
@@ -158,19 +153,6 @@ const academy = (() => {
       return screenWarmup(action);
     action();
   }
-  function homeProgress(t) {
-    const ids = courseIds(t);
-    return `<button class="acProgress" onclick="academy.home('skills',${t})">
-      ${tracks[t]} <span aria-hidden="true">${ids
-        .map(
-          (id) =>
-            `<i class="${passedSkill(id) ? "filled" : ""}"></i>`,
-        )
-        .join("")}</span>
-      <small>${count(t)} of ${ids.length} skills complete</small>${icon("ChevronRight", 18)}
-    </button>`;
-  }
-
   function resumeText(run) {
     if (run.review?.total) return checksLeft(run);
     const steps = courseSteps(run.i, run.mode, run);
@@ -187,51 +169,17 @@ const academy = (() => {
     const i = saved?.i ?? next;
     const fresh = !saved && !courseCount() && !b.started &&
       !b.diagnostic?.started && !b.diagnostic?.declined;
-    const t = i < 0 ? 2 : trackOf(i);
-    const name = state.agent
-      ? `, <span class="${state.agent.length > 12 ? "acLongName" : ""}">${esc(state.agent)}</span>`
-      : "";
-    let title = `Welcome back${name}!`,
-      label = "",
-      body,
-      action;
-    if (fresh) {
-      title = "Learn. Explore. <span>Level up.</span>";
-      label = '<div class="bqEyebrow">Your digital adventure starts here</div>';
-      body =
-        "Join Byte to master real-world digital skills through hands-on missions, earn XP and unlock rewards.";
-      action = button("Start learning", "academy.begin()");
-    } else if (i < 0) {
-      title = "You’ve mastered every skill!";
-      body =
-        "All three certificates are ready. Revisit your missions or explore Byte’s Sandbox (Practice PC).";
-      action = button("View certificates", "academy.home('awards')");
-    } else {
-      const studio = b[skillProgress.studios[i]];
-      body = saved ? resumeText(saved) : studio ? studio.completed + " of 9 core skills complete. " + catalogue[i][3] : t === 2
-        ? "You’ve completed the core missions. Try this optional challenge or revisit your progress report."
-        : catalogue[i][3];
-      action = button(
-        saved || studio || b.challenges?.[i] || b.projects?.[i] ? "Continue mission" : "Start next mission",
-        `academy.choose(${i})`,
-      );
-    }
-    const heading =
-      !fresh && i >= 0
-        ? `<h2>${catalogue[i][0]}</h2>`
-        : "";
-    return `<section class="acFeature ${fresh ? "bqFresh" : ""}">
-      <div class="acCopy">${label}<h1>${title}</h1>${heading}
-        <p>${body}</p><div class="acActions">${action}</div>
-      </div>
-      <div class="acScene" aria-hidden="true"><span class="bqOrbit"></span>${rewardArt.buddy("click")}
-        </div>
-    </section>
-    <div class="acHomeLinks">
-      ${fresh ? "" : homeProgress(t)}
-      <div class="bqBalance"><button onclick="academy.home('awards')" aria-label="View achievements: ${experience(state)} XP">${icon("Zap", 18)} <b>${experience(state)} XP</b></button><button onclick="shop()" aria-label="ByteShop: ${coins()} coins">${coin} <b><span data-coin-count>${coins()}</span> coins</b></button></div>
-    </div>
-    <div id="savingFor"></div>`;
+    const name = state.agent ? `, <span>${esc(state.agent)}</span>` : "";
+    if (fresh) return dashboard.hero("Learn. Explore. <span>Level up.</span>",
+      "Practise everyday school skills, earn XP and unlock rewards.", "Start learning", "begin");
+    if (i < 0) return dashboard.hero("All missions complete!",
+      "Revisit your skills or explore the practice PC.", "View certificates", "awards");
+    const studio = b[skillProgress.studios[i]];
+    const current = saved || studio || b.challenges?.[i] || b.projects?.[i] ||
+      b.driveStudio?.[i] || b.skillChecks?.[i];
+    const subtitle = saved ? resumeText(saved) : studio ? studio.completed+" of 9 core skills complete" : "";
+    return dashboard.hero(`Welcome back${name}!`, subtitle,
+      current ? "Continue mission" : "Start next mission", "mission:"+i, i);
   }
   function card(art, title, desc, fn) {
     return `<button class="acCard acItem" onclick="${fn}">${art}<span><b>${title}</b><small>${desc}</small></span>${icon("ChevronRight", 18)}</button>`;

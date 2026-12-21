@@ -571,7 +571,7 @@
     if (finish || earned) window.completeWordCore();
     else window.exitWordStudio();
   }
-  function open(extensionIndex=null) {
+  function open(extensionIndex=null, coreIndex=null) {
     if (dialog?.open || !unlocked(10)) return;
     const b=progressBook();
     if (b.wordStudio?.completed===9 && !passedSkill(10)) {
@@ -590,7 +590,8 @@
     dialog.addEventListener("focusin",e=>focusLine(e.target));
     document.body.append(dialog);
     const extension = Number.isInteger(extensionIndex) && extensionIndex>=0 && extensionIndex<6;
-    launch(extension ? 9+extensionIndex : book.completed===9 ? 0 : book.completed);
+    const core=Number.isInteger(coreIndex) && coreIndex>=0 && coreIndex<9 && coreIndex<=book.completed;
+    launch(core ? coreIndex : (extension ? 9+extensionIndex : book.completed===9 ? 0 : book.completed));
     dialog.showModal();
     get("heading").focus({preventScroll:true});
   }

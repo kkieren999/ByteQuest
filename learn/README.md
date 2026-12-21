@@ -97,7 +97,7 @@ Run `node tests/rewards.cjs` with the development server running to exercise pur
 1. Choose **Start learning** and read the first instruction. Try the task before asking for a hint or demonstration. Help remains available.
 2. Complete the numbered missions in order. Future cards show a lock and the skill needed first. Completed skills stay open for practice. When students use **Hint** or **Show me**, a follow-up check asks them to complete the task independently. Earlier earned credits remain visible.
 3. Complete five short practice tasks as they appear. Edit a heading, capture a safe screenshot, protect account information, plan a focus session and adjust text size and contrast. When mission 13 unlocks, the ByteQuest menu offers a sixth task in **Skill practice**. Check an AI draft against a source there to complete the practice set.
-4. Return to **Home** to resume. **Sandbox** opens the separate Practice PC. In **Achievements**, review progress and earned certificates. All core skills and optional challenges are free.
+4. Return to **My progress** to resume your mission or choose a suggested skill to practise. **Sandbox** opens the separate Practice PC. In **Achievements**, review progress and earned certificates. All core skills and optional challenges are free.
 5. Open the progress report from the skills view or ByteQuest menu. Expand a mission to review recorded skills and independent retries. **Print or save as PDF** includes recorded details and an optional reflection. The reflection is discarded when the report closes. Keep identifying details out of reflections.
 
 | Learning sequence | What students do | Pilot plan |
@@ -109,6 +109,12 @@ Run `node tests/rewards.cjs` with the development server running to exercise pur
 Allow six 50-minute lessons as a planning estimate. Record the time students need, particularly for OneDrive, Word, Excel and PowerPoint. Reports reflect one browser profile. Use the [pilot guide](../docs/pilot-guide.md) to compare independent work in real Microsoft 365 before and after the pilot.
 
 The Windows environment and school software are simulations. The activities offer the controls needed for practice. They do not connect to real apps or accounts. Use the supplied practice data.
+
+## Explore the free dashboards
+
+**My progress** uses the current browser profile’s saved work. An independent check can include a fresh example passed after help. It does not measure first-attempt accuracy.
+
+In **Community insights**, switch between 7, 30 and 90 days of fictional results. Select a skill to see how many tasks had both checks. Each matched pair covers one task in one browser profile, so one profile can contribute several pairs. The charts use sample data included with the game. Neither dashboard sends student progress to a server.
 
 ## Starting on a shared PC
 

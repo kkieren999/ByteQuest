@@ -308,7 +308,7 @@ window.projectStudio = (() => {
     (first || get("heading")).focus({preventScroll:true});
     practice.speak({title:title(),body:get("brief").innerHTML});
   }
-  function open(mission) {
+  function open(mission, requested=null) {
     if (!handles(mission) || !unlocked(mission) || panel?.open) return;
     id=mission;
     const book=progressBook();
@@ -322,7 +322,7 @@ window.projectStudio = (() => {
     panel.oncancel=e=>{e.preventDefault();exit();};
     panel.addEventListener("keydown",e=>e.stopPropagation());
     document.body.append(panel);
-    const active=ledger.active;
+    const active=available(id,ledger,requested) && (id!==9 || requested>=2) ? requested : ledger.active;
     const index=available(id,ledger,active) && (id!==9 || active>=2) ? active : main(id,ledger);
     if (id===22 && index>0) return choose(index);
     // Mount in a visible canvas for layout and scroll measurements.

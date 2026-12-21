@@ -119,7 +119,7 @@ const practice = (() => {
       save();
     }
     applyPreferences();
-    academy.home();
+    academy.home(window.location?.hash === "#community" ? "community" : "home");
     window.addEventListener("storage", (event) => {
       if ((event.key === key || event.key === null) && event.newValue !== last)
         report("changed");

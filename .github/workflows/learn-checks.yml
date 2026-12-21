@@ -26,6 +26,7 @@ jobs:
           node tests/password-rules.cjs
           node tests/marking.cjs
           node tests/skill-progress.cjs
+          node tests/learning-insights.cjs
           node tests/excel-engine.cjs
           node tests/excel-tasks.cjs
           node tests/ppt-source.cjs
@@ -57,6 +58,8 @@ jobs:
           lessons=$!
           export BQ_SCREENSHOTS="$RUNNER_TEMP/worksheets"
           mkdir -p "$BQ_SCREENSHOTS"
+          (run_suite dashboard; unset BQ_SCREENSHOTS; STANDALONE=1 run_suite dashboard) &
+          charts=$!
           (run_suite proficiency; unset BQ_SCREENSHOTS; STANDALONE=1 run_suite proficiency) &
           applied=$!
           (
@@ -80,7 +83,7 @@ jobs:
           STANDALONE=1 run_suite phase1-browser
           run_suite certificates
           run_suite unlocks
-          wait "$journey" "$lessons" "$cases" "$applied"
+          wait "$charts" "$journey" "$lessons" "$cases" "$applied"
           if compgen -G "$RUNNER_TEMP/failed-*" > /dev/null; then exit 1; fi
       - name: Keep temporary classroom layout samples from fictional test data
         if: always()

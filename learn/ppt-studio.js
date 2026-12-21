@@ -626,7 +626,7 @@ window.pptStudio = (() => {
     panel.showModal();
     get("heading").focus({preventScroll:true});
   }
-  function open(extension=null) {
+  function open(extension=null, coreIndex=null) {
     if(panel?.open || !unlocked(12)) return;
     studio=P.open(12);
     if(studio.completed===9&&!passedSkill(12)) return window.completePptCore();
@@ -635,7 +635,8 @@ window.pptStudio = (() => {
     const chosen=Number.isInteger(extension)&&extension>=0&&extension<6?9+extension:null;
     const resume=Number.isInteger(studio.active)&&studio.active>=0&&studio.active<15&&!done(studio.active)&&
       (studio.active===studio.completed || studio.active>=9);
-    launch(chosen??(resume?studio.active:studio.completed===9?(savedFile()?"saved":0):studio.completed));
+    const core=Number.isInteger(coreIndex) && coreIndex>=0 && coreIndex<9 && coreIndex<=studio.completed;
+    launch(core ? coreIndex : (chosen??(resume?studio.active:studio.completed===9?(savedFile()?"saved":0):studio.completed)));
     panel.showModal();get("heading").focus({preventScroll:true});
   }
   return {open,openChallenge,titles:T.titles.slice()};
