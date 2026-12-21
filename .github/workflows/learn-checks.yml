@@ -51,9 +51,9 @@ jobs:
             echo "Running $1"
             node "tests/$1.cjs" || { echo "::error::$1 failed"; touch "$RUNNER_TEMP/failed-$1"; }
           }
-          (run_suite pathways) &
+          (run_suite pathways; run_suite examples; run_suite workspace-recovery) &
           journey=$!
-          (run_suite preview; run_suite drive-studio; run_suite outlook-web; run_suite password; run_suite multitask) &
+          (run_suite preview; run_suite drive-studio; run_suite outlook-web; run_suite password; run_suite multitask; run_suite workspace-checks) &
           lessons=$!
           export BQ_SCREENSHOTS="$RUNNER_TEMP/worksheets"
           mkdir -p "$BQ_SCREENSHOTS"

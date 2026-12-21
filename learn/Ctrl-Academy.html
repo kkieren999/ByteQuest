@@ -12397,7 +12397,7 @@ dialog#projectStudio {
 .prj-top img {width:32px;height:32px;object-fit:contain;margin-right:6px}
 .prj-top b {padding-left:16px;border-left:1px solid var(--prj-line);font-size:15px}
 .prj-top>span {color:#5b5a77;font-size:13px}
-#project-case {margin-left:auto;padding:7px 10px;width:clamp(210px,24vw,330px);text-overflow:ellipsis}
+#project-case {margin-left:auto;padding:7px 10px;width:clamp(245px,27vw,330px);text-overflow:ellipsis}
 #project-case,.prj-top button,#project-guide button {
   background:white;border:1px solid #cccce0;color:#29244a;font:600 14px/1.35 var(--body);border-radius:9px;
 }
@@ -36893,7 +36893,15 @@ window.WorkflowModel = (() => {
       if(d.wdRestore)return act("restore",d.wdRestore,false,true,"#wd-recent");
       if(d.wdRestoreGroup)return act("restoreGroup",d.wdRestoreGroup,false,true,"#wd-recent");
       if(d.wdItem!=null)return act("history",r.history[+d.wdItem],false,true,"#wd-note");
-      if(d.wdCite)return act("note",(r.note.trim()+" "+d.wdCite).trim(),false,true,"#wd-note");
+      if(d.wdCite) {
+        const line="• "+d.wdCite;
+        const lines=r.note.trimEnd().split("\n");
+        if(!lines.includes(line)) {
+          if(!lines.includes("Sources")) lines.push("", "Sources");
+          lines.push(line);
+        }
+        return act("note",lines.join("\n").trim(),false,true,"#wd-note");
+      }
       const id=b.id.slice(3);
       if(["history","recent","cite"].includes(id))return toggle(id);
       if(id==="split")return act("split",!r.split,false,true,"#wd-split");
@@ -37063,7 +37071,10 @@ window.projectStudio = (() => {
       choose(main(id,ledger));
       notify(text,true);
     } else if (id===9 && n<8) {
+      // Continue the same excursion after an independent retry. A paused
+      // task already has its own example and must keep the student's edits.
       ledger.carry=run.task;
+      if (!ledger.runs[n+1]) ledger.seeds[n+1]=run.seed;
       choose(n+1);
     } else {
       // Keep the finished work in its own shelf. Earlier practice files,

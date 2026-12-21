@@ -131,7 +131,10 @@ window.projectStudio = (() => {
       choose(main(id,ledger));
       notify(text,true);
     } else if (id===9 && n<8) {
+      // Continue the same excursion after an independent retry. A paused
+      // task already has its own example and must keep the student's edits.
       ledger.carry=run.task;
+      if (!ledger.runs[n+1]) ledger.seeds[n+1]=run.seed;
       choose(n+1);
     } else {
       // Keep the finished work in its own shelf. Earlier practice files,

@@ -13,15 +13,6 @@ const { chromium } = require("playwright"),
   p.setDefaultNavigationTimeout(30000);
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
-  const click = (s) => p.locator(s).first().click();
-  const row = (id) => `.files [data-id="${id}"]`;
-  const check = async (i, step) => {
-    await p.waitForFunction(
-      ([i, n]) => activity?.i === i && r.step === n && r.variant === 1,
-      [i, step],
-    );
-    assert.equal(await p.evaluate(() => current().ok()), false);
-  };
   try {
     await p.goto(process.env.URL || "http://localhost:3000/");
     // Unlock the next pathway in this disposable profile to isolate Excel.
@@ -29,43 +20,46 @@ const { chromium } = require("playwright"),
     await p.evaluate(() => academy.choose(11));
     await require("./excel-studio.cjs").core(p, true);
     assert.ok(await p.evaluate(() => passedSkill(11)));
-    // The repeat example targets Desktop, where the student has already
-    // copied Book Review.docx. Test both the preview and the real move.
-    await p.evaluate(() => {
-      dialog.close();
-      const run = { ...freshPC(9), i: 9, step: 1, mode: "test" };
-      run.files.push({
-        id: 5000,
-        p: "desktop",
-        name: sample[2],
-        inherited: true,
-      });
-      run.review = {
-        pending: [{ ...structuredClone(run), alternate: true }],
-        total: 1,
-      };
-      progressBook().runs["9test"] = run;
-      state.demoSpeed = 0.65;
-      academy.launch(9, "test", false, true);
+    // Older PC checkpoints cannot be resumed in the project workspace.
+    // Reopen 9 after a migration, independently verify the next example
+    // and ensure neither the earlier qualification nor the saved files change.
+    const previous = await p.evaluate(() => {
+      const book=progressBook();
+      const run={...freshPC(9),i:9,step:1,mode:"test"};
+      run.review={pending:[{...structuredClone(run),alternate:true}],total:1};
+      book.runs["9test"]=run;
+      book.last="9test";
+      book.shelf??={};
+      book.shelf[9]=[{id:5000,p:"desktop",name:sample[2],inherited:true}];
+      save();
+      return [book.shelf[9],pathwayXP(state)];
     });
-    await p.waitForSelector(".checkIntro");
-    assert.match(await p.innerText("#lesson"), /Practice Book Review/);
     await p.reload();
-    await click(".acFeature .acPrimary");
-    assert.match(await p.innerText("#lesson"), /Practice Book Review/);
-    await p.evaluate(async () => {
-      state.demoSpeed = 0.65;
-      await guide();
-    });
-    assert.match(await p.innerText("#feedback"), /Your turn/);
-    assert.equal(await p.evaluate(() => file(5000).name), "Book Review.docx");
-    await p.dragAndDrop(row(2), 'nav [data-id="desktop"]');
-    await check(9, 1);
-    assert.equal(await p.isVisible("#pcLayer"), false);
+    await p.waitForSelector(".acFeature");
+    assert.equal(await p.evaluate(() => progressBook().runs["9test"]), undefined);
+    await p.evaluate(() => academy.choose(9));
+    await p.waitForSelector("#projectStudio[open]");
+    assert.equal(await p.inputValue("#project-case"),"2");
+    const first=await p.evaluate(() => projectStudio.current().target.fileName);
+    await p.click("#project-show");
+    await p.fill("#wd-query",first);
+    await p.selectOption("#wd-type","PDF");
+    await p.locator("[data-wd-file]").first().click();
+    await p.click("#project-check");
+    await p.click("#project-next");
+    const retry=await p.evaluate(() => projectStudio.current().target.fileName);
+    assert.notEqual(retry,first);
+    await p.reload();
+    await p.waitForSelector(".acFeature");
+    await p.evaluate(() => academy.choose(9));
+    assert.equal(await p.evaluate(() => projectStudio.current().target.fileName),retry);
+    await p.fill("#wd-query",first);
+    await p.click("#project-check");
+    await p.waitForSelector("#project-feedback");
+    assert.equal(await p.inputValue("#project-case"),"2");
+    assert.deepEqual(await p.evaluate(() => [progressBook().shelf[9],pathwayXP(state)]),previous);
     assert.deepEqual(errors, []);
-    console.log(
-      "Fresh move and formula targets, old answers and reload passed.",
-    );
+    console.log("Old saved work, revised workflow and Excel targets, stale answers and reload passed.");
   } finally {
     await browser.close();
   }

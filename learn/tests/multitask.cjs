@@ -125,8 +125,14 @@ async function complete(p, course) {
       await extra(2, async () => {
         await task("display");
         assert.equal(await p.evaluate(() => pc.layout.monitors.browser), 1);
+        await click("#taskHint");
         await keys("Win", "Shift", "→");
+        // Help leads to another example, this time in the other direction.
+        await p.waitForFunction(() => current()?.multi === "display" && current().scene.v === 1);
+        assert.equal(await p.evaluate(() => !!progressBook().projects[22].credit[2]), false);
+        await keys("Win", "Shift", "←");
       });
+      assert.equal(await p.evaluate(() => progressBook().projects[22].credit[2].retries), 1);
       await extra(3, async () => {
         await task("three");
         await layout(2, "left", ["office", "win"]);

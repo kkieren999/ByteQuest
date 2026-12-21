@@ -195,7 +195,15 @@
       if(d.wdRestore)return act("restore",d.wdRestore,false,true,"#wd-recent");
       if(d.wdRestoreGroup)return act("restoreGroup",d.wdRestoreGroup,false,true,"#wd-recent");
       if(d.wdItem!=null)return act("history",r.history[+d.wdItem],false,true,"#wd-note");
-      if(d.wdCite)return act("note",(r.note.trim()+" "+d.wdCite).trim(),false,true,"#wd-note");
+      if(d.wdCite) {
+        const line="• "+d.wdCite;
+        const lines=r.note.trimEnd().split("\n");
+        if(!lines.includes(line)) {
+          if(!lines.includes("Sources")) lines.push("", "Sources");
+          lines.push(line);
+        }
+        return act("note",lines.join("\n").trim(),false,true,"#wd-note");
+      }
       const id=b.id.slice(3);
       if(["history","recent","cite"].includes(id))return toggle(id);
       if(id==="split")return act("split",!r.split,false,true,"#wd-split");

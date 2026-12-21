@@ -37,7 +37,14 @@ const { chromium } = require("playwright");
           }
           delete b.passed[i];
           b.runs[i + "test"] = run;
-          academy.launch(i, "test", false, !!v);
+          if (i === 1) academy.launch(i, "test", false, !!v);
+          else {
+            // Exercise the underlying window engine in isolation. Mission cards
+            // 9 and 21 now open the project workspace, covered separately.
+            const tasks = courseSteps(i, "test", run);
+            installCheck(run, tasks, !!v);
+            startPC({ i, k:i+"test", mode:"test", steps:tasks, run });
+          }
         },
         [target, id, v],
       );

@@ -205,7 +205,8 @@ async function mastery(page, extraChecks) {
     await reject(page, "uncited note using the old time");
   }
   const body = t.fact + " Meet at " + t.time + ".";
-  const note = body + " " + t.fileName + " " + t.tabTitle;
+  const note = extraChecks ? body + "\n\nSources\n• " + t.fileName + "\n• " + t.tabTitle
+    : body + " " + t.fileName + " " + t.tabTitle;
   if (extraChecks) {
     await desk(page, "note").fill(body);
     for (const source of [t.fileName, t.tabTitle]) {
@@ -236,7 +237,11 @@ async function core(page, id, extraChecks = false) {
       assert.notEqual(retry.target.fileName, first.target.fileName);
       assert.equal(await page.evaluate(() => passedSkill(9) || unlocked(10)), false);
     }
-    for (let index = 2; index <= 8; index++) await workflow(page, index, extraChecks);
+    const excursion = (await run(page)).target;
+    for (let index = 2; index <= 8; index++) {
+      assert.deepEqual((await run(page)).target, excursion, "The same outing must continue after a retry");
+      await workflow(page, index, extraChecks);
+    }
   } else {
     assert.equal(id, 22);
     await mastery(page, extraChecks);

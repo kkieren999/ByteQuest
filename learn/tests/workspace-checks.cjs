@@ -61,7 +61,14 @@ const { chromium } = require("playwright");
               if (n >= required) startWindowPractice(task.multi, v);
               else {
                 progressBook().runs[i + "test"] = run;
-                academy.launch(i, "test", false, !!v);
+                if (i === 1) academy.launch(i, "test", false, !!v);
+                else {
+                  // Exercise the underlying window engine in isolation. Mission cards
+                  // 9 and 21 now open the project workspace, covered separately.
+                  const tasks = courseSteps(i, "test", run);
+                  installCheck(run, tasks, !!v);
+                  startPC({ i, k:i+"test", mode:"test", steps:tasks, run });
+                }
               }
               // A learner can leave a caret in Notepad, then bring Edge or
               // Word forward with the taskbar before asking for help.
