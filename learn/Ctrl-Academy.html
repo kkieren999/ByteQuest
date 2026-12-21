@@ -37299,8 +37299,11 @@ window.ResearchDesk=(()=>{
     const numbers={five:5,six:6,twelve:12,eighteen:18,twenty:20,"twenty five":25,"twenty-five":25,fifty:50};
     const s=normal(text).replace(/\b(twenty[- ]five|five|six|twelve|eighteen|twenty|fifty)\b/g,x=>numbers[x])
       .replace(/\s*(?:per cent|percent)\b/g,"%").replace(/\s+%/g,"%");
+    // A correction often starts by disputing the draft. Permit that clause,
+    // while still requiring an accurate, independently worded quantity.
+    const claim=s.replace(/\b(?:did not|didn['’]?t|has not|hasn['’]?t|was not|wasn['’]?t|is not|isn['’]?t|not|less than|rather than|instead of|without|never)\s+(?:a\s+)?(?:doubl(?:ed?|ing)|twice)\b/g," ");
     if(words(s).includes(words(f.quote))||
-      /\b(doubled?|twice|fewer|fell|decreas\w*|lost|less|never|no|not|didn['’]?t|down|seedlings?|plants?)\b/.test(s))return false;
+      /\b(doubl(?:ed?|ing)|twice|fewer|fell|decreas\w*|lost|less|never|no|not|didn['’]?t|down|seedlings?|plants?)\b/.test(claim))return false;
     const valid=[f.gain,f.from,f.to,f.year];
     if([...s.matchAll(/\b\d+%?/g)].some(([n])=>n.endsWith("%")?n!==f.pct+"%":!valid.includes(+n)))return false;
     const rise="(?:grew|growth|increase[d]?|rose|up|added|gain(?:ed)?|extra|additional|more|expanded)";

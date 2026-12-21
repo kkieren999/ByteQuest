@@ -145,6 +145,7 @@ const { chromium } = require("playwright");
     await p.waitForSelector("#projectStudio[open]");
     assert.equal(await p.inputValue("#project-case"),"0");
     await p.click("#project-exit");
+    await p.click(".acLogo");
     await p.click(".acMenu");
     await p.click("dialog button:has-text('Skill practice')");
     await modal.getByRole("button",{name:/Check an AI draft/}).click();

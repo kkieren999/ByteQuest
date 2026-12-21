@@ -86,7 +86,24 @@ function projectCases() {
       assert.equal(JSON.stringify(task),JSON.stringify(initial));
     }
   }
-  console.log("All 60 proficiency tasks start unsolved and can be restored across three seeds.");
+  const judge=run("ResearchDesk");
+  for(const [seed,sentence,expected] of [
+    [0,"The garden did not double. There were six more beds in June.",true],
+    [0,"There was a 50 per cent increase in garden beds.",true],
+    [0,"The number of beds rose from 12 to 18.",true],
+    [0,"The beds doubled from 12 to 18.",false],
+    [0,"The garden grew by 6 per cent.",false],
+    [0,"There were 6 fewer beds.",false],
+    [0,"Our school garden had 12 beds in March and 18 beds in June.",false],
+    [1,"The school had five more garden beds, not double.",true],
+    [1,"The garden had a twenty-five percent increase in beds.",true],
+    [1,"The garden grew by 50%.",false]
+  ]) {
+    const task=judge.create(6,seed);
+    task.entries.sentence=sentence;
+    assert.equal(judge.assess(task)[0].pass,expected,sentence);
+  }
+  console.log("All 60 proficiency tasks start unsolved and can be restored across three seeds. Garden corrections and misleading claims checked.");
 }
 projectCases();
 storage.clear();
