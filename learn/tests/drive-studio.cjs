@@ -142,6 +142,10 @@ if (require.main === module) (async () => {
       assert.ok(result.done);
       assert.ok(result.folders.every(folder => folder.length === 4));
       assert.equal(result.step,result.total);
+      if (id === 5) {
+        assert.equal(result.carry,true);
+        assert.equal(result.usedHelp,true);
+      }
     }
     assert.deepEqual(errors,[]);
     console.log("OneDrive folders, reload, extension, backup, sync, Downloads and fresh independent check passed.");

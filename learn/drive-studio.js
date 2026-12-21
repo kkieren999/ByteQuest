@@ -595,7 +595,7 @@
   function act(cmd) {
     if (cmd === "exit") return end(false);
     if (cmd === "steps" || cmd === "hint") {
-      run.helped = true;
+      run.usedHelp = run.helped = true;
       guidance = describe()[cmd === "hint" ? 2 : 3];
       const advice = get(".ds-advice");
       advice.textContent = guidance + " Then try a fresh example on your own.";

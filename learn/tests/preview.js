@@ -22,6 +22,11 @@ const previewStorage = {
     <select id="previewPick" style="${style}" autofocus></select>
     <div id="previewWord"><label for="previewPart">Word task</label>
     <select id="previewPart" style="${style}"></select></div>
+    <div id="previewOutlook" hidden><label for="previewMail">Outlook starting point</label>
+    <select id="previewMail" style="${style}">
+      <option value="share">Choose sharing permissions first</option>
+      <option value="inbox">Jump to the inbox and write an email</option>
+    </select></div>
     <button class="primary" id="previewSample">Open sample mission →</button>
     <hr style="border:0;border-top:1px solid var(--border);margin:20px 0">
     <strong>Follow the student journey</strong>
@@ -45,7 +50,10 @@ const previewStorage = {
   add(part,"Optional extensions", [9,10,11,12,13,14], i => (i-8) + ". " + tasks[i]);
   picker.value = "10";
   part.value = "0";
-  picker.onchange = () => { pane.querySelector("#previewWord").hidden = picker.value !== "10"; };
+  picker.onchange = () => {
+    pane.querySelector("#previewWord").hidden = picker.value !== "10";
+    pane.querySelector("#previewOutlook").hidden = picker.value !== "14";
+  };
   function enter(sample) {
     pane.close();
     pane.remove();
@@ -64,6 +72,11 @@ const previewStorage = {
     const n = Number(part.value);
     if (id === 10)
       b.wordStudio = { completed: n < 9 ? n : 0, extensions: Array(6).fill(false) };
+    if (b.passed[10]) b.wordStudio = { completed: 9, extensions: Array(6).fill(false) };
+    if (id === 14 && pane.querySelector("#previewMail").value === "inbox") {
+      const step = courseSteps(id,"test").findIndex(s => s.app === "email");
+      b.runs["14test"] = { ...coursePC(id), i:id, mode:"test", step };
+    }
     b.started = true;
     save();
     academy.home("skills", trackOf(id));

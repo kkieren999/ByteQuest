@@ -47,5 +47,7 @@ jobs:
           run_suite word-studio
           run_suite phase1-browser
           STANDALONE=1 run_suite phase1-browser
+          run_suite certificates
+          run_suite unlocks
           wait "$journey" "$lessons"
           if compgen -G "$RUNNER_TEMP/failed-*" > /dev/null; then exit 1; fi

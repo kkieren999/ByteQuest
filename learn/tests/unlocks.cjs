@@ -105,10 +105,18 @@ const notes = [659, 831, 988, 1319, 1661];
 
     const finish = (id) =>
       p.evaluate((id) => {
-        academy.choose(id);
-        if (activity?.i !== id) throw Error("Cannot enter " + id);
-        activity.finished = true;
-        academy.finish();
+        if (id === 10) {
+          progressBook().wordStudio = { completed:9, extensions:Array(6).fill(false) };
+          completeWordCore();
+        } else if ([4,5].includes(id)) {
+          (progressBook().driveStudio ??= {})[id] = { done:true };
+          completeDriveSkill(id);
+        } else {
+          academy.choose(id);
+          if (activity?.i !== id) throw Error("Cannot enter " + id);
+          activity.finished = true;
+          academy.finish();
+        }
         window.played = [];
       }, id);
     await finish(0);

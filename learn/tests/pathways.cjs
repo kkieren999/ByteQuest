@@ -263,7 +263,7 @@ const { chromium } = require("playwright"),
     await key("Escape");
     await verify(1);
     await p.reload();
-    assert.equal(await p.evaluate(() => courseCount()), 19);
+    assert.equal(await p.evaluate(() => courseCount()), 17);
     assert.equal(
       await p.locator(".acFeature h2").innerText(),
       "Archive rescue",

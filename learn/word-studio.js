@@ -451,6 +451,7 @@
     if (ready) return;
     if (!done(index)) {
       book.assisted[index]=true;
+      if (index < 9) book.usedCoreHelp=true;
       save();
     }
     get("advice").textContent = task()[which];

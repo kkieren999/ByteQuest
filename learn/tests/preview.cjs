@@ -19,12 +19,13 @@ const assert = require("node:assert/strict");
     for (const [id, selector, index] of [
       [10,"#wq-pick",0], [10,"#wq-pick",8], [10,"#wq-pick",14],
       [4,'.ds-app[data-step="year"]'], [5,'.ds-app[data-step="sort"]'],
-      [21,"#pwLessonDistinct"], [14,"#ws-recipient"],
+      [21,"#pwLessonDistinct"], [14,"#ws-recipient"], [14,"#outlookNew"],
     ]) {
       await p.reload();
       await p.selectOption("#previewPick",String(id));
       assert.equal(await p.isVisible("#previewPart"),id===10);
       if (index!=null) await p.selectOption("#previewPart",String(index));
+      if (selector === "#outlookNew") await p.selectOption("#previewMail","inbox");
       await p.click("#previewSample");
       await p.waitForSelector(selector);
       if (index!=null) assert.equal(await p.inputValue(selector),String(index));

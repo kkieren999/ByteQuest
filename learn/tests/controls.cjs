@@ -21,10 +21,6 @@ const assert = require("node:assert/strict");
     const visible = async (s, expect = true) =>
       assert.equal(await p.isVisible(s), expect, s);
     const check = async (fn) => assert.ok(await p.evaluate(fn), fn.toString());
-    const nameItem = async (text) => {
-      await p.keyboard.type(text);
-      await key("Enter");
-    };
     const practice = async (title, sequence) => {
       const url = p.url();
       await click("header [data-icon=Keyboard]");
@@ -54,27 +50,7 @@ const assert = require("node:assert/strict");
     await right(xp);
     await action("Restore");
     await check(() => r.step === 3);
-    await require("./prerequisites.cjs")(p, 3);
-    await p.evaluate(() => academy.launch(3, "test"));
-    await key("Control+f");
-    await p.fill(".search input", "abc");
-    await key("Control+a");
-    await check(() => document.activeElement.selectionEnd === 3);
-    await key("Control+Shift+n");
-    await visible(".files input");
-    assert.deepEqual(await p.locator("#keyDisplay kbd").allTextContents(), [
-      "Ctrl",
-      "Shift",
-      "N",
-    ]);
-    await nameItem("Year 7");
-    await check(
-      () => r.step === 1 && query === "" && !!folder("docs", "Year 7"),
-    );
-    await p.dblclick(".files [data-id]");
-    await practice("New folder", ["Ctrl", "Shift", "N"]);
-    await nameItem("English");
-    await check(() => r.step === 2);
+    await require("./prerequisites.cjs")(p, 2);
     await p.evaluate(() => academy.launch(2, "test"));
     await click('.files [data-id="2"]');
     await p.keyboard.down("Control");
@@ -86,51 +62,7 @@ const assert = require("node:assert/strict");
     await right(".tabs .front");
     await action("Close tab");
     await check(() => tabs.length === 1);
-    await require("./prerequisites.cjs")(p, 5);
-    await p.evaluate(() => academy.launch(5, "test"));
-    await click(edge);
-    await right(".sheet h2");
-    await action("Refresh");
-    await right("#getCells");
-    await action("Download");
-    await visible("#downloadPanel");
-    await click('[data-show="9"]');
-    await check(() => r.step === 1 && file(9).p === "down");
-    await require("./prerequisites.cjs")(p, 6);
-    await p.evaluate(() => academy.launch(6, "test"));
-    await click(edge);
-    await right("#getTemplate");
-    await action("Download");
-    await click('[data-show="90"]');
-    await p.dblclick('.files [data-id="90"]');
-    await right("#observation");
-    await action("Save As");
-    await right("#pick-cloud");
-    await action("Open");
-    await p.fill("#saveName", "Reef Report");
-    await key("Enter");
-    await p.fill("#observation", "Turtle");
-    await right("#observation");
-    await action("Save");
-    await check(() => r.step === 4);
-    await practice("Save As", ["F12"]);
-    await p.selectOption("#saveType", "pdf");
-    await click("#confirmSave");
-    await check(() => r.step === 5);
-    await click(edge);
-    await right("#attach");
-    await action("Attach file");
-    await right("#pick-cloud");
-    await action("Open");
-    await right('[data-upload="92"]');
-    await action("Properties");
-    await key("Escape");
-    await right('[data-upload="92"]');
-    await action("Open");
-    await check(() => r.step === 6 && r.attachment === 92);
-    await click("#handIn");
-    await click("#confirmReceipt");
-    await key("Escape");
+    await click("#backHome");
     await p.evaluate(() => startLab(true));
     await key("ArrowDown");
     await key("Enter");

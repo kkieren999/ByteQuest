@@ -201,6 +201,7 @@ async function test() {
     await page.waitForSelector(".acFeature");
     const saved = await progress(page);
     assert.equal(saved.completed, 9);
+    assert.equal(saved.usedCoreHelp, true);
     assert.deepEqual(saved.extensions, Array(6).fill(true));
     assert.equal(await xp(page), earned);
     assert.deepEqual(errors, []);

@@ -13,9 +13,11 @@
       // Historical partial credit for Explorer did not complete skill 1.
       if (id !== 1 && book.diagnostic?.passed?.includes(id)) return "Earlier credit";
       if ([1, 9].includes(id) && !book.workspacePassed?.[id]) return "Earlier credit";
-      return book.taught[id] ? "Independent after practice" : "Independent";
+      const help = book.taught[id] || (id === 10 && word?.usedCoreHelp) || drive?.usedHelp;
+      return help ? "Independent after practice" : "Independent";
     }
-    if (id === 10 && word) return word.completed + " of 9 core tasks";
+    if (id === 10 && word) return word.completed === 9
+      ? "Ready to finish" : word.completed + " of 9 core tasks";
     if ([4, 5].includes(id) && drive) return "In progress";
     if (run?.review?.total || book.taught[id]) return "Independent check due";
     if (!run && window.bridgeTasks.some(t => t.i === id && book.bridge?.[t.id]))

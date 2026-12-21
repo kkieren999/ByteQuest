@@ -16,16 +16,7 @@ const { chromium } = require("playwright"),
   const click = (s) => p.locator(s).first().click();
   const action = (id) => click(`[data-do="${id}"]`);
   const hint = () => click("footer button:first-of-type");
-  const key = (k) => p.keyboard.press(k);
   const row = (id) => `.files [data-id="${id}"]`;
-  const open = (id) => p.dblclick(row(id));
-  const go = (id) => click(`nav [data-id="${id}"]`);
-  const folder = async (name) => {
-    await click('[title="New"]');
-    await click('#menu [title="Folder"]');
-    await p.keyboard.type(name);
-    await key("Enter");
-  };
   const check = async (i, step) => {
     await p.waitForFunction(
       ([i, n]) => activity?.i === i && r.step === n && r.variant === 1,
