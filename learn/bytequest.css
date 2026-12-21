@@ -1,0 +1,418 @@
+/* ByteQuest identity. Keep the simulator and the existing data model untouched. */
+:root {
+  --bq-purple: #6246ea;
+  --bq-mint: #31d6c5;
+  --bq-midnight: #16182c;
+  --bq-lavender: #f0edff;
+}
+.bqBrand {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.bqBrand .bqMascot {
+  object-fit: contain;
+  flex: none;
+  width: 53px;
+  height: 53px;
+}
+.bqWord {
+  letter-spacing: -.055em;
+  font-weight: 700;
+}
+.bqWord > span {
+  color: var(--purple);
+}
+#hub .acLogo {
+  gap: 2px;
+  font-size: 27px;
+}
+header .bqBrand {
+  gap: 2px;
+}
+header .bqBrand .bqMascot {
+  width: 43px;
+  height: 43px;
+}
+#rewardStore .bqBrand {
+  gap: 2px;
+  color: var(--ink);
+}
+#rewardStore .bqMascot {
+  width: 47px;
+  height: 47px;
+}
+#loading h2 {
+  font-family: var(--display);
+}
+#hub .acFeature {
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0, 58%) minmax(0, 42%);
+  padding: clamp(24px, 4vw, 56px) 6%;
+  background: radial-gradient(ellipse at 80% 25%, #5137a9 0%, transparent 56%),
+    linear-gradient(125deg, #17162d 3%, #292051 66%, #362475);
+  color: #fff;
+}
+#hub .acFeature h1 {
+  font-size: clamp(36px, 5.3vw, 68px);
+  line-height: 1.06;
+  color: #fff;
+}
+#hub .acFeature h1 span {
+  color: #a9f4e9;
+}
+#hub .acFeature h2 {
+  color: #e7e2ff;
+}
+#hub .acFeature p {
+  color: #e3ddfa;
+  max-width: 460px;
+}
+#hub .bqEyebrow {
+  color: #a9f4e9;
+  font: 650 13px/1.35 var(--body);
+  margin-bottom: 12px;
+  letter-spacing: .025em;
+}
+#hub .acFeature .acActions .acPrimary {
+  background: var(--bq-mint);
+  color: #122d31;
+  box-shadow: 0 3px #168b81;
+  border: 1px solid transparent;
+}
+#hub .acFeature .acActions .acPrimary:hover {
+  background: #a3f1e7;
+}
+#hub .acFeature .acActions .acLink {
+  color: #f0edff;
+  padding-inline: 9px;
+}
+#hub .acFeature .acActions .acLink:hover {
+  background: #fff2;
+}
+#hub .acFeature button:focus-visible {
+  outline-color: #b4f5ec;
+}
+#hub .acScene {
+  width: min(100%, 380px);
+}
+.acScene::before {
+  inset: 8%;
+  background: radial-gradient(circle at 55% 47%, #8466df70, #6246ea15 75%);
+  box-shadow: 0 0 0 1px #b6a5f34a, 0 0 0 22px #a997fd12;
+}
+.acScene::after {
+  width: 107%;
+  height: 40%;
+  border: 2px dashed #a5f1e9a0;
+  transform: rotate(-27deg);
+}
+.acScene .bqOrbit {
+  position: absolute;
+  z-index: -1;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #b6f9e9;
+  top: 26%;
+  left: 14%;
+  box-shadow: 0 0 16px #31d6c5;
+}
+.acScene .pal::before {
+  color: #b5f8e9;
+}
+#hub .acHomeLinks {
+  gap: 10px;
+  padding-inline: 5%;
+  border: 1px solid var(--border);
+  border-top: 0;
+}
+#hub .bqBalance {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: 3px;
+}
+#hub .bqBalance:only-child { margin-inline: auto; }
+#hub .bqBalance button {
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  min-height: 38px;
+  padding: 6px 11px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+#hub .bqBalance svg {
+  color: #df9015;
+  fill: var(--gold);
+}
+#hub .acCard {
+  box-shadow: 0 2px 5px #21175009;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.lowMotion) #hub .bqFresh .acScene .mascot {
+    animation: bq-arrive 580ms cubic-bezier(.2,.65,.3,1) both;
+  }
+}
+@keyframes bq-arrive {
+  from { opacity: 0; transform: translate(-11%, 0) rotate(-5deg); }
+  to { opacity: 1; transform: translate(-6%, -9%) rotate(7deg); }
+}
+body.contrast #hub .acFeature {
+  background: #16182c;
+  border: 2px solid #fff;
+}
+body.contrast #hub .acFeature .acActions .acPrimary {
+  border-color: #fff;
+}
+@media (max-width: 960px) {
+  header .bqBrand .bqWord { display: none; }
+}
+@media (max-width: 740px) {
+  #hub .acFeature {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px 16px 27px;
+  }
+  #hub .acFeature h1 { font-size: clamp(32px, 8vw, 48px); }
+  #hub .acScene { width: min(48%, 185px); }
+  #hub .acHomeLinks { justify-content: center; }
+  #hub .bqBalance { margin: 0; }
+}
+@media (max-width: 500px) {
+  #hub .acLogo { font-size: 20px; }
+  #hub .acBar:has(.acShort) .acLogo { gap: 0; font-size: 19px; }
+  #hub .acBar:has(.acShort) .bqMascot { width: 38px; height: 38px; }
+  #hub .acBar .acWrap:has(.acShort) { gap: 4px; }
+  #hub .acShort button { padding-inline: 3px; }
+  #rewardStore .bqMascot { width: 34px; height: 34px; }
+}
+@media (max-width: 350px) {
+  #hub .acBar:has(.acShort) .bqMascot { width: 30px; height: 30px; }
+  #hub .acBar:has(.acShort) .acLogo { font-size: 17px; }
+  #hub .acShort button { font-size: 11px; }
+}
+/* System dark appearance applies only to the outer dashboard; the virtual PC
+   and reward-shop surfaces retain their independent settings. */
+@media (prefers-color-scheme: dark) {
+  body.atHome:not(.contrast) { background: #141527; }
+  body.atHome:not(.contrast) #hub {
+    --white: #202138;
+    --cloud: #141527;
+    --ink: #f6f3ff;
+    --muted: #c1bdd8;
+    --border: #45445e;
+    --lavender: #343054;
+    --purple: #b9a7ff;
+    --hover: #d1c4ff;
+    --success: #1c4646;
+    --good: #a5f1e9;
+    --cream: #3f3424;
+    --blush: #44233a;
+    --error: #ffadcd;
+  }
+  body.atHome:not(.contrast) #hub :is(.acPrimary, .acWhite),
+  body.atHome:not(.contrast) #hub .acTools button:first-child {
+    color: #19172e;
+    background: #b9a7ff;
+  }
+  body.atHome:not(.contrast) #hub :is(.acPrimary, .acWhite):hover {
+    background: #d1c4ff;
+  }
+  body.atHome:not(.contrast) #hub .acStatus { color: var(--muted); }
+  body.atHome:not(.contrast) #hub .acPassed { color: var(--good); }
+  body.atHome:not(.contrast) #hub .acFeature .acActions .acPrimary {
+    background: var(--bq-mint);
+    color: #122d31;
+  }
+}
+
+/* Home quick guide */
+dialog:has(> .bqGuide) {
+  width: min(690px, 96vw);
+  max-width: 96vw;
+  max-height: 94dvh;
+  padding: 0;
+  border-radius: 26px;
+  overscroll-behavior: contain;
+}
+dialog:has(> .bqGuide)::backdrop {
+  background: #100d35a6;
+  backdrop-filter: blur(6px);
+}
+dialog:has(> .bqGuide) > .close {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  right: 14px;
+  margin: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: white;
+  background: #ffffff26;
+}
+dialog:has(> .bqGuide) > .close:hover { background: #ffffff50; }
+.bqGuide {
+  --pad: 36px;
+  --badge: 46px;
+  background: white;
+  color: #505571;
+  font: 16px/1.48 Inter, sans-serif;
+}
+.bqGuideBanner {
+  position: relative;
+  overflow: hidden;
+  padding: 30px 205px 30px var(--pad);
+  background: linear-gradient(110deg, #1b193d, #5139a6);
+  color: white;
+}
+.bqGuide .bqEyebrow {
+  font: 700 12px Inter, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: #94f5e7;
+}
+.bqGuide h2, .bqGuide h3 {
+  font: 700 36px/1.25 "Space Grotesk", sans-serif;
+  letter-spacing: -.045em;
+  margin: 7px 0 2px;
+  color: inherit;
+}
+.bqGuideBanner .mascot {
+  position: absolute;
+  width: 134px;
+  height: auto;
+  right: 64px;
+  top: 50%;
+  transform: translateY(-50%) rotate(10deg);
+}
+.bqGuide ol {
+  list-style: none;
+  padding: 0;
+  margin: 26px var(--pad) 21px;
+}
+.bqGuide li {
+  position: relative;
+  padding-left: calc(var(--badge) + 19px);
+}
+.bqGuide li::before {
+  content: counter(list-item);
+  position: absolute;
+  left: 0;
+  width: var(--badge);
+  text-align: center;
+  font: 700 21px/var(--badge) "Space Grotesk", sans-serif;
+  color: #6043de;
+  background: var(--bq-lavender);
+  border-radius: 30%;
+}
+.bqGuide li:last-child::before { color: #087c71; background: #d7faf4; }
+.bqGuide li + li { margin-top: 21px; }
+.bqGuide li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--badge) / 2 - 1px);
+  top: var(--badge);
+  bottom: -21px;
+  border-left: 2px dashed #d5cef8;
+}
+.bqGuide h3 {
+  font-size: 21px;
+  color: var(--bq-midnight);
+  margin: 0 0 3px;
+}
+.bqGuideSave {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 var(--pad);
+  padding: 14px 18px;
+  background: #f5f6fc;
+  border-radius: 13px;
+  font-size: 14px;
+}
+.bqGuideSave svg { flex: none; }
+.bqGuideActions {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 22px var(--pad);
+  font-size: 15px;
+}
+.bqGuide summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  color: #593bdb;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bqGuide summary:hover { text-decoration: underline; }
+.bqGuide details[open] { width: 100%; }
+.bqGuide details[open] svg { transform: rotate(180deg); }
+.bqGuide details div { margin-bottom: 10px; }
+.bqGuideActions button {
+  margin-left: auto;
+  padding: 15px 23px;
+  background: var(--bq-mint);
+  border-radius: 12px;
+  color: #101834;
+  font: 650 16px Inter, sans-serif;
+}
+.bqGuideActions button:hover { background: #52e6d6; }
+@media (max-width: 680px) {
+  dialog:has(> .bqGuide) {
+    margin: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 22px 22px 0 0;
+  }
+  .bqGuide { --pad: 18px; --badge: 34px; font-size: 15px; }
+  .bqGuideBanner { padding: 22px 95px 22px var(--pad); }
+  .bqGuideBanner .mascot { width: 78px; right: 10px; top: auto; bottom: 5px; transform: none; }
+  .bqGuide h2 { font-size: 26px; }
+  .bqGuide h3 { font-size: 18px; }
+  .bqGuide li { padding-left: 46px; }
+  .bqGuideActions { display: block; padding-top: 6px; }
+  .bqGuideActions button { width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.lowMotion) dialog[open]:has(> .bqGuide) {
+    animation: guide-enter 180ms ease-out;
+  }
+}
+@keyframes guide-enter {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+/* Optional Computer Basics warm-up */
+.bqBasicsBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: left;
+  color: #45406e;
+  font-size: 15px;
+}
+.bqBasicsBadge strong {
+  display: block;
+  color: var(--bq-midnight);
+  font: 700 20px/1.45 "Space Grotesk", sans-serif;
+}
+.bqBasicsBadge svg {
+  flex: none;
+  color: #6445da;
+  fill: #ffdc86;
+}
+#hub .bqBasicsBadge {
+  justify-content: flex-start;
+  background: var(--bq-lavender);
+  padding: 16px 22px;
+  border-radius: 18px;
+  margin-block: 18px;
+}

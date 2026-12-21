@@ -1,0 +1,364 @@
+/* Digital Playground. Scope Academy components to the shell. The applications
+   inside #desktop retain their own Windows type, colours and interaction states. */
+@font-face {
+  font-family: Inter;
+  src: url(assets/inter.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url(assets/space-grotesk.woff2) format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url(assets/jetbrains-mono.woff2) format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  --purple: #6246ea;
+  --hover: #4930ba;
+  --lavender: #efebff;
+  --mint: #2ce1c1;
+  --pink: #e94a86;
+  --gold: #ffbf47;
+  --ink: #191932;
+  --cloud: #f6f7fc;
+  --white: #fff;
+  --muted: #50556d;
+  --border: #dee1ec;
+  --good: #066a60;
+  --success: #e2faf5;
+  --error: #b62d57;
+  --blush: #ffe9f1;
+  --warning: #815200;
+  --cream: #fff4d8;
+  --display: "Space Grotesk", Inter, sans-serif;
+  --body: Inter, Arial, sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --page-title: 700 clamp(24px, 2.7vw, 30px)/1.2 var(--display);
+  --section: 650 clamp(21px, 2.2vw, 24px)/1.25 var(--display);
+  --card-title: 650 18px/1.25 var(--display);
+  --instruction: 400 17px/1.6 var(--body);
+  --button: 600 15px/1.25 var(--body);
+  --nav: 600 14px/1.4 var(--body);
+  --meta: 600 12px/1.4 var(--body);
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s12: 48px;
+  --round: 12px;
+  --card: 16px;
+  --panel: 24px;
+  --max: 1200px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --tap: 140ms ease;
+  --lift: 180ms ease;
+  --page: 200ms ease;
+  --fill: 400ms ease;
+  --prize: 500ms ease;
+  --bounce: 720ms ease;
+}
+.tier0 {
+  --tier: var(--purple);
+  --deep: var(--hover);
+  --wash: var(--lavender);
+}
+.tier1 {
+  --tier: var(--mint);
+  --deep: #0eb79f;
+  --wash: var(--success);
+}
+.tier2 {
+  --tier: var(--pink);
+  --deep: var(--error);
+  --wash: var(--blush);
+}
+body.contrast {
+  --muted: var(--ink);
+  --border: var(--ink);
+  --purple: var(--hover);
+}
+:where(#hub, header, aside, dialog, #awardPage, #screenLesson, #loading)
+  :is(button, a) {
+  transition:
+    background-color var(--tap),
+    color var(--tap),
+    transform var(--tap),
+    border-color var(--tap);
+}
+:where(#hub, header, aside, dialog, #awardPage, #screenLesson)
+  button:not(:disabled):active {
+  transform: translateY(1px);
+}
+:where(#hub, header, aside, dialog, #awardPage, #screenLesson)
+  button:disabled {
+  cursor: not-allowed;
+}
+:where(button, a, input, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--hover);
+  outline-offset: 3px;
+}
+:where(#hub, dialog, aside, header, #awardPage, #loading, #screenLesson)
+  :is(h1, h2, h3),
+header strong {
+  font-family: var(--display);
+  letter-spacing: -0.035em;
+}
+header strong,
+#hub .acLogo {
+  font: 700 24px/1 var(--display);
+  letter-spacing: -0.05em;
+  gap: 8px;
+  color: var(--ink);
+}
+:is(header, aside, dialog, #awardPage) button,
+#hub button {
+  border-radius: var(--round);
+  font-weight: 600;
+}
+:is(#hub, dialog, aside, #awardPage, #screenLesson)
+  :is(.primary, .acPrimary, .acWhite),
+#hub .acTools button:first-child {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--s2);
+  font: var(--button);
+  min-height: 44px;
+  padding: 10px var(--s5);
+  background: var(--purple);
+  color: var(--white);
+  border: 0;
+  border-radius: var(--round);
+  text-decoration: none;
+}
+:is(#hub, dialog, aside, #awardPage, #screenLesson)
+  :is(.primary, .acPrimary):enabled:hover,
+#hub a.acPrimary:hover {
+  background: var(--hover);
+}
+#hub .acWhite,
+aside #taskHint {
+  background: var(--lavender);
+  color: var(--hover);
+  border: 0;
+}
+#hub .acWhite:hover,
+aside #taskHint:hover {
+  background: #ded6ff;
+}
+#hub .acTools button:first-child {
+  background: var(--cream);
+  color: var(--ink);
+  padding-inline: var(--s4);
+}
+#hub .acTools button:first-child:hover {
+  background: var(--gold);
+}
+#hub .acAward.earned .acPrimary {
+  background: var(--mint);
+  color: var(--ink);
+}
+#hub .acAward.earned .acPrimary:hover {
+  background: #21cfb0;
+}
+:is(#hub, dialog, aside) p {
+  color: var(--muted);
+}
+:is(dialog, aside, #awardPage, #screenLesson) kbd,
+#keyDisplay kbd {
+  font-family: var(--mono);
+}
+.coin {
+  background: var(--gold);
+  border-color: #e89b13;
+  color: var(--warning);
+  box-shadow: none;
+}
+.mascot {
+  display: block;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+@keyframes collect {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  65% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes cheer {
+  0%,
+  100% {
+    transform: none;
+  }
+  36% {
+    transform: translateY(-8px) rotate(-8deg);
+  }
+  70% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Coaching, mission controls and reward collections */
+body:not(.playing) header {
+  background: var(--white);
+}
+#loading {
+  gap: var(--s2);
+  color: var(--ink);
+}
+#loading img {
+  animation: cheer var(--bounce);
+}
+#loading progress {
+  width: 190px;
+}
+#hero label {
+  color: var(--hover);
+  letter-spacing: 0.08em;
+}
+#lesson > p {
+  font: var(--instruction);
+}
+#lesson > h2 {
+  letter-spacing: -0.03em;
+}
+#progress i {
+  transition: background-color var(--fill);
+}
+#cue .mascot {
+  width: 38px;
+  float: left;
+  margin: -6px 6px 0 -4px;
+}
+#cue div {
+  clear: both;
+}
+#desktop:has(#pcLayer:not([hidden])) #cue .mascot {
+  display: none;
+}
+#feedback[role="alert"]:not(:empty) {
+  color: var(--error);
+  background: var(--blush);
+  border-radius: var(--round);
+  padding: 8px 12px;
+}
+.details #feedback[role="alert"]:not(:empty) {
+  margin-block: 8px;
+}
+#desktop #cue button:last-child {
+  background: var(--lavender);
+  color: var(--hover);
+  border-radius: 8px;
+}
+#desktop #cue button:last-child:hover {
+  color: white;
+  background: var(--purple);
+}
+header button:hover,
+dialog :is(.choice, .close):hover,
+aside button:hover {
+  background: var(--lavender);
+}
+dialog:not(.edgeDialog) > h2 {
+  font: var(--section);
+  padding-right: 28px;
+}
+dialog .choice {
+  min-height: 44px;
+}
+#localSettings :is(button, summary) {
+  min-height: 44px;
+}
+#localSettings summary:hover {
+  background: var(--cloud);
+  border-radius: var(--round);
+}
+#identity .avatars label {
+  margin: 8px 4px 0;
+}
+#identity .avatars span {
+  padding: 3px;
+}
+#identity .avatars span:hover {
+  border-radius: 8px;
+  background: var(--lavender);
+}
+#awardPage button {
+  min-height: 44px;
+}
+@media (max-width: 700px) {
+  dialog:not(.edgeDialog) {
+    padding: 18px;
+  }
+}
+@media (max-width: 960px) {
+  header strong {
+    font-size: 0;
+    gap: 0;
+  }
+}
+@media (max-height: 700px) {
+  #lesson > p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}
+/* Short briefings and newly unlocked rewards */
+.briefing {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3);
+  background: var(--lavender);
+  border-radius: var(--card);
+  margin-top: var(--s4);
+}
+.briefing .mascot {
+  width: 76px;
+  margin: 0;
+}
+.briefing p {
+  font-size: 15px;
+}
+#hub button.acCard:focus-visible,
+#hub .acPrimary:focus-visible {
+  outline: 3px solid var(--hover);
+  outline-offset: 3px;
+}
+@media (max-width: 450px) {
+  .briefing {
+    flex-direction: column;
+  }
+  .briefing .mascot {
+    width: 58px;
+  }
+}

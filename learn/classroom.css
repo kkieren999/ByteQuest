@@ -1,0 +1,692 @@
+/* Windows classroom apps. Use the simulated window width, not the monitor. */
+#studio .officeTabs {
+  display: flex;
+  gap: 19px;
+  align-items: center;
+  padding: 4px 14px 0;
+  background: color-mix(in srgb, var(--tint) 8%, white);
+  font:
+    13px "Segoe UI",
+    sans-serif;
+  flex: none;
+}
+#studio .officeTabs :is(strong, b, span, button) {
+  padding: 5px 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  color: #38424e;
+  background: transparent;
+  font-weight: 400;
+}
+#studio .officeTabs strong {
+  font-weight: 600;
+  color: #192632;
+  border-color: var(--tint);
+}
+#studio .wsRibbon {
+  gap: 8px;
+  border-bottom: 1px solid #dfe5eb;
+  flex-wrap: wrap;
+}
+#studio .wsRibbon button,
+#studio .wsCommands button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1.3;
+  padding: 6px 10px;
+}
+#studio .wsContent .wsRibbon button:not(.wsBlue) {
+  border: 1px solid transparent;
+}
+#studio .wsRibbon svg {
+  color: var(--tint);
+}
+#studio .wsBlue svg {
+  color: white;
+}
+#studio .wsContent button:focus-visible,
+.schoolWeb button:focus-visible {
+  outline: 2px solid #185ebc;
+  outline-offset: -2px;
+}
+#studio .formula {
+  gap: 6px;
+  background: #f1f3f5;
+  padding: 4px 8px;
+}
+#studio .formula input {
+  border: 1px solid #ccd3d8;
+  outline-offset: -1px;
+  border-radius: 3px;
+  background: white;
+  height: 25px;
+  padding: 2px 6px;
+  color: #243034;
+}
+#studio .formula #cellRef {
+  width: 92px;
+  font-size: 13px;
+}
+#studio #cellContent {
+  flex: 1;
+}
+#studio .wsData {
+  flex: 1 0 auto;
+  gap: 5px;
+}
+#studio .wsData table {
+  user-select: none;
+}
+#studio .wsData :is(th, td) {
+  height: 24px;
+  font-size: 14px;
+  line-height: 1.2;
+  padding-block: 3px;
+}
+#studio .wsData td:has(input) {
+  padding: 0;
+}
+#studio .wsData td[data-cell] {
+  cursor: cell;
+  position: relative;
+}
+#studio .wsData td input {
+  font-size: 14px;
+  line-height: 18px;
+  padding: 3px 7px;
+  background: transparent;
+  cursor: cell;
+}
+#studio .wsData td.cellActive {
+  outline: 2px solid #137944;
+  outline-offset: -1px;
+  z-index: 1;
+}
+#studio .wsData td.cellActive:after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+  width: 6px;
+  height: 6px;
+  background: #137944;
+  border: 1px solid white;
+}
+#studio .wsData .rangeSelected {
+  background: #d5efe3;
+  border-color: #138451;
+}
+#studio .wsData .surveyNotes {
+  font-size: 13px;
+  padding: 10px 12px;
+  margin: 8px;
+  line-height: 1.3;
+}
+#studio .wsData .surveyNotes p {
+  margin: 3px 0;
+}
+#studio .wsData .surveyNotes small {
+  font-size: 12px;
+  display: block;
+  color: #6e5226;
+}
+#studio .wsChartHere:empty {
+  display: none;
+}
+#studio .wsChartHere .surveyChart {
+  margin: 3px auto;
+}
+#studio .wsTab {
+  padding: 5px 10px;
+}
+#studio #sheetStatus {
+  font-size: 12px;
+}
+#studio .wsDeck {
+  min-height: 0;
+  flex: 1 0 auto;
+  grid-template-columns: minmax(84px, 17%) minmax(0, 1fr);
+  padding: 12px;
+  gap: 14px;
+}
+#studio .wsDeck .thumb {
+  font-size: 12px;
+  line-height: 1.3;
+  border: 2px solid transparent;
+  width: 100%;
+  display: block;
+  padding: 6px;
+  text-align: center;
+  border-radius: 3px;
+}
+#studio .thumb[aria-pressed="true"] {
+  border-color: var(--tint);
+  box-shadow: 0 0 0 1px white;
+}
+#studio .slide {
+  min-width: 0;
+  gap: 5px;
+  padding: 13px 18px;
+}
+#studio .slide input {
+  padding: 8px;
+  min-width: 0;
+  width: 100%;
+  font-size: 15px;
+}
+#studio .surveyChart {
+  text-align: center;
+}
+#studio .slide .surveyChart {
+  margin: 5px auto;
+  gap: 5px;
+}
+#studio .slide .surveyChart div {
+  grid-template-columns: 56px 1fr 26px;
+  text-align: left;
+}
+#studio .slide .surveyChart i {
+  background: #2863b9;
+  border-radius: 0 2px 2px 0;
+}
+#studio .presentation {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 0;
+  background: #17202a;
+  padding: 12px;
+}
+#studio .presentation .slide {
+  width: min(100%, 640px);
+  max-height: 100%;
+  overflow: auto;
+  aspect-ratio: 16/9;
+}
+#studio .slide.present h2 {
+  font-size: 30px;
+  line-height: 1.3;
+}
+#studio .slide .findingBuilder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 6px;
+  font-size: 12px;
+  color: #485364;
+}
+#studio .slide .findingBuilder :is(input, button, select) {
+  font: inherit;
+  border: 1px solid #becbd9;
+  padding: 4px;
+  background: #fff;
+  border-radius: 4px;
+}
+#studio .slide .findingBuilder input {
+  width: 54px;
+}
+#studio .slide .findingBuilder button {
+  color: #93321c;
+  background: #fff4ee;
+}
+#studio .wsMail label {
+  border-bottom: 1px solid #d1d8e2;
+  margin: 3px 0;
+  padding: 4px 0;
+  min-height: 38px;
+  color: #355b85;
+}
+#studio .wsMail input {
+  padding: 6px;
+  border: none;
+}
+#studio .wsMail textarea {
+  padding: 12px 6px;
+  line-height: 1.5;
+}
+#studio #removeAttach {
+  border: 1px solid #adbed1;
+  background: #f5f9ff;
+  border-radius: 6px;
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#studio[data-app="phishing"] .wsSheet {
+  border-radius: 5px;
+  max-width: 650px;
+  width: 93%;
+  border-top: 4px solid var(--tint);
+}
+#studio[data-app="phishing"] .wsChoices {
+  display: flex;
+  flex-wrap: wrap;
+}
+#studio .wsSheet label {
+  display: block;
+}
+#studio .wsSheet h3 {
+  font-size: 19px;
+}
+#studio .wsSheet #accessSummary {
+  display: block;
+  border-radius: 5px;
+  background: #eff5fd;
+  padding: 8px 10px;
+}
+#studio .wsChoices button {
+  border-radius: 6px;
+}
+#studio[data-app="share"] .wsSheet {
+  max-width: 425px;
+}
+#studio .wsSheet select {
+  height: 35px;
+  padding: 3px 8px;
+}
+.schoolWeb {
+  --tint: #155aaf;
+  background: #f3f6fb;
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  font:
+    15px/1.4 "Segoe UI",
+    sans-serif;
+  user-select: text;
+  color: #1c324c;
+}
+.schoolWeb:before {
+  content: "School portal     /     Year 7";
+  display: block;
+  white-space: pre;
+  background: #143967;
+  color: #fff;
+  padding: 9px 24px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.schoolWeb[data-course="research"]:before {
+  content: "School library     /     Research";
+}
+.schoolWeb[data-course="offline"] {
+  background: #fff;
+}
+.schoolWeb[data-course="offline"]:before {
+  display: none;
+}
+.schoolWeb .wsSheet {
+  margin: auto;
+  padding: 22px 26px;
+  width: min(96%, 590px);
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 9px #17375b13;
+}
+.schoolWeb .wsSheet h3 {
+  margin: 0 0 8px;
+  font:
+    600 21px/1.3 "Segoe UI",
+    sans-serif;
+}
+.schoolWeb .wsSheet p {
+  font: inherit;
+  color: #435975;
+  margin: 0 0 12px;
+}
+.schoolWeb .wsSheet .claim {
+  background: #f1eeff;
+  color: #4d3399;
+  padding: 9px 12px;
+  border-radius: 6px;
+}
+.schoolWeb .wsSheet .factText {
+  border-left: 3px solid teal;
+  background: #eefafa;
+  color: #075552;
+  padding: 8px 12px;
+}
+.schoolWeb .wsSheet label {
+  display: block;
+  letter-spacing: 0;
+  text-transform: none;
+  font:
+    500 14px "Segoe UI",
+    sans-serif;
+  margin-top: 10px;
+  color: #1d3959;
+}
+.schoolWeb :is(input, select) {
+  width: 100%;
+  background: #fff;
+  color: #173654;
+  font:
+    15px "Segoe UI",
+    sans-serif;
+  border: 1px solid #b3c2d3;
+  border-radius: 5px;
+  padding: 8px;
+  margin-top: 4px;
+}
+.schoolWeb .wsChoices {
+  display: grid;
+  gap: 8px;
+}
+.schoolWeb button {
+  font: inherit;
+  padding: 9px 14px;
+  color: #204c86;
+  background: white;
+  text-align: left;
+  border: 1px solid #bbcce3;
+  border-radius: 6px;
+  user-select: none;
+}
+.schoolWeb button:hover {
+  background: #eef6ff;
+  border-color: #2867ab;
+}
+.schoolWeb .wsBlue {
+  background: #145cb3;
+  color: #fff;
+  border-color: transparent;
+}
+.schoolWeb .wsBlue:hover {
+  background: #0e4a96;
+}
+.schoolWeb .wsCommands {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 12px;
+}
+#observation .selectedHeading {
+  background: #b6d6fd;
+}
+.savedPreview {
+  background: white;
+  padding: 30px;
+  max-width: 570px;
+  width: 95%;
+  margin: auto;
+}
+.savedPreview div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.savedPreview div span {
+  width: 60px;
+}
+.savedPreview div i {
+  height: 14px;
+  background: #2863b9;
+}
+#lesson small {
+  font:
+    13px/1.25 "Segoe UI",
+    sans-serif;
+  color: #52667c;
+}
+#lesson .points {
+  font-size: 12px;
+}
+.files input[aria-invalid="true"] {
+  outline: 2px solid #c94c28;
+}
+@container (max-width:650px) {
+  #studio .wsRibbon button,
+  #studio .wsContent:has(.wsData) .wsRibbon button {
+    font-size: 12px;
+    padding: 4px 7px;
+  }
+  #studio .wsData :is(td, th) {
+    height: 22px;
+  }
+  #studio .slide {
+    padding: 8px;
+  }
+  #studio .officeTabs {
+    gap: 12px;
+  }
+  #studio .wsDeck {
+    padding: 9px;
+    gap: 9px;
+  }
+  .schoolWeb .wsSheet {
+    padding: 15px;
+  }
+}
+
+#syncPanel {
+  flex: none;
+  padding: 10px 16px 6px;
+  border-top: 1px solid #ddd;
+  background: #f7faff;
+  font:
+    14px "Segoe UI",
+    sans-serif;
+  color: #103967;
+}
+#syncPanel .wsChoices {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+#syncPanel button {
+  flex: 1;
+  border: 1px solid #ccd8e6;
+  padding: 6px 8px;
+  background: #fff;
+  text-align: left;
+  border-radius: 5px;
+  line-height: 1.35;
+  font-size: 13px;
+}
+#syncPanel button:hover {
+  background: #ebf5ff;
+  border-color: #318ad4;
+}
+#win .checkSync {
+  display: inline-flex;
+  padding-left: 9px;
+  vertical-align: middle;
+}
+#studio .wsContent .wsBlue:hover {
+  background: var(--tint);
+  color: white;
+}
+
+#studio .wsContent .officeTabs button {
+  cursor: pointer;
+  font:
+    13px "Segoe UI",
+    sans-serif;
+  padding: 5px 2px;
+  line-height: 1.2;
+}
+#studio .wsContent .officeTabs button[aria-pressed="true"] {
+  font-weight: 600;
+  color: #192632;
+  border-color: var(--tint);
+}
+#studio .wsContent .officeTabs button:hover {
+  color: var(--tint);
+  background: #ffffffa3;
+}
+#studio .wsContent .wsRibbon button[hidden] {
+  display: none;
+}
+#studio .wsContent .wsRibbon small {
+  font-size: 12px;
+}
+
+/* Preserve key navigation and filenames on smaller school laptops. */
+@container (min-width:460px) {
+  #desktop .edgeNav button[title="Refresh"],
+  #desktop .edgeNav button[title="Forward"] {
+    display: inline-flex;
+  }
+}
+@container (min-width:500px) and (max-width:760px) {
+  #win .body {
+    grid-template-columns: 155px minmax(0, 1fr);
+  }
+  #win nav {
+    min-width: 155px;
+    width: 155px;
+  }
+  #desktop #win nav .branch > button[data-id] {
+    padding-left: 17px;
+    gap: 6px;
+  }
+}
+
+#desktop #browser .schoolWeb .wsBlue:is(:hover, :focus-visible) {
+  background: #0e4a96;
+  color: white;
+  border-color: #0e4a96;
+}
+#desktop #browser .schoolWeb button:not(.wsBlue):is(:hover, :focus-visible) {
+  background: #e7f1ff;
+  color: #163f78;
+}
+#desktop .downloadTip,
+#studio .beforeVotes {
+  background: #eef5fd;
+  border-radius: 5px;
+  padding: 7px 9px;
+  display: block;
+  font:
+    12px/1.45 "Segoe UI",
+    sans-serif;
+  color: #254768;
+}
+#desktop #downloadPanel .downloadTip {
+  margin-top: 5px;
+}
+#studio .beforeVotes {
+  background: #fff4e4;
+  color: #734019;
+}
+#desktop #flyout.quick #wifiList {
+  background: #fff;
+  border: 1px solid #d5dce5;
+  border-radius: 6px;
+  font-weight: 500;
+  padding: 0 10px 0 0;
+  overflow: hidden;
+  font-size: 13px;
+  gap: 8px;
+  margin-block: 14px;
+}
+#desktop #flyout.quick #wifiList:hover {
+  background: #edf5ff;
+}
+#wifiList span:first-child {
+  display: grid;
+  place-items: center;
+  background: #0067c0;
+  color: white;
+  width: 45px;
+  height: 46px;
+}
+#desktop #flyout.quick input {
+  accent-color: #0067c0;
+}
+#lesson .multiTools #restoreTabs {
+  background: #2843ad;
+  border-color: #2843ad;
+  color: white;
+}
+#desktop .sysDlg:has(.mailBuilder) {
+  width: min(470px, 96%);
+}
+#desktop .mailBuilder {
+  font:
+    14px/1.45 "Segoe UI",
+    sans-serif;
+  padding: 18px 23px 8px;
+}
+#desktop .mailBuilder label {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+  font:
+    13px "Segoe UI",
+    sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#desktop .mailBuilder select {
+  font: inherit;
+  border: 1px solid #bfc5ca;
+  background: white;
+  border-radius: 5px;
+  padding: 6px;
+}
+#mailPreview:not(:empty) {
+  background: #f2f7ff;
+  color: #113b6a;
+  padding: 9px;
+  border-left: 3px solid #1367b5;
+}
+#desktop .savedPreview td {
+  padding: 5px 12px;
+  border: 1px solid #d4dae3;
+}
+#desktop #office .wordOverflow {
+  display: none;
+}
+@container (max-width:800px) {
+  #desktop #office .wordRibbon[data-tab="Home"] .wordOverflow {
+    display: block;
+    margin-left: auto;
+    font:
+      12px/1.5 "Segoe UI",
+      sans-serif;
+    color: #233f6a;
+    min-width: 39px;
+  }
+}
+@container (max-width:500px) {
+  #desktop #office .wordRibbon[data-tab="Home"] .rGroup:nth-child(3) {
+    display: none;
+  }
+  #desktop #office .wordRibbon[data-tab="Home"] .rGroup {
+    padding-inline: 3px;
+  }
+  #desktop #office .wordRibbon select:first-child {
+    width: 84px;
+  }
+  #desktop #office .wordRibbon[data-tab="Home"] .rRow {
+    gap: 1px;
+  }
+  #desktop #office .wordRibbon button[data-command] {
+    padding: 2px;
+  }
+}
+@container (max-width:374px) {
+  #desktop #office .wordRibbon[data-tab="Home"] .rStack,
+  #desktop #office .wordRibbon[data-tab="Home"] [data-command="grow"],
+  #desktop #office .wordRibbon[data-tab="Home"] [data-command="shrink"] {
+    display: none;
+  }
+}
+@container (max-width:300px) {
+  #desktop #office .wordRibbon[data-tab="Home"] .rGroup:first-child {
+    display: none;
+  }
+}

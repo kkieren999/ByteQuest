@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 245">
+<defs>
+ <linearGradient id="back" x2=".5" y2="1"><stop stop-color="#ffce42"/><stop offset="1" stop-color="#ed8500"/></linearGradient>
+ <linearGradient id="front" x2=".3" y2="1"><stop stop-color="#ffe983"/><stop offset="1" stop-color="#ffb400"/></linearGradient>
+ <linearGradient id="page" x2=".4" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8cbff"/></linearGradient>
+ <linearGradient id="star" x2=".5" y2="1"><stop stop-color="#fff397"/><stop offset="1" stop-color="#ffad00"/></linearGradient>
+ <path id="spark" d="M0-15Q2-2 14 0Q2 2 0 15Q-2 2-14 0Q-2-2 0-15" fill="white"/>
+ <path id="gold" d="M-4-18Q0-26 4-18L9-9L20-7Q26-6 21 0L13 8L14 19Q15 25 9 22L0 17L-10 22Q-16 25-15 18L-13 7L-21-1Q-25-7-18-8L-8-10Z" fill="url(#star)" stroke="#ffba20" stroke-width="2"/>
+</defs>
+<path d="M-10 210 Q95 244 102 145 T190 111 C280 190 320 30 445 60 Q490 74 468 102 Q446 125 440 99 Q440 66 534 72" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.7" stroke-dasharray="6 8" stroke-linecap="round"/>
+<use href="#spark" transform="translate(133 45) scale(.7)"/><use href="#spark" transform="translate(427 148)"/><use href="#spark" transform="translate(278 188) scale(.6)"/><use href="#spark" transform="translate(54 132) scale(.55)"/>
+<use href="#gold" transform="translate(74 77) rotate(-22) scale(.8)"/><use href="#gold" transform="translate(359 44) rotate(14)"/><use href="#gold" transform="translate(475 186) rotate(15) scale(.6)"/>
+<g transform="translate(135 89) rotate(-12 78 52)">
+<path d="M0 11 Q0 0 13 0 H54 Q60 0 65 7 L72 16 H145 Q155 16 155 26 V104 Q155 118 145 118 H14 Q3 118 3 107Z" fill="url(#back)"/>
+<g transform="translate(44 -21) rotate(11 54 50)"><rect width="99" height="110" rx="8" fill="url(#page)"/><path d="M16 19H52M16 33H80M16 47H68" fill="none" stroke="#b1acfa" stroke-width="6" stroke-linecap="round"/></g>
+<path d="M4 107L13 48Q14 38 26 38H154Q166 38 164 50L156 105Q154 119 141 119H16Q4 119 4 107" fill="url(#front)" stroke="#ffe691" stroke-width="2"/>
+<rect x="24" y="54" width="43" height="10" rx="4" fill="white" opacity=".88"/>
+</g></svg>

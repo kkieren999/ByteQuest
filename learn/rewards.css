@@ -1,0 +1,835 @@
+/* Rewards occupy the full viewport while the lesson stays mounted underneath. */
+body:has(dialog[open] #rewardStore) {
+  overflow: hidden;
+}
+dialog:has(#rewardStore) {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  max-width: none;
+  padding: 0;
+  border-radius: 0;
+  background: var(--cloud);
+  overscroll-behavior: contain;
+  animation: none;
+}
+#rewardStore {
+  font: 15px/1.45 var(--body);
+  color: var(--ink);
+}
+.rsWidth {
+  width: min(1200px, 90%);
+  margin: auto;
+}
+.rsLine,
+.rsRow,
+.rsTag,
+.rsWallet,
+.rsPrice,
+.rsStatus,
+.rsLinks,
+.rsGood {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rsLine {
+  justify-content: space-between;
+}
+.rsTop {
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+.rsTop .rsWidth {
+  min-height: 70px;
+}
+#rewardStore button {
+  font: var(--nav);
+  gap: 7px;
+  min-height: 38px;
+  padding: 9px 13px;
+  border-radius: 11px;
+}
+#rewardStore .rsLogo {
+  font: 700 22px var(--display);
+  letter-spacing: -1px;
+  padding: 0;
+}
+.rsLogo img {
+  width: 47px;
+}
+.rsLinks,
+.rsTabs {
+  color: #4e516c;
+}
+.rsCurrent {
+  background: var(--lavender);
+  color: var(--purple);
+}
+.rsWallet {
+  font-weight: 730;
+  background: var(--cream);
+  padding: 9px 14px;
+  border-radius: 28px;
+  white-space: nowrap;
+}
+#rewardStore .rsAvatar {
+  padding: 0;
+  border-radius: 50%;
+  background: #efeaff;
+}
+.rsAvatar img {
+  width: 41px;
+}
+#rewardStore .rsExit {
+  padding: 7px;
+  color: var(--muted);
+}
+#rewardStore h1 {
+  font: 700 clamp(28px, 3.2vw, 36px)/1.18 var(--display);
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+#rewardStore h2 {
+  font: var(--section);
+}
+#rewardStore p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.rsTitle {
+  margin: 24px 0 19px;
+}
+#rewardStore .rsWhite {
+  background: white;
+  color: var(--purple);
+  border: 1px solid #ddd8f6;
+  padding: 11px 16px;
+}
+#rewardStore .rsWhite:hover {
+  background: var(--lavender);
+  border-color: var(--purple);
+}
+.rsHero {
+  background: linear-gradient(110deg, #231b55 12%, #4935a4 52%, #8e76ff);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: white;
+  border-radius: 22px;
+  padding: 30px 36px;
+}
+.rsTag {
+  font-weight: 730;
+  color: #83fae1;
+  font-size: 12px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+#rewardStore .rsHero h2 {
+  font: 700 clamp(32px, 3.65vw, 44px)/1.22 var(--display);
+  margin: 10px 0 5px;
+}
+#rewardStore .rsHero p {
+  color: #edeaff;
+  margin: 0 0 22px;
+  font-size: 16px;
+}
+.rsHero .rsRow {
+  font-weight: 660;
+}
+#rewardStore .rsHero button {
+  color: #281963;
+  border: 0;
+  padding: 13px 18px;
+  margin-right: 12px;
+}
+.rsOrbit {
+  position: absolute;
+  width: min(33%, 364px);
+  right: 10%;
+  top: 50%;
+  transform: translateY(-50%) rotate(-4deg);
+  filter: drop-shadow(3px 14px 11px #170c4b38);
+  z-index: -1;
+}
+.rsLandscape {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.rsSwirl {
+  position: absolute;
+  right: 3%;
+  top: 18%;
+  width: 51%;
+  height: 64%;
+  border-radius: 100%;
+  border: 1.3px dashed #b5a7ff;
+  transform: rotate(-15deg);
+  z-index: -1;
+}
+.rsTabs {
+  margin: 24px 0 17px;
+  flex-wrap: wrap;
+}
+.rsTabs .rsRow,
+.rsSub {
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.rsSub {
+  margin-bottom: 16px;
+}
+#rewardStore .rsActive,
+#rewardStore .rsPrimary {
+  background: var(--purple);
+  color: white;
+}
+#rewardStore .rsPrimary:hover:enabled,
+#rewardStore .rsActive:hover {
+  background: var(--hover);
+}
+#rewardStore .rsFilter {
+  font-size: 13px;
+  font-weight: 570;
+  color: var(--muted);
+  padding: 8px 2px;
+}
+.rsSwitch {
+  width: 31px;
+  height: 18px;
+  border-radius: 10px;
+  background: #b7bbca;
+  padding: 3px;
+}
+.rsSwitch:before {
+  content: "";
+  background: white;
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+[aria-checked="true"] .rsSwitch {
+  background: var(--purple);
+}
+[aria-checked="true"] .rsSwitch:before {
+  margin-left: auto;
+}
+.rsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+#rewardStore .rsCard {
+  padding: 10px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 3px 4px #11133805;
+  flex-direction: column;
+  gap: 0;
+  justify-content: flex-start;
+  text-align: left;
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s;
+}
+#rewardStore .rsCard.wearing {
+  border: 2px solid var(--good);
+  padding: 9px;
+}
+#rewardStore .rsCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--purple);
+  box-shadow: 0 6px 16px #432f8414;
+}
+.rsPic,
+.rsSample {
+  width: 100%;
+  height: 135px;
+  overflow: hidden;
+  border-radius: 11px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: #ebe7ff;
+}
+.rsPic > svg {
+  max-width: 100%;
+}
+.rsPic > .pal {
+  width: 143px;
+  position: absolute;
+  top: -5px;
+}
+.rsPic[data-slot="Assistant"],
+.rsSample[data-slot="Assistant"],
+.rsPic[data-slot="Name"] {
+  background: #d6f8ef;
+}
+.rsPic[data-slot="Frame"],
+.rsSample[data-slot="Frame"],
+.rsPic[data-slot="Sticker"] {
+  background: #ffedc3;
+}
+.rsPic[data-slot="Effect"],
+.rsSample[data-slot="Effect"],
+.rsPic[data-slot="Accessory"] {
+  background: #ffe3ef;
+}
+.rsPic[data-slot="Theme"] {
+  background: #34344e;
+}
+.rsPic > .rpBadge {
+  transform: scale(2.3);
+}
+.rsInfo {
+  padding: 12px 5px 6px;
+  width: 100%;
+}
+.rsInfo small {
+  font-size: 12px;
+  color: #5d6076;
+  font-weight: 530;
+}
+.rsInfo b {
+  font: 700 18px/1.2 var(--display);
+  letter-spacing: -0.45px;
+  overflow-wrap: anywhere;
+}
+.rsInfo .rsLine {
+  margin-top: 3px;
+}
+.rsStatus,
+.rsPrice {
+  font-weight: 710;
+  gap: 5px;
+  white-space: nowrap;
+}
+.rsStatus {
+  font-size: 13px;
+  color: var(--good);
+}
+.rsStatus .rsPrice {
+  font-size: 14px;
+  color: var(--ink);
+}
+.rsSaved {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  color: var(--warning);
+  border-radius: 50%;
+  background: var(--cream);
+  padding: 6px;
+}
+.rsSaved svg {
+  fill: var(--gold);
+}
+#rewardStore .rsText {
+  color: var(--purple);
+}
+.rsStrip {
+  margin: 10px 0;
+  color: var(--muted);
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+#rewardStore .rsFoot {
+  font-size: 13px;
+  padding: 30px 0;
+  text-align: center;
+}
+.rsGroup {
+  margin: 32px 0;
+}
+.rsGroup > .rsLine {
+  margin-bottom: 12px;
+}
+.rsEmpty {
+  text-align: center;
+  padding: 38px 0;
+}
+#rewardStore .rsEmpty p {
+  margin: 10px 0 20px;
+}
+.rsBody {
+  animation: arrive var(--page);
+}
+.rsBack {
+  margin: 20px 0;
+}
+.rsDetail {
+  background: white;
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(20px, 3vw, 44px);
+  align-items: center;
+}
+.rsSample {
+  height: 100%;
+  min-height: 350px;
+  border-radius: 16px;
+}
+.rsSample > .pal {
+  width: min(100%, 310px);
+}
+.rsSample > .rpIdentity {
+  transform: scale(1.28);
+}
+.rsSample > svg {
+  width: 88%;
+  height: 80%;
+}
+.rsCopy {
+  min-width: 0;
+  padding: 10px 10px 10px 0;
+}
+.rsCopy > small {
+  font-weight: 660;
+  color: var(--hover);
+}
+.rsCopy h1 {
+  margin: 8px 0 12px;
+}
+.rsOptions {
+  margin-top: 20px;
+  display: grid;
+  gap: 9px;
+}
+.rsOptions .rsLine {
+  margin-bottom: 9px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.rsOptions strong {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 17px;
+}
+.rsOptions small {
+  color: var(--muted);
+  font-size: 13px;
+}
+#rewardStore .rsOptions button {
+  min-height: 45px;
+}
+#rewardStore .rsGood {
+  background: var(--success);
+  padding: 12px;
+  border-radius: 12px;
+  color: var(--good);
+  font-weight: 650;
+  margin: 12px 0;
+}
+#rewardStore .rsCopy p + p {
+  margin-top: 12px;
+}
+.rsSample:has(.psDesk) {
+  display: block;
+}
+.rsSample .psDesk {
+  position: absolute;
+  inset: 0;
+}
+.rpAccent {
+  padding: 20px;
+  border-radius: 14px;
+  color: white;
+}
+#rewardStore .rsSample .rpAccent {
+  transform: scale(1.7);
+}
+.rpExplorer {
+  background: #26262a;
+  color: white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  font:
+    14px "Segoe UI",
+    Arial;
+}
+.rpExplorer img {
+  width: 30px;
+  margin: 0;
+}
+/* Mascot, profile and savings widgets are shared with the dashboard. */
+.pal {
+  position: relative;
+  aspect-ratio: 1;
+  display: block;
+  flex: none;
+}
+.pal > .pet,
+.pal > svg {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  transform: none !important;
+  margin: 0 !important;
+  float: none !important;
+  pointer-events: none;
+}
+.pal.mint .pet {
+  filter: hue-rotate(-100deg);
+}
+.pal.gold .pet {
+  filter: sepia(1) saturate(4);
+}
+.pal.coral .pet {
+  filter: hue-rotate(95deg);
+}
+.acWon .pal {
+  width: 94px;
+  margin: auto;
+  animation: cheer var(--bounce);
+}
+.rpIdentity,
+.rpSummary,
+.rpGoal,
+.rpBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.rpIdentity {
+  --size: 54px;
+  border-radius: 14px;
+  padding: 10px 16px;
+  background: var(--tint);
+  max-width: 100%;
+  min-width: 0;
+}
+.rpIdentity b {
+  color: var(--name);
+  max-width: 12ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rpIdentity.rpBanner {
+  background:
+    radial-gradient(circle at 92% 16%, #fffc 0 4px, transparent 5px),
+    radial-gradient(circle at 72% 125%, #fff7 0 30%, transparent 31%),
+    linear-gradient(140deg, #ffffff99, transparent 74%), var(--tint);
+}
+.rpFace {
+  width: var(--size, 92px);
+  height: var(--size, 92px);
+  border: 4px solid white;
+  outline: 4px solid var(--ring);
+  background: #fff9;
+  border-radius: 50%;
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.rpFace img.portrait {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+.rpFace i {
+  position: absolute;
+  right: -6%;
+  bottom: -10%;
+  font-size: calc(var(--size, 92px) * 0.38);
+  color: var(--ring);
+  -webkit-text-stroke: 1.5px white;
+  font-style: normal;
+  transform: rotate(12deg);
+}
+.rpFace.rpPulse {
+  animation: rpPulse 2s infinite alternate;
+}
+@keyframes rpPulse {
+  from {
+    box-shadow: 0 0 0 6px #7550ff33;
+  }
+  to {
+    box-shadow: 0 0 0 12px #7550ff66;
+  }
+}
+.rpBadge svg {
+  fill: currentColor;
+  stroke: #fff;
+  stroke-width: 1.3px;
+  filter: drop-shadow(0 2px 2px #0002);
+}
+.acItem .rpIdentity {
+  --size: 42px;
+  padding: 10px;
+}
+.acItem .rpIdentity b {
+  display: none;
+}
+.rpSummary {
+  margin-top: 16px;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 10px;
+}
+#hub .rpSummary button {
+  padding: 0;
+}
+#hub .rpSummary .rpGoal {
+  flex: 1;
+  flex-wrap: wrap;
+  padding: 13px 18px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+#hub .rpSummary .rpGoal:hover {
+  box-shadow: inset 0 0 0 2px var(--purple);
+}
+.rpGoal progress {
+  min-width: 70px;
+  max-width: 100%;
+  flex: 1;
+  accent-color: var(--purple);
+}
+.rpUnlock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  font-weight: 650;
+  color: var(--good);
+}
+.rpSpark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font: bold 24px/1 var(--body);
+  pointer-events: none;
+  z-index: 5;
+}
+.rpSpark:empty {
+  width: 8px;
+  height: 13px;
+  background: currentColor;
+}
+.rpSpark.coins {
+  font-size: 14px;
+  border-radius: 50%;
+  background: #ffd34e;
+  padding: 4px;
+  border: 2px solid #e7a200;
+}
+#success {
+  max-width: 94%;
+  white-space: normal;
+}
+@media (max-width: 1120px) {
+  .rsWidth {
+    width: 94%;
+  }
+  #rewardStore .rsTabs button,
+  #rewardStore .rsLinks button {
+    padding: 8px;
+  }
+  .rsTabs .rsRow,
+  .rsLinks {
+    gap: 1px;
+  }
+  .rsHero {
+    padding: 25px 30px;
+  }
+}
+@media (max-width: 960px) {
+  .rsLinks button svg {
+    display: none;
+  }
+  .rsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rsTabs {
+    gap: 4px;
+  }
+  .rsDetail {
+    grid-template-columns: 1fr 1fr;
+    padding: 15px;
+  }
+  .rsSample > .rpIdentity {
+    transform: none;
+  }
+  #rewardStore .rsHero p {
+    max-width: 51%;
+  }
+}
+@media (max-width: 800px) {
+  .rsWidth {
+    width: calc(100% - 32px);
+  }
+  .rsLinks {
+    display: none;
+  }
+  .rsDetail {
+    grid-template-columns: 1fr;
+  }
+  .rsSample {
+    height: 230px;
+    min-height: 0;
+  }
+  .rsSample > .pal {
+    width: 220px;
+  }
+  .rsBack {
+    margin: 12px 0;
+  }
+  .rsHero {
+    padding: 20px;
+  }
+  .rsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .rsCopy {
+    padding: 4px;
+  }
+  .rsTitle,
+  .rsGroup > .rsLine {
+    flex-wrap: wrap;
+  }
+  .rsPic .rpIdentity {
+    --size: 35px;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .rsPic .rpIdentity b {
+    max-width: 9ch;
+  }
+}
+@media (max-width: 540px) {
+  .rsTop .rsWidth {
+    min-height: 58px;
+  }
+  #rewardStore .rsLogo {
+    font-size: 17px;
+    gap: 3px;
+  }
+  .rsLogo img {
+    width: 36px;
+  }
+  .rsWallet {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  #rewardStore .rsAvatar {
+    display: none;
+  }
+  .rsTitle {
+    margin: 16px 0;
+  }
+  #rewardStore h1 {
+    font-size: 24px;
+  }
+  #rewardStore .rsTitle button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .rsHero {
+    padding: 17px;
+  }
+  .rsSwirl {
+    top: 15%;
+    height: 25%;
+  }
+  .rsOrbit {
+    right: 1%;
+    top: 30%;
+  }
+  #rewardStore .rsHero h2 {
+    font-size: 26px;
+    max-width: 65%;
+  }
+  #rewardStore .rsHero p {
+    display: none;
+  }
+  .rsTag {
+    font-size: 10px;
+  }
+  #rewardStore .rsHero button {
+    padding: 10px;
+    margin-right: 0;
+    font-size: 13px;
+  }
+  .rsHero .rsRow {
+    margin-top: 16px;
+    font-size: 12px;
+  }
+  .rsLandscape {
+    opacity: 0.6;
+  }
+  .rsTabs {
+    margin: 14px 0 10px;
+  }
+  #rewardStore .rsTabs button,
+  #rewardStore .rsSub button {
+    font-size: 12px;
+    gap: 4px;
+    padding: 6px;
+  }
+  .rsInfo .rsLine {
+    flex-direction: column;
+    align-items: start;
+    gap: 4px;
+  }
+  .rsInfo b {
+    font-size: 16px;
+  }
+  .rsPic {
+    height: 110px;
+  }
+  .rsPic > .pal {
+    width: 114px;
+  }
+  .rsPic .rpFace {
+    --size: 70px;
+  }
+  .rsPic .rpIdentity {
+    --size: 36px;
+    padding: 10px;
+  }
+  .rsPic > .rpBadge {
+    transform: scale(1.5);
+  }
+  .rsPic .rpIdentity .rpFace {
+    --size: 36px;
+  }
+  #rewardStore .rsCard {
+    padding: 6px;
+  }
+  #rewardStore .rsCard.wearing {
+    padding: 5px;
+  }
+  .rsInfo {
+    padding: 8px 3px;
+  }
+  .rsStrip .rsRow {
+    flex-wrap: wrap;
+  }
+  #rewardStore .rsStrip button {
+    padding: 6px;
+  }
+  .rsSample .rpIdentity {
+    --size: 42px;
+    gap: 7px;
+    padding: 10px;
+  }
+}

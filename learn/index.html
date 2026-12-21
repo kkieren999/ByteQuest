@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><link rel="icon" href="assets/branding/bytequest-icon.svg" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>ByteQuest · Year 7 Digital Skills</title
+  ><link rel="stylesheet" href="style.css?v=shop1" />
+  <link
+    rel="preload"
+    as="font"
+    href="assets/jetbrains-mono.woff2"
+    type="font/woff2"
+    crossorigin
+  />
+  <link rel="stylesheet" href="journey.css?v=shop1" />
+  <link rel="stylesheet" href="settings.css?v=shop1" />
+  <link rel="stylesheet" href="simulator.css?v=shop1" />
+  <link rel="stylesheet" href="academy.css?v=certificate2" />
+  <link rel="stylesheet" href="password.css?v=shop1" />
+  <link rel="stylesheet" href="password-forge.css?v=bytequest1" />
+  <link rel="stylesheet" href="multitask.css?v=edgecontrast1" />
+  <link rel="stylesheet" href="classroom.css?v=shop1" />
+  <link rel="stylesheet" href="design-system.css?v=shop1" />
+  <link rel="stylesheet" href="rewards.css?v=shop1" />
+  <link rel="stylesheet" href="personalise.css?v=shop1" />
+  <link rel="stylesheet" href="bytequest.css?v=homeclean1" />
+  <meta name="theme-color" content="#6246ea">
+  <meta name="description" content="Learn. Explore. Level up. ByteQuest is an interactive Year 7 digital skills adventure.">
+  <body>
+    <div id="hub" hidden></div>
+    <div id="loading">
+      <img src="assets/mascots/click.png" width="132" alt="" />
+      <h2>Starting ByteQuest…</h2>
+      <progress aria-label="Loading ByteQuest"></progress>
+    </div>
+    <header>
+      <button
+        id="backHome"
+        onclick="academy.home()"
+        title="Home"
+        data-icon="House"
+      ></button>
+      <strong
+         class="bqBrand" aria-label="ByteQuest"><img class="logo bqMascot" src="assets/mascots/click.png" alt=""><span class="bqWord">Byte<span>Quest</span></span></strong
+      >
+      <button onclick="shortcuts()" data-icon="Keyboard">Shortcuts</button>
+      <button onclick="shop()" id="shopLink">
+        <svg
+          width="19"
+          height="19"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <path d="M4 7h16l1 14H3zM8 10V6a4 4 0 018 0v4" />
+        </svg>
+        Shop
+      </button>
+      <div class="space"></div>
+      <span id="autosave" role="status" hidden></span>
+      <button
+        id="expandCoach"
+        title="Toggle detailed coaching"
+        data-icon="PanelRightOpen"
+        onclick="toggleCoach()"
+      ></button>
+      <button
+        id="settings"
+        onclick="practice.settings()"
+        title="Settings"
+        aria-label="Settings"
+        data-icon="Settings"
+      ></button>
+      <button
+        id="locker"
+        onclick="locker()"
+        title="Nickname and avatar"
+      ></button
+      ><button id="wallet" title="Rewards shop" onclick="shop()"></button>
+      <button id="sound" onclick="toggleSound()"></button><b id="score"></b
+      ><button
+        title="Help"
+        onclick="academy.help()"
+        data-icon="CircleHelp"
+      ></button
+      ><button
+        id="screenToggle"
+        title="Full screen"
+        aria-label="Full screen"
+        onclick="fullscreen()"
+        data-icon="Maximize"
+      ></button>
+    </header>
+    <div id="storage" role="alert" hidden></div>
+    <div id="awardPage" hidden></div>
+    <main hidden>
+      <section id="desktop">
+        <div id="icons"></div>
+        <div id="win"></div>
+        <div id="office" class="pcWindow" hidden></div>
+        <div id="browser" class="pcWindow" hidden></div>
+        <div id="notepad" class="pcWindow" hidden></div>
+        <div id="viewer" class="pcWindow" hidden></div>
+        <div id="studio" class="pcWindow" hidden></div>
+        <div id="edgeOther" class="pcWindow" hidden></div>
+        <div id="wmLayer"></div>
+        <div id="pcLayer" hidden></div>
+        <div id="taskbar">
+          <div id="tasks"></div>
+          <div id="tray"></div>
+        </div>
+        <div id="cue" role="alert" hidden></div>
+        <div id="flyout" hidden></div>
+        <div id="success" role="status" hidden></div>
+        <div id="menu" hidden></div>
+        <div id="keyDisplay" aria-hidden="true" hidden></div>
+      </section>
+      <aside>
+        <div id="lesson"></div>
+        <section id="playback" hidden>
+          <label>Demonstration</label>
+          <h2 id="demoTitle"></h2>
+          <div id="instruction" aria-live="polite"></div>
+          <div id="keycaps"></div>
+          <div id="keyboard" aria-hidden="true"></div>
+          <button class="primary" onclick="stopDemo()">Let me try</button>
+          <button onclick="togglePause()" id="pauseDemo">Pause</button>
+        </section>
+        <div id="feedback" aria-live="polite"></div>
+        <footer>
+          <button onclick="hint()" data-icon="Lightbulb">Show hint</button
+          ><button class="primary" onclick="guide()">
+            <span data-icon="MousePointerClick"></span> Show me</button
+          ><button class="reset" onclick="restart()" data-icon="RotateCcw">
+            Reset lab
+          </button>
+        </footer>
+      </aside>
+    </main>
+    <div id="pointer" hidden>
+      <svg width="32" height="38" viewBox="0 0 32 38">
+        <path
+          fill="var(--purple)"
+          stroke="white"
+          stroke-width="2.4"
+          stroke-linejoin="round"
+          d="M2 2 L4 30 L11 23 L18 36 L25 32 L18 20 L30 19 Z"
+        />
+      </svg>
+      <span></span>
+    </div>
+    <dialog></dialog>
+    <script src="icons.js?v=shop1"></script>
+    <script src="rewards.js?v=shop1"></script>
+    <script src="catalogue-rewards.js?v=shop1"></script>
+    <script src="reward-art.js?v=shop1"></script>
+    <script src="shop.js?v=bytequest1"></script>
+    <script src="personalise.js?v=shop1"></script>
+    <script src="feedback.js?v=unlock1"></script>
+    <script src="desktop.js?v=forge1"></script>
+    <script src="simulator.js?v=forge1"></script>
+    <script src="word.js?v=shop1"></script>
+    <script src="app.js?v=shop1"></script>
+    <script src="learning.js?v=basics1"></script>
+    <script src="demo.js?v=shop1"></script>
+    <script src="controls.js?v=shop1"></script>
+    <script src="classroom.js?v=shop1"></script>
+    <script src="office-lab.js?v=bytequest1"></script>
+    <script src="workshops.js?v=shop1"></script>
+    <script src="password.js?v=bytequest1"></script>
+    <script src="password-forge.js?v=sticky1"></script>
+    <script src="windows.js?v=shop1"></script>
+    <script src="browsing.js?v=forge1"></script>
+    <script src="workspace.js?v=shop1"></script>
+    <script src="multitask.js?v=shop1"></script>
+    <script src="pathways.js?v=bytequest1"></script>
+    <script src="checks.js?v=shop1"></script>
+    <script src="academy.js?v=homeclean1"></script>
+    <script src="practice.js?v=shop1"></script>
+  </body>
+</html>

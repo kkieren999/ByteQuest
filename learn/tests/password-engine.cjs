@@ -1,0 +1,37 @@
+const assert=require("node:assert/strict");
+const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
+const source=fs.readFileSync(path.join(__dirname,"..","password-forge.js"),"utf8");
+const ctx=vm.createContext({window:{addEventListener(){}},icon:()=>""});
+vm.runInContext(source.replace("return {render,bind,forget,clear};","return {render,bind,forget,clear,fresh,rules,advance,setValue,caps,vaultCode,verifyFinal};")+";globalThis.forge=passwordForge;",ctx);
+const f=ctx.forge;
+for(let i=0;i<100;i++){
+  const s=f.fresh();
+  const edit=v=>{f.setValue(s,v);return f.advance(s);};
+  const add=v=>edit(s.value+"-"+v);
+  const check=n=>assert.ok(f.rules(s)[n-1].test,"Level "+n);
+  assert.equal(f.advance(s).length,30);assert.equal(s.unlocked,1);
+  edit("abcdef");assert.equal(s.unlocked,2);
+  edit("Abcdef");assert.equal(s.unlocked,3);
+  edit("Abcdef1");assert.equal(s.unlocked,4);
+  edit("Abcdef1!");assert.equal(s.unlocked,5);
+  edit("abcdef1!");assert.equal(s.unlocked,5);assert.equal(f.rules(s)[1].test,false);
+  add("pizza");assert.equal(s.unlocked,5);assert.equal(f.rules(s)[4].test,true);
+  edit("Abcdef1!pizza");assert.ok(s.unlocked>=6);
+  add(s.maths.answer);check(6);add(s.backward);check(7);add("mars");check(8);add("zebra");check(9);
+  add(s.riddle[1]);check(10);add("radar");check(11);add(s.funny[1]);check(12);
+  assert.equal(s.unlocked,13);assert.ok(s.value.includes("👽"));assert.equal(f.rules(s)[12].test,false);
+  edit(s.value.replaceAll("👽",""));check(13);
+  assert.equal(s.unlocked,14);s.hero="Captain Comet";add(s.hero);check(14);add("banana");check(15);
+  add(s.blocks.reduce((a,b)=>a+b,0));check(16);add(s.country);check(17);add(s.emojiWord);check(18);add("water");check(19);
+  assert.equal(s.unlocked,20);add("rpswin");assert.equal(f.rules(s)[19].test,false);s.rpsWon=true;f.advance(s);check(20);
+  add(s.robot[2]);check(21);s.found=true;add("duck");check(22);
+  assert.equal(s.unlocked,23);s.painted=new Set(f.caps(s));f.advance(s);check(23);
+  add("Z");assert.equal(f.rules(s)[22].test,false);s.painted=new Set(f.caps(s));f.advance(s);check(23);
+  add(s.logic[1]);check(24);assert.equal(s.unlocked,25);s.caught=true;add(s.catchCode);check(25);
+  add("rhythm");check(26);s.soundSolved=true;add(s.sound);check(27);add(f.vaultCode(s));check(28);
+  assert.equal(s.unlocked,29);assert.ok(s.value.includes("⟦ERR⟧"));
+  edit(s.value.replace("⟦ERR⟧","restored"));check(29);assert.equal(s.unlocked,30);
+  add(s.finalCode);assert.equal(s.done,false);assert.equal(f.verifyFinal(s,100),false);s.deadline=500;assert.equal(f.verifyFinal(s,500),false);assert.equal(f.verifyFinal(s,100),true);f.advance(s);assert.equal(s.done,true);
+  assert.equal(f.rules(s).filter(r=>r.test).length,30);
+}
+console.log("100 randomized full 30-level engine runs passed, including broken earlier rules, colour changes, event gates and final verification.");

@@ -1,0 +1,601 @@
+/* The same wallpaper, pointer and accent are used in previews and on the PC. */
+.rpWall,
+.psDesk,
+.psPreview {
+  background: var(--practiceWallpaper) center/cover;
+}
+.rpWall {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+:is(#desktop, .rpWall, .psDesk, .psPreview)[data-wall="sky"] {
+  background: linear-gradient(
+    150deg,
+    #0d185b 10%,
+    #1545ab 30%,
+    #28c8ab 50%,
+    #82f2c7 53%,
+    #2870af 57%,
+    #382491
+  );
+}
+:is(#desktop, .rpWall, .psDesk, .psPreview)[data-wall="space"],
+:is(#desktop, .rpWall, .psDesk, .psPreview)[data-wall="galaxy"],
+:is(#desktop, .rpWall, .psDesk, .psPreview)[data-wall="orbitSky"] {
+  --stars:
+    radial-gradient(white 1px, transparent 1.4px) 0 0/67px 59px,
+    radial-gradient(#fff9 1px, transparent 1.5px) 15px 21px/39px 46px;
+  background:
+    var(--stars),
+    radial-gradient(ellipse at 75% 100%, #c62692, #572497 35%, #181144 75%);
+}
+:is(#desktop, .rpWall, .psDesk, .psPreview)[data-wall="galaxy"] {
+  background:
+    var(--stars), radial-gradient(ellipse at 70% 20%, #bb67fb, transparent 48%),
+    radial-gradient(ellipse at 30% 80%, #03a1bb, transparent 46%), #17104c;
+  animation: galaxyDrift 25s linear infinite;
+}
+@keyframes galaxyDrift {
+  to {
+    background-position:
+      134px 118px,
+      54px 67px,
+      0 0,
+      0 0,
+      0 0;
+  }
+}
+:is(#desktop, .rpWall, .psDesk, .psPreview)[data-wall="orbitSky"] {
+  background:
+    url("assets/mascots/orbit.png") 78% 31% / min(47%, 52vh) auto no-repeat,
+    var(--stars),
+    radial-gradient(ellipse at 23% 115%, #281a61 28%, transparent 28.2%),
+    radial-gradient(ellipse at 85% 124%, #5340aa 35%, transparent 35.2%),
+    linear-gradient(145deg, #211653, #5f47cd 65%, #ac94ff);
+}
+:is(#desktop, .rpWall, .psDesk, .psPreview)[data-wall="dawn"] {
+  background:
+    radial-gradient(circle at 70% 45%, #ffea9b 12%, transparent 12.4%),
+    linear-gradient(#8560de, #ff8e89 50%, #ffbf93 59%, #734aad 60%, #21195a);
+}
+:is(#desktop, .rpWall, .psDesk, .psPreview)[data-wall="code"] {
+  background:
+    repeating-linear-gradient(90deg, #0d0a2fb0 0 4px, transparent 4px 12px),
+    repeating-linear-gradient(12deg, transparent 0 25px, #151737 26px 40px),
+    repeating-linear-gradient(
+      80deg,
+      #211750 0 18px,
+      #7641e0 18px 22px,
+      #201452 25px 35px,
+      #27d0c7 44px 45px
+    );
+}
+:is(#desktop, .rpWall, .psDesk, .psPreview)[data-wall="reef"] {
+  background:
+    url("assets/mascots/inky.png") 68% 33% / min(41%, 54vh) auto no-repeat,
+    radial-gradient(
+        circle at 50% 50%,
+        transparent 5px,
+        #e1ffff77 6px,
+        transparent 7px
+      )
+      12px 4px / 83px 113px,
+    radial-gradient(
+      ellipse at 30% -10%,
+      #b3ffff,
+      #0aabcb 40%,
+      #0756ac 73%,
+      #191354
+    );
+}
+:is(#desktop, .rpWall, .psDesk, .psPreview)[data-wall="city"] {
+  background:
+    linear-gradient(
+        90deg,
+        transparent 15%,
+        #21194d 15% 19%,
+        transparent 19% 70%,
+        #49186a 70% 74%,
+        transparent 74%
+      )
+      0 100%/28% 45% repeat-x,
+    repeating-linear-gradient(
+        90deg,
+        #38205f 0 4%,
+        #bb46fc 4.2%,
+        #291756 4.3% 7%
+      )
+      0 100%/100% 31% no-repeat,
+    radial-gradient(circle at 55% 42%, #ffde67 14%, transparent 14.4%),
+    linear-gradient(#221452, #be3bd4 36%, #fa7b86 61%, #321544);
+}
+:is(#desktop, .rpWall, .psDesk, .psPreview)[data-wall="peaks"] {
+  background:
+    linear-gradient(150deg, transparent 54%, #205969 54.2% 65%, #173f55 65.1%),
+    linear-gradient(31deg, #388390 41%, transparent 41.1%),
+    linear-gradient(141deg, transparent 48%, #83b8c6 48.1%),
+    radial-gradient(circle at 39% 32%, #fff3b4 9%, transparent 9.2%),
+    linear-gradient(#5c94c1, #ffded0 55%);
+}
+#desktop.rpCursor,
+#desktop.rpCursor :not(input, textarea, [contenteditable="true"]),
+.psDesk.rpCursor,
+.psDesk.rpCursor * {
+  cursor: var(--rp-pointer);
+}
+#desktop #tasks .running:not(.minimised):after,
+#desktop nav button.active:before {
+  background: var(--pc-accent);
+}
+#desktop nav button.active {
+  background: color-mix(in srgb, var(--pc-accent) 10%, #fff);
+}
+.psShell {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100dvh;
+  min-height: 480px;
+}
+.psCoach {
+  background: white;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 3%;
+  box-shadow: 0 1px 6px #0001;
+  z-index: 1;
+}
+.psCoach > .pal {
+  width: 60px;
+}
+.psCoach > div {
+  flex: 1;
+}
+.psCoach b {
+  font: var(--card-title);
+}
+.psMessage {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.psWarn {
+  color: var(--error);
+}
+.psCoach button {
+  color: var(--hover);
+  background: var(--lavender);
+}
+.psDesk {
+  font:
+    14px "Segoe UI",
+    Arial,
+    sans-serif;
+  color: #1b1b1b;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  container-type: inline-size;
+}
+.psDesk:focus-visible {
+  outline-offset: -4px;
+}
+.psIcons {
+  position: absolute;
+  color: white;
+  text-shadow:
+    0 1px 4px #000,
+    0 1px 2px #000b;
+  top: 0;
+  left: 4px;
+  text-align: center;
+  width: 78px;
+  font-size: 12px;
+}
+.psIcons img {
+  width: 38px;
+  display: block;
+  margin: 17px auto 4px;
+}
+.psTask {
+  position: absolute;
+  inset: auto 0 0;
+  height: 45px;
+  background: #f1f6ffed;
+  backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+.psTask img,
+.psStart {
+  width: 25px;
+  height: 25px;
+  margin: 0;
+}
+.psStart {
+  display: block;
+  background: linear-gradient(130deg, #09b2ff, #045bc4);
+  clip-path: polygon(
+    0 0,
+    47% 0,
+    47% 47%,
+    0 47%,
+    0 0,
+    53% 0,
+    100% 0,
+    100% 47%,
+    53% 47%,
+    53% 0,
+    0 0,
+    0 53%,
+    47% 53%,
+    47% 100%,
+    0 100%,
+    0 53%,
+    53% 53%,
+    100% 53%,
+    100% 100%,
+    53% 100%,
+    53% 53%,
+    0 53%
+  );
+}
+.psTray {
+  position: absolute;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+@container (max-width:520px) {
+  .psTray {
+    display: none;
+  }
+}
+.psDesk .rpExplorer {
+  position: absolute;
+  left: 52%;
+  top: 43%;
+  transform: translate(-50%, -50%);
+  width: min(52%, 240px);
+  display: grid;
+  padding: 0 6px 16px;
+  gap: 4px;
+  box-shadow: 0 7px 25px #1114;
+}
+.psDesk[data-mode="light"] .rpExplorer {
+  background: #fafafa;
+  color: #161616;
+}
+.psDesk .rpExplorer > div {
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.psDesk .rpExplorer > div:nth-child(2) {
+  box-shadow: inset 3px 0 var(--pc-accent);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--pc-accent) 12%, transparent);
+}
+.psDesk .rpExplorer img {
+  width: 20px;
+}
+.psContext,
+.psWindow {
+  position: absolute;
+  border: 1px solid #0002;
+  border-radius: 10px;
+  box-shadow: 0 7px 34px #1113;
+  background: #fafafaf7;
+  backdrop-filter: blur(15px);
+}
+.psContext {
+  width: min(250px, 95%);
+  padding: 5px;
+}
+#rewardStore .psDesk button {
+  font:
+    14px "Segoe UI",
+    Arial;
+  border-radius: 5px;
+  min-height: 34px;
+  padding: 7px 10px;
+  text-align: left;
+  gap: 10px;
+  justify-content: flex-start;
+  cursor: default;
+}
+#rewardStore .psDesk button:hover {
+  background: #0001;
+}
+#rewardStore .psContext button {
+  width: 100%;
+}
+.psContext hr {
+  border: 0;
+  border-top: 1px solid #0002;
+  margin: 4px 0;
+}
+.psWindow {
+  width: min(92%, 960px);
+  height: min(90% - 45px, 670px);
+  top: calc(50% - 22px);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  background: linear-gradient(130deg, #e9f2ffeb, #f7f6fafa 58%, #f6f2f9);
+  display: grid;
+  grid-template-rows: 38px minmax(0, 1fr);
+}
+.psBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  padding-left: 5px;
+}
+#rewardStore .psBar .psX {
+  margin-left: auto;
+  padding-inline: 16px;
+}
+#rewardStore .psBar .psX:hover {
+  background: #c42b1c;
+  color: white;
+}
+.psColumns {
+  display: grid;
+  grid-template-columns: clamp(200px, 23%, 245px) minmax(0, 1fr);
+  min-height: 0;
+}
+.psSide {
+  padding: 9px;
+  overflow: auto;
+}
+.psSide > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 8px 22px;
+  font-weight: 600;
+}
+.psSide img {
+  margin: 0;
+  width: 42px;
+  background: white;
+  border-radius: 50%;
+}
+#rewardStore .psSide button {
+  width: 100%;
+  margin: 2px 0;
+  padding-block: 10px;
+}
+.psSelected {
+  background: #0001;
+  box-shadow: inset 3px 0 #0067c0;
+}
+.psSide button svg,
+.psSetting > button > svg:first-child {
+  color: #116abc;
+}
+.psPanel {
+  overflow: auto;
+  padding: 12px 24px 0 12px;
+  scroll-padding-bottom: 70px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.psPanel > * {
+  flex: none;
+}
+#rewardStore .psPanel h2,
+#rewardStore .psPanel h2 button {
+  font:
+    600 clamp(19px, 2.2vw, 28px)/1.2 "Segoe UI",
+    Arial;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+}
+#rewardStore .psPanel h2 button {
+  color: #606060;
+}
+.psMonitor {
+  width: 205px;
+  max-width: 55%;
+  background: #242424;
+  padding: 5px;
+  border-radius: 7px;
+  box-shadow: 0 4px 5px #0002;
+  margin: 8px 0 12px;
+}
+.psPreview {
+  aspect-ratio: 16/9;
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+}
+.psMini {
+  background: #f9faff;
+  padding: 14px 9px;
+  border-radius: 4px;
+  font-size: 11px;
+  border-left: 4px solid var(--pc-accent);
+}
+.psPreview[data-mode="dark"] .psMini {
+  color: white;
+  background: #272727;
+}
+.psSetting {
+  background: #fffb;
+  border-radius: 5px;
+  border: 1px solid #0001;
+}
+#rewardStore .psSetting > button,
+.psPictures > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 15px 18px;
+}
+.psSetting button span,
+.psPictures > div:first-child b {
+  flex: 1;
+}
+.psPictures > div:first-child b {
+  text-align: right;
+  font-weight: 400;
+}
+.psPictures strong {
+  display: block;
+  padding: 9px 16px;
+}
+.psSetting small {
+  display: block;
+  color: #585858;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.psChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 8px 14px 15px;
+  border-top: 1px solid #0001;
+}
+#rewardStore .psChoices button {
+  background: white;
+  border: 1px solid #0002;
+  padding: 5px 9px;
+}
+#rewardStore .psChoices .psPicked {
+  outline: 2px solid #0067c0;
+  background: #e8f3ff;
+}
+#rewardStore .psPictures .psChoices button {
+  display: grid;
+  width: 115px;
+  font-size: 12px;
+  padding: 5px;
+  gap: 3px;
+}
+.psPictures .rpWall {
+  width: 102px;
+  aspect-ratio: 16/9;
+  border-radius: 4px;
+}
+.psChoices .psChip {
+  height: 24px;
+  width: 24px;
+  border-radius: 4px;
+}
+.psCommit {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  background: #f6f5f9;
+  padding: 12px 2px;
+  margin-top: auto;
+}
+#rewardStore .psCommit button {
+  background: white;
+  min-width: 90px;
+  justify-content: center;
+  border: 1px solid #0002;
+}
+#rewardStore .psCommit .psSave {
+  background: #0067c0;
+  color: white;
+}
+#rewardStore .psCommit .psSave:hover {
+  background: #07549b;
+}
+@media (max-width: 700px) {
+  .psCoach {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .psCoach .pal {
+    width: 40px;
+  }
+  .psCoach > div {
+    min-width: 78%;
+  }
+  .psColumns {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .psSide {
+    display: flex;
+    padding: 0 7px;
+  }
+  .psSide > div {
+    display: none;
+  }
+  #rewardStore .psSide button {
+    font-size: 12px;
+    gap: 4px;
+    padding: 5px;
+  }
+  .psMonitor {
+    width: 135px;
+  }
+  .psWindow {
+    width: 97%;
+    height: calc(98% - 45px);
+  }
+  .psPanel {
+    padding: 5px 10px 0;
+  }
+  #rewardStore .psPanel h2 button {
+    font-size: 16px;
+  }
+}
+
+.psAlt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.psChip {
+  border: 1px solid #0003;
+}
+.psPreview > span:not(.psMini) svg {
+  fill: currentColor;
+  stroke: #28284c;
+  stroke-width: 1;
+  filter: drop-shadow(0 1px 3px white);
+}
+.rsPointer {
+  position: absolute;
+  right: 12px;
+  bottom: 50px;
+  pointer-events: none;
+}
+.rsPointer > svg {
+  width: 74px;
+}
+.psDesk[data-mode="dark"] .psTask,
+body[data-gear~="night"] #taskbar {
+  background: #26262aea;
+  color: #fff;
+}
+body[data-gear~="night"] #tasks .running {
+  background: #ffffff1a;
+}
+body[data-gear~="night"] #desktop #tasks button:hover {
+  background: #ffffff25;
+}

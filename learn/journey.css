@@ -1,0 +1,688 @@
+/* Academy header, task feedback, simulator layout and screen warm-up. */
+body {
+  background: var(--cloud);
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  background: #fff;
+}
+#success {
+  position: absolute;
+  z-index: 8;
+  pointer-events: none;
+  bottom: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--success);
+  border: 2px solid var(--mint);
+  border-radius: var(--card);
+  color: var(--good);
+  font: var(--button);
+  white-space: nowrap;
+}
+#success i {
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 9px;
+  border-radius: 2px;
+}
+#success svg {
+  stroke-width: 3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #cue:not([hidden]),
+  #menu:not([hidden]),
+  #flyout:not([hidden]) {
+    animation: fly 0.18s ease-out;
+  }
+  dialog[open] {
+    animation: bloom 0.26s ease-out;
+  }
+  .playing:not(.watching) #win:not([hidden]),
+  .playing:not(.watching) #office:not([hidden]) {
+    animation: bloom 0.22s ease-out;
+  }
+  .playing:not(.watching) .sheet {
+    animation: fly 0.24s ease-out;
+  }
+  .playing:not(.watching) .files {
+    animation: fade 0.15s ease-in;
+  }
+  .playing:not(.watching) #hero > :is(img,.pal) {
+    animation: arrive var(--page);
+  }
+}
+@keyframes fly {
+  from {
+    opacity: 0;
+    translate: 0 7px;
+  }
+}
+@keyframes bloom {
+  from {
+    opacity: 0.3;
+    scale: 0.965;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0.6;
+  }
+}
+@media (max-width: 420px) {
+  header {
+    padding: 0 3px;
+  }
+  header button {
+    padding: 4px;
+  }
+  header #locker {
+    display: none;
+  }
+  header #wallet {
+    font-size: 11px;
+  }
+  header .logo {
+    width: 28px;
+    height: 28px;
+  }
+}
+/* Desktop surfaces */
+aside {
+  background: white;
+}
+#desktop {
+  container-type: inline-size;
+}
+#icons {
+  height: calc(100% - 75px);
+  flex-wrap: wrap;
+}
+#icons button {
+  width: 83px;
+  overflow-wrap: anywhere;
+}
+#icons button > svg {
+  height: 40px;
+  width: 40px;
+  background: white;
+  border-radius: 5px;
+}
+#desktop #tasks .minimised:after {
+  width: 7px;
+  background: #707984;
+}
+#desktop #tasks .minimised {
+  background: transparent;
+}
+#tasks .minimised {
+  position: relative;
+}
+#tasks .minimised:after {
+  content: "";
+  height: 3px;
+  position: absolute;
+  bottom: -1px;
+  border-radius: 2px;
+}
+#tray {
+  padding: 5px 9px;
+  border-radius: 6px;
+}
+#tray:hover {
+  background: #fff9;
+}
+#win {
+  resize: both;
+  max-width: 100%;
+  max-height: calc(100% - 50px);
+  min-width: min(100%, 445px);
+}
+#win.max {
+  resize: none;
+  width: 100% !important;
+  height: calc(100% - 50px) !important;
+  inset: 0 !important;
+  border-radius: 0;
+}
+#win {
+  container-type: inline-size;
+}
+#menu {
+  z-index: 5;
+}
+#flyout {
+  position: absolute;
+  z-index: 6;
+  bottom: 60px;
+  background: #f6fafff7;
+  border: 1px solid #fff9;
+  box-shadow: 0 13px 46px #0916474a;
+  backdrop-filter: blur(30px);
+  border-radius: 12px;
+  max-height: calc(100% - 70px);
+  overflow: auto;
+}
+#flyout.startPanel {
+  width: min(545px, 96%);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 22px 26px 0;
+}
+#flyout .searchBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 24px;
+  padding: 9px 12px;
+  background: white;
+  border: 1px solid #ccc;
+}
+#flyout input {
+  background: transparent;
+  border: none;
+  flex: 1;
+  min-width: 0;
+}
+.matches b {
+  display: block;
+  margin: 18px 8px 9px;
+}
+.pinned,
+.recent {
+  display: grid;
+  gap: 4px;
+}
+.pinned {
+  grid-template-columns: repeat(5, 1fr);
+}
+.pinned button {
+  flex-direction: column;
+  text-align: center;
+  font-size: 12px;
+}
+.pinned img {
+  width: 33px;
+}
+.recent {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#desktop .recent button {
+  justify-content: start;
+  font-size: 13px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.recent img {
+  width: 24px;
+}
+.account {
+  background: #e6edf8;
+  display: flex;
+  padding: 16px 38px;
+  margin: 16px -26px 0;
+}
+#flyout.quick {
+  padding: 20px 24px;
+  width: min(324px, 94%);
+  right: 3%;
+}
+.quick .rowflex {
+  margin: 16px 0;
+  gap: 10px;
+}
+.quick label {
+  font:
+    13px "Segoe UI",
+    Arial;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.prop {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 0;
+  border-block: 1px solid #e5e8f0;
+}
+.prop img {
+  width: 32px;
+  margin: 0;
+}
+dialog dl {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 10px;
+}
+dialog dd {
+  margin: 0;
+}
+dialog textarea {
+  width: 100%;
+  min-height: 180px;
+  font: 15px/1.5 monospace;
+  padding: 12px;
+}
+dialog h2,
+.prop,
+dialog dd {
+  overflow-wrap: anywhere;
+}
+#desktop .tip button,
+.inLab .tip button {
+  margin-top: 10px;
+  background: #6341dd;
+  color: white;
+  padding: 9px 13px;
+}
+.caption {
+  touch-action: none;
+}
+dialog .choice img {
+  width: 22px;
+  margin: 0;
+}
+#desktop .sheet label {
+  font-size: 15px;
+}
+#desktop .sheet:has(#confirmReceipt) label {
+  color: #007557;
+}
+#desktop .sheet:has(#handIn) label {
+  color: #935700;
+}
+@container (max-width:650px) {
+  #win .line {
+    min-width: 0;
+    grid-template-columns: 63% 37%;
+  }
+  #win .line > div:nth-child(n + 3) {
+    display: none;
+  }
+  #win .line > div:nth-child(2) {
+    display: block;
+  }
+  #win .grid .line > div:nth-child(2) {
+    display: none;
+  }
+  #win .toolbar {
+    overflow: auto;
+    gap: 3px;
+  }
+  #win .toolbar i {
+    margin: 0 3px;
+  }
+  #win .address {
+    gap: 2px;
+    padding: 4px;
+  }
+  #win .search {
+    width: 24%;
+  }
+  #desktop nav button[data-id] {
+    padding-left: 14px;
+    gap: 4px;
+  }
+  #win nav {
+    min-width: 125px;
+  }
+}
+@container (max-width:480px) {
+  #win .line {
+    grid-template-columns: 100%;
+  }
+  #win .line > div:nth-child(2) {
+    display: none;
+  }
+  #win .search {
+    display: flex;
+    width: 34%;
+  }
+  #win .address button[title="Refresh"],
+  #win .address button[title="Forward"] {
+    display: none;
+  }
+  #win .crumb {
+    min-width: 0;
+  }
+  .pinned {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .recent {
+    grid-template-columns: 1fr;
+  }
+  .sheet {
+    width: 96%;
+  }
+}
+@media (min-width: 821px) {
+  .playing header {
+    height: 54px;
+  }
+  .playing main {
+    height: calc(100dvh - 54px);
+    min-height: 555px;
+  }
+  .playing:not(.watching, .inLab, .details) main {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(460px, 1fr) auto;
+    min-height: 620px;
+  }
+  .playing:not(.watching, .inLab, .details) aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 251px;
+    align-items: center;
+    gap: 4px 20px;
+    padding: 15px 3%;
+    min-height: 126px;
+    border-top:1px solid var(--border);
+    max-height: 185px;
+  }
+  .playing:not(.watching, .inLab, .details) #lesson {
+    display: grid;
+    grid-template-columns: clamp(165px, 18vw, 250px) 1fr;
+    grid-template-rows: auto auto auto;
+    align-items: center;
+    column-gap: 2.5vw;
+    row-gap: 3px;
+  }
+  .playing:not(.watching, .inLab, .details) #lesson #hero {
+    grid-area: 1/1/3/2;
+  }
+  .playing:not(.watching, .inLab, .details) #hero > :is(img,.pal) {
+    width: clamp(50px, 6vw, 78px);
+  }
+  .playing:not(.watching, .inLab, .details) #hero h1 {
+    font-size: clamp(15px, 1.4vw, 19px);
+    letter-spacing: -0.5px;
+    margin-top: 4px;
+  }
+  .playing:not(.watching, .inLab, .details) #lesson .between {
+    grid-area: 3/1;
+    margin: 0;
+    font-size: 12px;
+  }
+  .playing:not(.watching, .inLab, .details) #lesson #progress {
+    grid-area: 4/1;
+    margin: 0;
+  }
+  .playing:not(.watching, .inLab, .details) #lesson > h2 {
+    grid-area: 1/2;
+    font-size: 19px;
+    margin: 0;
+  }
+  .playing:not(.watching, .inLab, .details) #lesson > p {
+    grid-area: 2/2;
+    font-size: 15px;
+    margin: 0;
+  }
+  .playing:not(.watching, .inLab, .details) #lesson .tip {
+    display: none;
+  }
+  .playing:not(.watching, .inLab, .details) #feedback {
+    grid-column: 1;
+    margin: 0 0 0 calc(clamp(165px, 18vw, 250px) + 2.5vw);
+    font-size: 13px;
+  }
+  .playing:not(.watching, .inLab, .details) footer {
+    margin: auto;
+    grid-area: 1/2/3/3;
+    gap: 6px;
+  }
+  .playing:not(.watching, .inLab, .details) footer button {
+    font-size: 13px;
+  }
+  .playing:not(.watching, .inLab, .details) footer .reset {
+    font-size: 12px;
+    height: 30px;
+  }
+  .playing:not(.watching, .inLab, .details) #win:not(.max) {
+    width: 78%;
+    left: 12%;
+    height: 82%;
+    top: 4%;
+  }
+}
+body:not(.playing) #expandCoach,
+.inLab #expandCoach {
+  display: none;
+}
+@media (max-width: 820px) {
+  #expandCoach {
+    display: none;
+  }
+  #desktop {
+    height: 60dvh;
+    min-height: 475px;
+  }
+  aside {
+    padding: 12px 18px;
+  }
+  .playing:not(.watching) #lesson {
+    display: flex;
+    flex-direction: column;
+  }
+  .playing:not(.watching) #lesson h2 {
+    order: -3;
+    margin: 0 0 4px;
+    font-size: 18px;
+  }
+  .playing:not(.watching) #lesson > p {
+    order: -2;
+    font-size: 14px;
+    margin: 0 0 12px;
+  }
+  .playing:not(.watching) #lesson .between {
+    order: -1;
+    margin: 0;
+    font-size: 12px;
+  }
+  .playing:not(.watching) #lesson #progress {
+    margin: 8px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Keep hit targets stable while the demo gives control back. */
+.playing:not(.watching) #win:not([hidden]),
+.playing:not(.watching) #office:not([hidden]) {
+  animation: none;
+}
+.searchBox input:focus {
+  outline: none;
+}
+.searchBox:focus-within {
+  box-shadow: 0 0 0 2px #1876c4;
+}
+.files {
+  overflow-anchor: none;
+  scroll-behavior: auto;
+}
+@media (min-width: 821px) and (max-height: 820px) {
+  .playing:not(.watching, .inLab, .details) #win:not(.max) {
+    top: 2.5%;
+    height: calc(97% - 59px);
+  }
+  .line {
+    height: 27px;
+  }
+  .caption,
+  .address,
+  .toolbar {
+    min-height: 38px;
+    height: 40px;
+  }
+  .status {
+    min-height: 24px;
+    height: 24px;
+  }
+}
+.windowMotion {
+  pointer-events: none;
+  position: absolute;
+  z-index: 4;
+  border-radius: 10px;
+  background: #d6eaffb5;
+  border: 2px solid #e3f4ff;
+  box-shadow: 0 6px 20px #09357826;
+}
+#desktop .glow:where(:not(#tray)) {
+  position: relative;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glow {
+    animation: promptGlow 1s ease-in-out 2;
+  }
+  .playing #tasks button:active img {
+    scale: 0.84;
+  }
+  .playing #tasks img {
+    transition: scale 0.18s;
+  }
+  .playing .right,
+  .playing .retry {
+    animation: bloom 0.3s;
+  }
+  .playing:not(.watching) #progress .on {
+    animation: growBar var(--fill);
+  }
+}
+@keyframes promptGlow {
+  50% {
+    outline-color: #ac95ff;
+    box-shadow: inset 0 0 10px #986aff6b;
+  }
+}
+@keyframes growBar {
+  from {
+    scale: 0.8 0.65;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+/* The real full screen control remains clickable throughout the warm-up. */
+body:has(#screenLesson) header button:not(#screenToggle, #sound, #wallet) {
+  display: none;
+}
+#screenExampleButton { padding: 5px; margin: -5px; }
+#screenExampleButton:hover { background: #e5e0ff; }
+body:has(#screenLesson) #screenToggle,
+:fullscreen #screenToggle {
+  display: inline-flex;
+}
+body:has(#screenLesson:not([data-stage="3"])) #screenToggle {
+  color: white;
+  background: var(--purple);
+  outline: 4px solid #d5ccff;
+  outline-offset: 2px;
+  margin-inline: 8px;
+
+}
+body:has(#screenLesson[data-model="true"]) #screenToggle {
+  display: none;
+}
+#screenLesson {
+  min-height: calc(100dvh - 68px);
+  display: grid;
+  place-items: center;
+  padding: 24px 14px;
+  background: radial-gradient(#dddafa 1.2px, transparent 1.2px) center / 22px 22px,
+    var(--cloud);
+}
+.screenCard {
+  width: min(530px, 100%);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: white;
+  padding: clamp(18px, 3vw, 32px);
+
+  text-align: center;
+}
+.screenCard .between > b { font-size: 12px; color: var(--purple); letter-spacing: 1.4px; }
+.screenCard ol, .screenCard li, .screenCard li span, .screenTalk, .screenWindow > div {
+  display: flex;
+  align-items: center;
+}
+.screenCard ol {
+  padding: 0;
+  margin: 20px 0;
+  justify-content: space-between;
+  gap: 6px;
+}
+.screenCard li {
+  flex: 1;
+  justify-content: center;
+  gap: 6px;
+  background: var(--cloud);
+  padding: 9px 4px;
+  color: var(--muted);
+  font-weight: 650;
+  font-size: 13px;
+  border-radius: 10px;
+}
+.screenCard li span {
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  justify-content: center;
+  background: #fff;
+}
+.screenCard li[aria-current] { background: var(--lavender); color: var(--hover); box-shadow: inset 0 0 0 2px var(--purple); }
+.screenCard li.finished { background: var(--success); color: var(--good); }
+.screenTalk { gap: 18px; text-align: left; }
+.screenTalk .byte { width: 20%; }
+.screenTalk h1 { margin: 0 0 8px; font-size: clamp(21px, 3vw, 27px); letter-spacing: -.8px; }
+.screenTalk p, .screenCard .modelNote { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.screenCard .modelNote { margin-top: 10px; font-size: 13px; color: var(--hover); font-weight: 600; }
+.screenExample {
+  margin: 18px auto 0;
+  max-width: 345px;
+  height: 142px;
+  background: #e5e7f7;
+  border: 2px solid #d6daef;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.screenTabs { display: flex; align-items: center; gap: 8px; padding: 5px 8px 0; font-size: 11px; }
+.screenTabs span { background: white; padding: 4px 17px; border-radius: 7px 7px 0 0; }
+.screenWindow { flex: 1; display: grid; grid-template-rows: auto 1fr; background: var(--purple); }
+.screenWindow > div { justify-content: space-between; background: white; font-size: 12px; padding: 6px 11px; }
+.screenWindow > div svg { color: var(--purple); outline: 2px solid; border-radius: 4px; padding: 3px; }
+.screenWindow > span { display: grid; place-items: center; color: white; }
+.screenExample.expanded .screenTabs { display: none; }
+.screenWindow kbd { padding: 6px 18px; font-size: 22px; color: #31236b; background: white; }
+#screenLesson[data-stage="3"] .screenWindow { background: #008768; }
+#screenStatus { color: #aa401b; margin: 12px 0 0; font-weight: 650; font-size: 14px; }
+#screenLesson[data-stage="3"] #screenStatus { color: #00775a; }
+#screenAction { width: 100%; margin: 14px 0 5px; }
+#useModel, #skipScreen { color: #5b5f7b; font-size: 13px; margin-top: 6px; }
+@media (max-height: 720px) {
+  #screenLesson { padding-block: 10px; }
+  .screenCard { padding-block: 15px; }
+  .screenCard ol { margin-block: 10px; }
+  .screenExample { height: 108px; margin-top: 10px; }
+}
+@media (max-width: 480px) {
+  .screenCard li { flex-direction: column; font-size: 12px; }
+  .screenTalk { gap: 9px; }
+  .screenTalk .byte { width: 48px; }
+  .screenCard .between > b { letter-spacing: .5px; }
+}
