@@ -95,8 +95,8 @@ const catalogue = [
   [
     "Proficiency challenge",
     "Trophy",
-    8,
-    "Turn new survey data into a presentation and send it safely.",
+    15,
+    "Use Excel votes to pitch a Wellbeing Day activity in PowerPoint. Send the current slides safely in Outlook.",
   ],
   [
     "Archive rescue",
@@ -107,8 +107,8 @@ const catalogue = [
   [
     "Data detective",
     "FileSearch",
-    6,
-    "Find and correct an error in a spreadsheet, then present the results.",
+    15,
+    "Check the house sports results in Excel. Fix the cause and explain in PowerPoint whether the winner changed.",
   ],
   [
     "Glitch’s last trick",

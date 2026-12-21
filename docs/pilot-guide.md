@@ -22,7 +22,7 @@ Plan for **six 50-minute lessons**. These times are estimates. Use the remaining
 | 3 | Write and calculate, missions 10–11 | Allow 20 minutes for Word and 15 to start Excel. Pause at a saved checkpoint. |
 | 4 | From data to slides, missions 11–12 | Allow 15 minutes to finish Excel and 25 minutes to use the corrected chart in a three-slide PowerPoint pitch. |
 | 5 | Check and communicate, missions 13–15 | Check sources, choose Outlook sharing permissions and assess suspicious messages. Ask students to justify their choices. |
-| 6 | Solve and demonstrate, missions 16–17 | Troubleshoot a connection and complete the Proficiency challenge. Allow 10 minutes for the independent follow-up, then review reports. |
+| 6 | Solve and demonstrate, missions 16–17 | Troubleshoot a connection. Allow 15 minutes for the Proficiency challenge and 10 for the independent follow-up, then review reports. |
 
 If students need longer, move the follow-up and reflection to the end of the core sequence. Word, Excel and PowerPoint each include nine required skills and six free extensions. Offer extensions separately. The four Mastery Challenges are optional and unlock after Proficiency.
 
@@ -34,9 +34,41 @@ If students need longer, move the follow-up and reflection to the end of the cor
 
 **PowerPoint.** Ask students to present the question, show the current chart and recommend a lunchtime club using its vote count. Have them compare the workbook versions and explain which one they used. A slide keeps a snapshot, so after a change students must refresh or reinsert the chart and check their recommendation. Run the show, fix one issue and save **Club pitch.pptx**.
 
-Returning learners without a saved survey can use the labelled sample. The Proficiency challenge and Data detective have their own practice data.
+Returning learners without a saved survey can use the labelled sample. Earlier completions remain valid. Only unfinished checkpoints from the old versions of missions 17 and 19 restart.
 
 Have students read the instructions and attempt the task. Let them use **Hint** or **Show me** when needed. A learner who used help should retry independently. If they remain stuck, model a similar example, then return control to the learner. Provide normal accessibility adjustments throughout.
+
+## Connected challenges
+
+Both challenges give students one brief and their own set of fictional files. Allow about 15 minutes for each main case, with extra time for retries. The nine checks look at the finished work together. After using help, students tackle a different dataset independently. To try a case yourself, open the separate teacher preview. It starts at mission 17. Choose mission 17 or 19, select a **Case** and choose **Open sample mission**. Refresh to discard the sample.
+
+**17 · Proficiency challenge.** Ask, “Which Wellbeing Day activity would you recommend to the year coordinator, and what evidence supports it?” Students use the latest class counts in Excel and save the workbook in `OneDrive → 2026 → Health → Term 3`. They put the current chart and a recommendation in a two-slide presentation, then send it through simulated Outlook. Ask them to show how the sent file matches the saved slides. No real file, link or email is shared.
+
+**19 · Data detective.** Offer this optional Mastery Challenge after Proficiency. Ask, “Did the right house win?” Have students record the announced winner and points before editing. They compare the official scores, formulas and announcement, identify the cause and check the total across all houses independently. Ask them to show the updated chart and explain the outcome using both figures. A corrected score can leave the same house in front. Mission 19 does not affect the Digital Proficiency certificate.
+
+### Optional practice
+
+Offer one variation at a time when a student is ready. All six variations in each challenge are free.
+
+| Variation | Wellbeing Day | House sports |
+| --- | --- | --- |
+| 1 | Adapt the pitch for the student council. | Find an event missing from a formula. |
+| 2 | Share a view-only link with the recipient. | Remove a double-counted event. |
+| 3 | Name both tied activities, the vote count and a fair next step such as a run-off. | Preserve a genuine high score while correcting the error. |
+| 4 | Incorporate late votes and review the recommendation. | Replace an old chart while keeping the correct workbook data. |
+| 5 | Describe the leading activity and vote count in plain language in slide 1’s speaker notes. | Calculate each house’s percentage of all points with a fixed reference to the grand total. |
+| 6 | Give a one-minute pitch to a partner or the teacher. | Explain why the same house still wins after the correction. |
+
+For the one-minute pitch, listen for the activity, the evidence and a clear request. The student ticks a box to confirm they presented in person. ByteQuest records no audio or video and cannot verify delivery. If you plan to assess the pitch, watch it yourself.
+
+### Review the wording
+
+The automatic checks recognise common phrases and look for names and figures. They may miss valid wording or accept an unclear sentence. Read the response with the student and check the reasoning against the current chart. These examples use fictional figures. Students should use the results in their own files.
+
+- **Recommendation** — “I recommend Yoga because it led with 14 votes.”
+- **Email** — Use a subject such as “Wellbeing Day proposal”. Greet the reader and use at least six words to explain the purpose, such as “Hello, please review my slides for Wellbeing Day.”
+- **Sports announcement** — “Originally Coral led with 34 points. Now Wattle wins with 36 points. The winner changed.”
+- **Same winner** — “Jarrah had 31 points and still won with 36 points.”
 
 ## Observe independent work
 

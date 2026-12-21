@@ -50,6 +50,22 @@ dialog#excelStudio {
 #excelStudio .xq-guide h2 {font:var(--section);letter-spacing:-.5px;outline:none}
 #excelStudio .xq-guide p {font:400 16px/1.55 var(--body)}
 #excelStudio .xq-guide small {font:500 12px/1.45 var(--body);color:var(--muted)}
+#excelStudio .xq-source {overflow-wrap:anywhere;line-height:1.42}
+#excelStudio .xq-source > :first-child {margin-top:0}
+#excelStudio .xq-source > :last-child {margin-bottom:0}
+#excelStudio .xq-source p {font-size:inherit;line-height:inherit;margin:9px 0}
+#excelStudio .xq-source table {
+  width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;
+  border:1px solid #cbded6;border-radius:9px;margin:10px 0;
+  font:500 14px/1.35 var(--body);font-variant-numeric:tabular-nums;color:var(--xl-ink);
+}
+#excelStudio .xq-source caption {text-align:left;font-weight:600;margin-bottom:6px}
+#excelStudio .xq-source :is(th,td) {padding:6px 7px;text-align:right}
+#excelStudio .xq-source :is(th,td):first-child {text-align:left}
+#excelStudio .xq-source thead th {background:#dcefe5;color:#09582f}
+#excelStudio .xq-source tbody tr:nth-child(even) {background:#f0f7f3}
+.bigText #excelStudio .xq-source {font-size:18px}
+.bigText #excelStudio .xq-source table {font-size:16px}
 #excelStudio #xq-storage {color:var(--error);font-weight:650}
 #xq-storage:empty {display:none}
 #xq-milestones {font:var(--meta);color:var(--good)}

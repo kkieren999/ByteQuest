@@ -31,6 +31,9 @@ jobs:
           node tests/ppt-source.cjs
           node tests/ppt-tasks.cjs
           node tests/ppt-art.cjs
+          node tests/challenge-data.cjs
+          node tests/challenge-writing.cjs
+          node tests/challenge-model.cjs
       - name: Check the classroom workflows in Chrome
         run: |
           npm install --ignore-scripts --no-save --no-package-lock playwright@1.56.1
@@ -52,6 +55,8 @@ jobs:
           lessons=$!
           export BQ_SCREENSHOTS="$RUNNER_TEMP/worksheets"
           mkdir -p "$BQ_SCREENSHOTS"
+          (run_suite challenges; unset BQ_SCREENSHOTS; STANDALONE=1 run_suite challenges) &
+          cases=$!
           run_suite ppt-studio
           run_suite excel-grid
           run_suite excel-studio
@@ -63,7 +68,7 @@ jobs:
           STANDALONE=1 run_suite phase1-browser
           run_suite certificates
           run_suite unlocks
-          wait "$journey" "$lessons"
+          wait "$journey" "$lessons" "$cases"
           if compgen -G "$RUNNER_TEMP/failed-*" > /dev/null; then exit 1; fi
       - name: Keep temporary classroom layout samples from fictional test data
         if: always()

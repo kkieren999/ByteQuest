@@ -13,6 +13,8 @@ The sequence contains 17 core missions and four optional Mastery Challenges. The
 - **Microsoft Excel (mission 11).** Compare club requests from two classes. The nine core skills cover worksheet navigation, data entry, formatting, formulas, AutoFill, SUM and AVERAGE, sorting and filtering, charts, and checking and saving a corrected result. Six free extensions cover summary statistics, percentages with a fixed reference, conditional formatting, IF, dropdown lists and chart choice.
 - **Microsoft PowerPoint (mission 12).** Pitch a lunchtime club in three slides. The nine core skills cover purpose and audience, layouts, slide order, concise writing, accessible design, images with alternative text, inserting an Excel chart, explaining the result, and presenting and saving. Six free extensions cover speaker notes, reading order, object alignment, cropping, labelled diagrams and internal links.
 - **Email & sharing.** Learners select the access a recipient needs and practise composing a message with an attachment in a simulation of Outlook on the web. No real email is sent.
+- **Proficiency challenge (mission 17).** Use the Wellbeing Day votes to make a recommendation in PowerPoint. Deliver the current presentation to the year coordinator in simulated Outlook.
+- **Data detective (mission 19, optional).** Compare house scores with a sports announcement. Trace the discrepancy to a score, a formula or an old chart. Explain whether the winner changed.
 - **Create a secure password.** Learn how length, unpredictability and unique passphrases protect accounts. Practise with invented examples.
 - **Windows & multitasking.** Complete 13 required tasks. Once the mission unlocks, open the ByteQuest menu, choose **Skill practice** and expand **Optional windows and tabs** to try five extra tasks without changing progress.
 
@@ -21,10 +23,10 @@ The sequence contains 17 core missions and four optional Mastery Challenges. The
 Build a separate test copy from this directory using the following command.
 
 ```sh
-python3 build.py --preview ../../ByteQuest-Phase-2C-Teacher-Preview.html
+python3 build.py --preview ../../ByteQuest-Phase-2D-Teacher-Preview.html
 ```
 
-Open the generated file in a desktop browser. The teacher preview starts at PowerPoint’s first skill. Choose any of its 15 tasks, or switch to Word or Excel for their task lists. Sample missions use temporary progress that clears on refresh. The student journey uses a separate preview save. Keep the preview and its shortcuts out of the published site.
+Open the generated file in a desktop browser. The teacher preview starts at mission 17. For missions 17 and 19, use **Case** to choose the main brief or any of six optional variations. Choose Word, Excel or PowerPoint to jump to a particular skill. Sample missions use temporary progress that clears on refresh. The student journey uses a separate preview save. Keep the preview and its shortcuts out of the published site.
 
 The following checks use Node without installing packages. The state checks use simulated DOM controls and cover both linked scripts and the standalone build. Passing these tests does not qualify layout or PDF output.
 
@@ -33,19 +35,24 @@ python3 build.py
 node tests/lab-scenarios.cjs
 node tests/marking.cjs
 node tests/password-rules.cjs
-node tests/phase1-state.cjs ../../ByteQuest-Phase-2C-Teacher-Preview.html
+node tests/phase1-state.cjs ../../ByteQuest-Phase-2D-Teacher-Preview.html
 node tests/skill-progress.cjs
 node tests/excel-engine.cjs
 node tests/excel-tasks.cjs
 node tests/ppt-art.cjs
 node tests/ppt-source.cjs
 node tests/ppt-tasks.cjs
+node tests/challenge-data.cjs
+node tests/challenge-writing.cjs
+node tests/challenge-model.cjs
 node tests/password-engine.cjs
 ```
 
 With Playwright and Chromium installed, run `node tests/phase1-browser.cjs` against the local game on port 3000. Use `STANDALONE=1 node tests/phase1-browser.cjs` to exercise the normal offline build. Run `node tests/ppt-studio.cjs` for PowerPoint and `node tests/pathways.cjs` for the full journey.
 
 Before publishing, test missions 11 and 12 in the same browser profile. Insert the current chart, change the winning club in the completed Excel survey and save the workbook. Confirm the slide keeps its earlier figures until you refresh or reinsert the chart. Update the claim, run the show and save the deck. Check that a returning learner with Excel credit and no saved workbook can use the labelled sample. See the [release checklist](../docs/phase-1.md#release-checks) for the wider classroom checks.
+
+Run `node tests/challenges.cjs` and `STANDALONE=1 node tests/challenges.cjs` for the connected challenges. In mission 17, change and save the workbook after preparing the slides. Check that the earlier chart fails, then refresh it, revise the recommendation and save. Confirm that the earlier attachment fails until the student sends the current version. In mission 19, check that a slide-only correction fails when the score sheet and workbook disagree. Try a case where the winning house stays the same.
 
 ## ByteQuest
 
@@ -97,9 +104,15 @@ Choose **ByteQuest menu → Computer Basics** for optional two-minute practice w
 - In mission 11, save and reopen **Club votes.xlsx** in the Excel simulation. Check that a change to an input updates its calculated total, mean and chart. Double-click a cell or press F2 to edit it. This exercise supports a limited set of formulas. The workbook and drafts stay in local browser storage, so use only fictional data.
 - In mission 12, compare the earlier and current workbook versions. Insert the chart from the current **Club votes.xlsx** and check its labels and counts. The slide stores a snapshot. If the source changes, refresh or reinsert the chart and update the recommendation. Present and save **Club pitch.pptx**. Both practice files stay inside the simulation. Learners with earlier credit and no saved survey can use a labelled sample.
 - If the chart cannot be used, reopen the completed survey in Excel. Check that the titled bar or column chart includes all five clubs, labels in A2:A6 and totals in D2:D6. Clear filters and check the counts. This exercise needs a single leader.
-- The Proficiency challenge (17) and Data detective (19) still use their own short exercises with **Challenge Clubs.xlsx** and **Corrected Clubs.xlsx**. Their data stays separate from missions 11 and 12.
-- For the Proficiency challenge students save a workbook, insert its chart into a presentation, check both slides, save the deck and attach it to an Outlook draft. The finding must identify the winner and vote count. Entering a club and its vote count in the sentence builder updates the slide immediately. **From Beginning** starts at slide 1. **From Current Slide** starts at the selected slide. Outlook accepts a short request about the work or a message explaining the attachment. **Build message** lets students assemble a greeting, work type and request. The checks cover structure, recipient, subject and the attached file. They can miss valid wording or accept an awkward message. Read the message with the student to assess the quality of their writing.
-- Mastery lets students choose the order of their archive folders and sorting, correct a survey error and explain the change in the winning club, and check Glitch’s claim against a source. Productivity power user remains a separate optional challenge.
+
+### Connected challenges
+
+Allow about 15 minutes for each main case. Both challenges reuse the Excel and PowerPoint editors with their own files, separate from the club survey. Students work from one brief. Nine checks assess the finished work together. After using help, students complete a different dataset independently. Earlier completion credit stays in place. Only unfinished checkpoints from the older versions of missions 17 and 19 restart.
+
+- **17 · Wellbeing Day.** Use the latest class counts and formulas to calculate votes. Save **Wellbeing.xlsx** in `OneDrive → 2026 → Health → Term 3`. Add the saved chart to slide 1 of **Wellbeing.pptx** and support a recommendation with a vote count on slide 2. In Outlook, send the latest deck to the requested person with the agreed access. No email or link leaves the simulation.
+- **19 · House sports.** Record the original announcement before examining **House scores.xlsx**. Compare individual scores and formulas with the signed sheet. Check the grand total independently. If only the chart is old, keep the valid scores. Save **Results.pptx** with a current chart and a comparison of the two outcomes. This mission is optional for Digital Proficiency.
+
+Each challenge offers six free variations. The [pilot guide](../docs/pilot-guide.md#connected-challenges) includes classroom prompts, writing examples and the teacher’s role in the optional one-minute pitch. Written checks look for evidence and common wording. Review unusual answers with the student.
 
 ## Windows and multitasking
 
@@ -153,7 +166,7 @@ The technique on the lesson card is a suggestion. Use the toolbar, a context men
 
 ## Tests
 
-With the development server running, use `node tests/excel-studio.cjs` to check the Excel simulation. Run `node tests/preview.cjs ../../ByteQuest-Phase-2C-Teacher-Preview.html` to check the isolated teacher copy.
+With the development server running, use `node tests/excel-studio.cjs` to check the Excel simulation. Run `node tests/preview.cjs ../../ByteQuest-Phase-2D-Teacher-Preview.html` to check the isolated teacher copy.
 
 Run `node tests/unlocks.cjs` to check skill order across all three pathways, card reveals, sound, reduced motion and replays. Run `node tests/certificates.cjs` to exercise all three locked and earned certificate levels, live previews, PDF downloads and name privacy. Set `STANDALONE=1` to test the offline copy. Isolated lesson tests use `tests/prerequisites.cjs` to start with the required skills complete.
 

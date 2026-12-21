@@ -53,7 +53,7 @@ const { chromium } = require("playwright"),
           ")",
       );
       await click(`.acModule[data-skill="${i}"]`);
-      if ([4,5,10,11,12].includes(i)) return;
+      if ([4,5,10,11,12,17,19].includes(i)) return;
       await wait("main");
       assert.equal(await p.locator("dialog[open]").count(), 0);
       await p.waitForFunction((i) => activity?.i === i, i);
@@ -89,48 +89,12 @@ const { chromium } = require("playwright"),
       await p.selectOption("#ws-disclose", "1");
       await doIt("safe");
     };
-    const spreadsheet = async (values) => {
-      for (let j = 0; j < 3; j++) await field("B" + (j + 2), String(values[j]));
-      await key("Control+s");
-      await step(1);
-      await doIt("sum");
-      await doIt("apply");
-      await step(2);
-      await click("#selectRange");
-      await doIt("chart");
-      await doIt("keep");
-      await step(3);
-    };
-    const slides = async (text, master = false) => {
-      await field("title", master ? "Student clubs" : "Club survey");
-      await doIt("newSlide");
-      await browse(
-        "#insertFromFile",
-        "docs",
-        await p.evaluate(() => current().book),
-      );
-      await field("finding", text);
-      await doIt("play");
-      await key("ArrowLeft");
-      await key("ArrowRight");
-      await key("Escape");
-      await doIt("saveDeck");
-    };
     const email = async (subject, name) => {
       await click("#outlookNew");
       await field("to", "year7@school.example");
       await field("subject", subject);
-      await field(
-        "body",
-        name.endsWith("pptx")
-          ? "Good evening team, please review the attached presentation for our class."
-          : "Good morning, attached is my report for feedback.",
-      );
-      await browse(
-        "#mailAttach",
-        name.endsWith("pptx") ? "docs" : "cloud",
-        name,
-      );
+      await field("body", "Good morning, attached is my report for feedback.");
+      await browse("#mailAttach", "cloud", name);
       await doIt("send");
     };
     const connect = async () => {
@@ -256,9 +220,7 @@ const { chromium } = require("playwright"),
     await doIt("clear");
     await passed(16);
     await launch(17);
-    await spreadsheet([13, 8, 11]);
-    await slides("Art won with 13 votes");
-    await email("Club results", "Challenge Clubs.pptx");
+    await require("./challenges.cjs").core(p, 17);
     await passed(17);
     await key("Escape");
     await verify(1);
@@ -291,9 +253,7 @@ const { chromium } = require("playwright"),
     await key("Control+v");
     await passed(18);
     await launch(19);
-    assert.equal(await p.inputValue("#ws-B3"), "99");
-    await spreadsheet([7, 9, 16]);
-    await slides("Music led before. Sport won with 16 votes.", true);
+    await require("./challenges.cjs").core(p, 19);
     await passed(19);
     await launch(20);
     await doIt("report");

@@ -28,12 +28,14 @@ const outlookWeb = (() => {
     `<button type="button" id="${id}" title="${title}" aria-label="${title}" ${attrs}>${image ? glyph(image) : ""}${label ? `<span>${label}</span>` : ""}</button>`;
   const badge = (sender, i) => `<span class="owFace owFace${i}">${esc(sender.split(" ").slice(0, 2).map(v => v[0]).join(""))}</span>`;
   const tab = () => `<span class="owEdgeTab">${glyph("Mail")} Mail · Outlook</span>`;
-  function compose(w) {
+  function compose(w, contacts) {
+    const field = (key, label, attrs) =>
+      `<input id="ws-${key}" data-field="${key}" aria-label="${label}" autocomplete="off" value="${esc(w[key] ?? "")}" ${attrs}>`;
     const lines = ["to", "cc", "bcc"].map((key, i) => {
       const label = ["To", "Cc", "Bcc"][i];
       return `<div class="owLine" id="owRow-${key}" ${i && !w[key] ? "hidden" : ""}>
         ${button("owPick-"+key, "", label, "Select "+label+" recipients", 'data-address="'+key+'"')}
-        ${wsField(key, label, "", 'maxlength="64" spellcheck="false"')}
+        ${field(key, label, 'maxlength="64" spellcheck="false"')}
         ${i ? "" : button("owCc", "", "Cc", "Show Cc") + button("owBcc", "", "Bcc", "Show Bcc")}
       </div>`;
     }).join("");
@@ -44,13 +46,13 @@ const outlookWeb = (() => {
         ${button("owClose", "X", "", "Close and keep draft")}
       </div>
       ${lines}
-      ${wsField("subject", "Subject", "", 'maxlength="60" placeholder="Add a subject"')}
+      ${field("subject", "Subject", 'maxlength="60" placeholder="Add a subject"')}
       ${w.attach ? `<button id="removeAttach" title="Remove attachment" aria-label="Remove attachment ${esc(w.attach)}">${glyph("Paperclip")} ${esc(w.attach)} ${glyph("X",14)}</button>` : ""}
       <textarea id="ws-body" data-field="body" aria-label="Message" autocapitalize="sentences" maxlength="460" placeholder="Type your message here">${esc(w.body || "")}</textarea>
       <div class="owComposeNote">Practice only · Use made-up details · Ctrl + Enter to send</div>
       <div class="owMenu owContacts" role="group" aria-label="School directory" hidden>
         <strong>Suggested contacts</strong>
-        ${people.map(([name, address], i) => `<button data-contact="${address}">${badge(name, i)}<span>${name}<small>${address}</small></span></button>`).join("")}
+        ${contacts.map(([name, address], i) => `<button data-contact="${address}">${badge(name, i)}<span>${name}<small>${address}</small></span></button>`).join("")}
       </div>
       <div class="owMenu owDelete" hidden role="group" aria-label="Discard draft">
         <strong>Discard this draft?</strong>
@@ -109,7 +111,7 @@ const outlookWeb = (() => {
             </div>
             ${share ? "" : `<div id="owWriting" hidden>
               ${button("mailAttach","Paperclip","Attach file")}
-              ${button("mailBuild","PenLine","Build message")}
+              ${step.challenge ? "" : button("mailBuild","PenLine","Build message")}
               ${button("saveDraft","Save","Save draft")}
               ${button("owDiscard","Trash2","Discard")}
             </div>`}
@@ -125,7 +127,7 @@ const outlookWeb = (() => {
               <div class="owRows"></div>
             </div>
             ${reading}
-            ${share ? "" : compose(r.work)}
+            ${share ? "" : compose(step.challenge?.work || r.work, step.challenge?.contacts || people)}
           </div>
         </div>
         <div class="owMenu owInfo" hidden>
@@ -140,7 +142,9 @@ const outlookWeb = (() => {
   }
 
   function bind(box, step) {
-    const root = box.querySelector(".owBrowser"), w = r.work;
+    const challenge = step.challenge;
+    const root = box.querySelector(".owBrowser"), w = challenge?.work || r.work;
+    const persist = () => { if (!challenge) { clearCue(); save(); } };
     const one = selector => root.querySelector(selector);
     const many = selector => root.querySelectorAll(selector);
     const on = (id, fn) => { one("#" + id).onclick = fn; };
@@ -149,12 +153,13 @@ const outlookWeb = (() => {
     const who = step.school;
     const sample = [
       [who, step.integrated ? "Send your presentation" : "Share your work",
-        `Please send ${step.filename} to our school team. Check the audience before you share your work.`, "9:42 am"],
-      ["School library", "Book club at lunch", "Bring your favourite book to the library after period 3.", "9:01 am"],
-      ["Year 7 science", "Field notes", "Remember to bring a pencil and a hat to our next field trip.", "8:46 am"],
+        challenge ? "Please send the wellbeing day presentation. Check the audience and sharing instructions in your brief." :
+          `Please send ${step.filename} to our school team. Check the audience before you share your work.`, "9:42 am"],
+      ["School library", challenge ? "Reading at lunch" : "Book club at lunch", "Bring your favourite book to the library after period 3.", "9:01 am"],
+      [challenge ? "Science department" : "Year 7 science", "Field notes", "Remember to bring a pencil and a hat to our next field trip.", "8:46 am"],
       ["Sports office", "House sports news", "Team registrations are open for next week’s athletics carnival.", "8:15 am"],
     ].map(([name, subject, body, time], i) => ({name, subject, body, time, i, unread:i===1||i===2, folder:0, other:i===3}));
-    const draft = () => !!(w.to || w.cc || w.bcc || w.subject || w.body || w.attach);
+    const draft = () => !!(w.to || w.cc || w.bcc || w.subject || w.body || w.attach || w.attachment);
     let folder = 0, other = false, reverse = false, selected = sample[0];
     const composing = () => !!one(".owCompose") && !one(".owCompose").hidden;
     function display() {
@@ -197,12 +202,13 @@ const outlookWeb = (() => {
         <p>${m.draft ? "" : "Hi there,"}</p><p>${esc(m.body)}</p><p>${m.draft ? "" : esc(m.name)}</p>
         ${m.draft ? button("owResume","PenLine","Continue writing") : button("owRespond","reply","Reply")+button("owRespondAll","all","Reply all")}
         ${button("owBack","","Back to list")}` : "";
-      if (m?.draft) on("owResume", () => write());
+      if (m?.sent) challenge.read(one(".owLetter"), m.sent, write);
+      else if (m?.draft) on("owResume", () => write());
       else if (m && step.app === "email") {
         on("owRespond", () => reply(false));
         on("owRespondAll", () => reply(true));
       }
-      for (const b of many("#owCommon button")) b.disabled = !m || !!m.draft;
+      for (const b of many("#owCommon button")) b.disabled = !m || !!m.draft || !!m.sent;
     }
     function tab(name) {
       const editing = name === "Message" || name === "Insert";
@@ -239,8 +245,7 @@ const outlookWeb = (() => {
       w.mailOpen = true;
       tab("Message");
       if (focus) one("#ws-to").focus();
-      clearCue();
-      save();
+      persist();
     }
     function reply(all, forward=false) {
       if (draft()) return write();
@@ -266,8 +271,7 @@ const outlookWeb = (() => {
       splitter.classList.remove("owWriting","owReading");
       tab("Home");
       display();
-      clearCue();
-      save();
+      persist();
     }
     for (const b of many("[data-folder]")) b.onclick = () => openFolder(Number(b.dataset.folder));
     on("owMailIcon", () => openFolder(0));
@@ -301,7 +305,10 @@ const outlookWeb = (() => {
     on("insertTab", () => tab("Insert"));
     on("outlookNew", () => write());
     on("owClose", () => { openFolder(0); one("#outlookNew").focus(); });
-    on("saveDraft", () => { save(); success("Draft saved on your practice PC"); });
+    on("saveDraft", () => {
+      if (challenge) return challenge.saveDraft();
+      save(); success("Draft saved on your practice PC");
+    });
     on("owDiscard", () => {
       directory.hidden = true;
       discard.hidden = false;
@@ -313,6 +320,7 @@ const outlookWeb = (() => {
       delete w.attach;
       delete w.attachId;
       one("#removeAttach")?.remove();
+      if (challenge) challenge.clear();
       openFolder(0);
     });
     const directoryFor = (key, filter="") => {
@@ -361,9 +369,9 @@ const outlookWeb = (() => {
       owHelp: ["Outlook help", "Choose New mail. Use To to find a school contact. Open Insert and Attach file to browse the simulated PC. Send only to the requested recipient."],
       owApps: ["School apps", "Outlook · Mail, Calendar, People, To Do and OneDrive. Only simulated school data appears here."],
       owCalendar: ["Calendar · Today", "9 am   Year 7 assembly\n11 am   Science\n1 pm   Lunch"],
-      owPeople: ["People", people.map(([name,email])=>name+" · "+email).join("\n")],
+      owPeople: ["People", (challenge?.contacts || people).map(([name,email])=>name+" · "+email).join("\n")],
       owTasks: ["To Do", "Check your recipients, subject, purpose and attachment before you send."],
-      owFiles: ["OneDrive", r.files.filter(f => f.p === "cloud" && !f.dir).map(f => f.name).join("\n") || "No files in this folder."],
+      owFiles: ["OneDrive", challenge ? challenge.files : r.files.filter(f => f.p === "cloud" && !f.dir).map(f => f.name).join("\n") || "No files in this folder."],
     };
     for (const [id,[title,text]] of Object.entries(panels)) on(id, () => {
       one(".owInfo strong").textContent = title;
@@ -381,7 +389,194 @@ const outlookWeb = (() => {
       directory.hidden = discard.hidden = info.hidden = true;
     });
     body.addEventListener("input", () => one("#owClose").title = draft() ? "Save and close" : "Close");
+    if (challenge) {
+      // Keep only the latest submitted message. A new draft cannot change
+      // the attachment, access or version captured in this Sent Items copy.
+      const sentIndex = sample.length;
+      const showSent = email => {
+        selected = sample[sentIndex] = { i:sentIndex, name:email.to, subject:email.subject || "(No subject)",
+          body:email.body, folder:2, unread:false, time:"", sent:structuredClone(email) };
+        openFolder(2);
+        if (!draft()) {
+          splitter.classList.remove("owNoReader");
+          one("#owReading").setAttribute("aria-pressed","true");
+          splitter.classList.add("owReading");
+        }
+      };
+      challenge.connect(showSent);
+    }
     if (w.mailOpen || (w.mailOpen == null && draft())) write(false);
   }
   return { shell, tab, bind };
+})();
+
+// The final brief uses the same Outlook inbox, ribbon, contacts and editor
+// as the email lesson. All files and messages belong to this one attempt.
+window.challengeMail = (() => {
+  const contacts = [
+    ["Student council","council@school.example"],
+    ["Year coordinator","coordinator@school.example"],
+    ["Year team","year@school.example"],
+    ["Wellbeing committee","wellbeing@school.example"],
+    ["Library","library@school.example"],
+  ];
+  const access = {
+    attachment:"Attach a copy",
+    view:"Link · Recipients can view",
+    edit:"Link · Recipients can edit",
+    public:"Link · Anyone can view",
+  };
+  const fields = ["to","cc","bcc","subject","body"];
+  const copy = data => ({
+    ...Object.fromEntries(fields.map(k => [k, String(data?.[k] ?? "")])),
+    attachment: data?.attachment ? structuredClone(data.attachment) : null,
+  });
+  function open(ctx) {
+    if (document.querySelector("#challengeMail[open]")) return;
+    const panel = document.createElement("dialog");
+    panel.id = "challengeMail";
+    panel.setAttribute("aria-labelledby","cm-title");
+    const one = selector => panel.querySelector(selector);
+    const work = copy(ctx.draft);
+    const files = ctx.files.map(({name,version}) => ({name,version}));
+    const status = message => { one("#cm-status").textContent = message; };
+    const detail = a => {
+      const current = files.some(f => f.name === a.name && f.version === a.version);
+      const label = a.access === "attachment" ? "Attachment" : access[a.access];
+      return esc(a.name+" · v"+a.version+" · "+label+(current ? "" : " · Out of date"));
+    };
+    function keep() {
+      ctx.onDraft(copy(work));
+      status("Draft saved in this simulation.");
+    }
+    function chip() {
+      one("#removeAttach")?.remove();
+      const a = work.attachment;
+      if (!a) return;
+      one("#ws-body").insertAdjacentHTML("beforebegin",
+        `<button id="removeAttach" title="Remove file or link" aria-label="Remove ${detail(a)}">
+          ${icon(a.access === "attachment" ? "Paperclip" : "Link",15)}
+          <span>${detail(a)}</span>${icon("X",15)}</button>`);
+      one("#removeAttach").onclick = () => {
+        work.attachment = null;
+        chip(); keep(); one("#mailAttach").focus();
+      };
+    }
+    function load(email) {
+      Object.assign(work,copy(email));
+      for (const name of fields) one("#ws-"+name).value = work[name];
+      for (const name of ["cc","bcc"]) one("#owRow-"+name).hidden = !work[name];
+      chip();
+    }
+    function read(letter, email, write) {
+      letter.innerHTML = `<strong>Sent by student@school.example</strong>
+        ${["to","cc","bcc"].map(key => email[key] ? `<div>${key === "to" ? "To" : key.toUpperCase()} · ${esc(email[key])}</div>` : "").join("")}
+        <p>${esc(email.body)}</p>
+        <div class="cm-sent-file">${email.attachment ? detail(email.attachment) : "No file or link"}</div>
+        <button id="cm-revise">${icon("PenLine",15)} Revise and resend</button>
+        <button id="owBack">Back to list</button>`;
+      one("#cm-revise").onclick = () => {
+        if (!fields.some(k => work[k]) && !work.attachment) load(email);
+        else status("Resumed your unsent draft.");
+        write(); keep();
+      };
+    }
+    function connect(showSent) {
+      const picker = one("#cm-picker");
+      one("#mailAttach").onclick = () => {
+        const a = work.attachment;
+        one("#cm-file").value = a?.name || "";
+        one("#cm-access").value = a?.access || "attachment";
+        picker.showModal();
+      };
+      one("#cm-cancel").onclick = () => picker.close();
+      one("#cm-add").onclick = () => {
+        const selected = files.find(file => file.name === one("#cm-file").value);
+        if (!selected) return one("#cm-file").reportValidity();
+        work.attachment = {...selected, access:one("#cm-access").value};
+        chip(); keep(); picker.close(); one("#ws-body").focus();
+      };
+      for (const name of fields) {
+        const el = one("#ws-"+name);
+        el.oninput = () => { work[name] = el.value; keep(); };
+      }
+      one("#owSend").onclick = () => {
+        if (!work.to.trim()) {
+          status("Add a recipient before sending.");
+          return one("#ws-to").focus();
+        }
+        const email = copy(work);
+        ctx.onSend(email);
+        load(null);
+        showSent(email);
+        status("Sent in the simulation. Return to the brief to check your work.");
+        one("#cm-back").focus();
+      };
+      panel.addEventListener("keydown", e => {
+        e.stopPropagation();
+        if (picker.open || one(".owCompose").hidden || !(e.ctrlKey || e.metaKey)) return;
+        if (e.key === "Enter" || e.key.toLowerCase() === "s") {
+          e.preventDefault();
+          if (!e.repeat) one(e.key === "Enter" ? "#owSend" : "#saveDraft").click();
+        }
+      });
+      if (ctx.sent) {
+        showSent(copy(ctx.sent));
+        work.mailOpen = !!work.attachment || fields.some(k => work[k]);
+      }
+      chip();
+    }
+    const step = {
+      app:"email", integrated:true, school:"School office", address:"office@school.example",
+      challenge:{ contacts, work, read, connect, saveDraft:keep,
+        files:files.map(f => f.name+" · v"+f.version).join("\n") || "No files saved for this brief.",
+        clear() { load(null); keep(); status("Draft discarded."); },
+      },
+    };
+    panel.innerHTML = `<div class="cm-top">
+      <img src="assets/mascots/click.png" alt=""><strong>Byte<span>Quest</span></strong>
+      <span id="cm-title">${esc(ctx.title)}</span>
+      <button id="cm-back">${icon("ArrowLeft",16)} Back to brief</button>
+      </div>
+      <div class="cm-work">
+        <section class="cm-guide"><h2>Send your work</h2>
+          <div role="status" id="cm-status"></div>${ctx.brief}
+          <small>Practice only. Use fictional details. No email leaves this device.</small>
+        </section>
+        ${outlookWeb.shell(step)}
+      </div>
+      <dialog id="cm-picker" aria-labelledby="cm-heading">
+        <h3 id="cm-heading">Attach a file or share a link</h3>
+        <label>Saved file
+          <select id="cm-file" required>
+            <option value="">Choose a file</option>
+            ${files.map(f => `<option value="${esc(f.name)}">${esc(f.name)} · v${esc(f.version)}</option>`).join("")}
+          </select>
+        </label>
+        <label>Sharing method
+          <select id="cm-access">
+            ${Object.entries(access).map(([v,label]) => `<option value="${v}">${label}</option>`).join("")}
+          </select>
+        </label>
+        <p>${files.length ? "This message will use the selected version. If you change the file, add it again before sending." :
+          "No saved files yet. Go back to the brief and save your work first."}</p>
+        <div><button id="cm-cancel">Cancel</button><button id="cm-add" ${files.length ? "" : "disabled"}>Insert</button></div>
+      </dialog>`;
+    function close() {
+      if (!panel.open) return;
+      panel.close(); panel.remove(); ctx.onClose();
+    }
+    panel.oncancel = e => {
+      if (e.target !== panel) return;
+      e.preventDefault();
+      close();
+    };
+    one("#cm-back").onclick = close;
+    document.body.append(panel);
+    outlookWeb.bind(panel, step);
+    panel.showModal();
+    const initial = work.mailOpen ? "#ws-to" : ctx.sent ? "#cm-revise" : "#outlookNew";
+    one(initial).focus({preventScroll:true});
+  }
+  return {open};
 })();

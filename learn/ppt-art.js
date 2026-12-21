@@ -194,7 +194,7 @@
     const c=cover ? t.paper : t.ink;
     const mark = group("translate(65 48)",circle(0,0,15,t.hot)+circle(14,0,15,t.gold)+
       path("M7 -13A15 15 0 0 1 7 13A15 15 0 0 1 7 -13",t.ink));
-    return mark + `<g letter-spacing="2">${type(106,54,"LUNCHTIME CLUBS",16,c,true)}</g>`;
+    return mark + `<g letter-spacing="2">${type(106,54,t.brand || "LUNCHTIME CLUBS",16,c,true)}</g>`;
   }
 
   // A modular cover illustration built from arcs, vinyl grooves and pennants.
@@ -229,6 +229,18 @@
 
   function action(slide,t,size) {
     const image=slide.image;
+    // The two-slide briefs need room to explain a change numerically.
+    // Allow the conclusion to fill the slide until a picture is inserted.
+    if(t.brand && !image) {
+      const maxH=slide.link?318:380;
+      const heading=fit(slide.title || "Add a title",856,120,52,true);
+      const body=fit(slide.text,824,maxH-heading.height-40,size);
+      const y=100+(maxH-heading.height-40-body.height)/2;
+      return rect(0,0,960,540,t.paper)+masthead(t,false)+
+        repeat(3,i=>path(`M${772+i*50} 27h52l-28 42h-52z`,[t.gold,t.hot,t.accent][i]))+
+        heading.at(48,y,t.ink)+rect(50,y+heading.height+14,96,7,t.hot,3)+
+        body.at(50,y+heading.height+40,t.accent);
+    }
     const w=image? 9.6*clamp(image.size,20,50,38) : 342;
     const h=image?.crop==="square" ? w : image?.crop==="wide" ? w*9/16 : w*.75;
     const x=917-w,y=(540-h)/2;
@@ -338,7 +350,8 @@
       line(`M${w+1} 474h24m-10 -10l10 10 -10 10`,fg,3);
   }
   function render(slide,deck={}) {
-    const t=Object.hasOwn(themes,deck.theme)?themes[deck.theme]:themes.ocean;
+    const theme=Object.hasOwn(themes,deck.theme)?themes[deck.theme]:themes.ocean;
+    const t=deck.brand?{...theme,brand:deck.brand}:theme;
     const size=clamp(deck.size,14,32,28);
     const draw=slide.layout==="evidence"?evidence:slide.layout==="action"?action:
       slide.layout==="diagram"?diagram:cover;

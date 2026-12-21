@@ -1,0 +1,111 @@
+/* The case file and application switcher share one scroll region so the
+   navigation and help buttons stay available on school laptop screens. */
+dialog#dataChallenge {
+  width:min(98vw,1100px);height:min(97vh,815px);height:min(97dvh,815px);
+  max-height:100dvh;max-width:100vw;border:1px solid #fff8;border-radius:18px;padding:0;
+  background:var(--cloud);color:var(--ink);font:400 15px/1.5 var(--body);overflow:hidden;
+  --dc-colour:#5135c5;--dc-light:#ece7ff;--dc-deep:#372584;
+}
+#dataChallenge[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#dataChallenge.dc-sport {--dc-colour:#084e60;--dc-light:#dcf7f5;--dc-deep:#093949}
+#dataChallenge::backdrop {background:#15152dc9}
+#dataChallenge [hidden] {display:none!important}
+#dataChallenge :is(h2,h3,p) {margin:0}
+#dataChallenge :is(input,select,button) {font-family:inherit}
+#dataChallenge :is(button,select,input):focus-visible {outline:3px solid var(--hover);outline-offset:2px}
+#dataChallenge .dc-bar,#dataChallenge .dc-actions {display:flex;align-items:center;gap:12px;padding:12px 24px;background:#fff}
+#dataChallenge .dc-bar {border-bottom:1px solid var(--border)}
+#dataChallenge .dc-actions {border-top:1px solid var(--border)}
+#dataChallenge .dc-bar strong {display:flex;align-items:center;font:700 23px var(--display);letter-spacing:-1px}
+#dataChallenge .dc-bar img {width:36px;height:36px;margin:0 7px 0 0;object-fit:contain}
+#dataChallenge .dc-bar strong span {color:var(--purple)}
+#dataChallenge .dc-case {margin-left:auto}
+#dataChallenge .dc-case label,#dataChallenge .dc-location label {display:flex;align-items:center;gap:10px;white-space:nowrap}
+#dataChallenge .dc-actions small {color:var(--muted)}
+#dataChallenge .dc-actions button,#dc-exit {background:var(--lavender);color:var(--hover);font-size:14px;padding:10px 14px;border-radius:10px}
+#dataChallenge #dc-restart {margin-left:auto;background:transparent;color:var(--muted)}
+#dataChallenge .dc-actions button:hover,#dataChallenge #dc-restart:hover,#dc-exit:hover {background:#ded7ff;color:#301b9f}
+#dataChallenge .dc-scroll {overflow:auto;overscroll-behavior:contain}
+#dataChallenge .dc-wrap {max-width:1030px;margin:auto;padding:22px;display:grid;gap:18px}
+#dataChallenge .dc-banner {position:relative;isolation:isolate;overflow:hidden;color:#fff;
+  border-radius:17px;padding:22px 200px 22px 26px;background:var(--dc-colour)}
+#dataChallenge .dc-banner::before,#dataChallenge .dc-banner::after {
+  content:"";position:absolute;z-index:-1;border-radius:50%}
+#dataChallenge .dc-banner::before {width:180px;height:180px;right:5%;top:36%;background:#c1afff;box-shadow:0 0 0 24px #ffffff23,0 0 0 48px #ffffff10}
+#dataChallenge.dc-sport .dc-banner::before {background:#76ebd4}
+#dataChallenge .dc-banner::after {width:18px;height:18px;right:4%;top:22%;background:var(--gold);box-shadow:-132px 15px 0 -4px var(--mint)}
+#dataChallenge .dc-banner img {position:absolute;right:4%;height:100%;width:165px;top:4%;object-fit:contain;transform:rotate(5deg)}
+#dataChallenge .dc-overline {font:700 12px/1.5 var(--body);letter-spacing:1.3px;text-transform:uppercase;color:#d4fff6}
+#dataChallenge .dc-banner h2,#dataChallenge .dc-complete h2 {font:var(--page-title);margin:4px 0 7px;outline:0}
+#dataChallenge .dc-banner p {max-width:680px;line-height:1.45;color:#fff}
+#dataChallenge .dc-main {display:grid;grid-template-columns:minmax(0, .86fr) minmax(0,1.23fr);gap:18px}
+#dataChallenge .dc-main>section,#dataChallenge .dc-complete {padding:22px 24px;border:1px solid var(--border);
+  border-radius:16px;background:white;display:flex;flex-flow:column;gap:15px;min-width:0}
+#dataChallenge h3 {display:flex;align-items:center;gap:9px;font:var(--section);color:var(--ink)}
+#dataChallenge h3 svg {color:var(--dc-colour)}
+#dataChallenge label {display:grid;gap:5px;min-width:0;font:var(--nav);color:var(--muted)}
+#dataChallenge select,#dataChallenge input:not([type=checkbox]) {font:500 14px/1.35 var(--body);border:1px solid #b5bacc;background:white;color:var(--ink);
+  height:39px;width:100%;padding:6px 9px;border-radius:8px;min-width:0}
+#dataChallenge select {cursor:pointer}
+#dataChallenge .dc-fields {display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+#dataChallenge .dc-origin,#dataChallenge .dc-to {display:flex;align-items:center;gap:7px;color:var(--dc-colour);font:var(--nav);overflow-wrap:anywhere}
+#dataChallenge table {width:100%;border-collapse:collapse;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+#dataChallenge :is(th,td) {padding:7px 13px;text-align:right;border-bottom:1px solid var(--border)}
+#dataChallenge th:first-child {text-align:left;font-weight:600}
+#dataChallenge thead th {font-size:14px;background:var(--dc-light);color:var(--dc-deep);border-bottom:none}
+#dataChallenge thead th:first-child {border-radius:8px 0 0 8px}
+#dataChallenge thead th:last-child {border-radius:0 8px 8px 0}
+#dataChallenge .dc-footnote {margin-top:auto;font-size:14px;color:var(--muted)}
+#dataChallenge .dc-apps {display:grid;gap:8px}
+#dataChallenge .dc-file {display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;text-align:left;align-items:center;
+  border:1px solid var(--border);background:white;gap:12px;padding:9px 12px;line-height:1.3}
+#dataChallenge .dc-file:hover {border-color:var(--purple);background:#f6f4ff}
+#dataChallenge .dc-icon {width:34px;height:34px;display:grid;place-items:center}
+#dataChallenge .dc-icon img {width:100%;height:100%;object-fit:contain;margin:0}
+#dataChallenge .dc-file small {display:block;color:var(--muted);font-size:13px;font-weight:450;overflow-wrap:anywhere}
+#dataChallenge .dc-state {color:var(--dc-colour);font:var(--meta)}
+#dataChallenge .dc-alert {color:var(--warning)}
+#dataChallenge .dc-action {width:100%;background:var(--purple);color:#fff;padding:12px;min-height:44px;font:var(--button);margin-top:auto}
+#dataChallenge .dc-action:hover {background:var(--hover)}
+#dataChallenge .dc-spoke {display:flex;align-items:center}
+#dataChallenge .dc-spoke input {width:18px;height:18px;accent-color:var(--purple)}
+#dc-errors,#dc-advice {border-radius:12px;padding:14px 18px;background:var(--cream);color:#603e02;outline:none}
+#dc-advice {background:var(--lavender);color:var(--dc-deep)}
+#dc-hide {float:right}
+#dataChallenge #dc-advice p {margin:6px 0}
+#dataChallenge #dc-errors button {margin:8px 12px 0 0;background:#fff}
+#dc-errors ul {margin:5px 0 0;padding-left:20px}
+#dc-storage:empty {display:none}
+#dc-storage {color:var(--error)}
+#dataChallenge .dc-complete {max-width:720px;margin:12px auto;padding:32px}
+#dataChallenge .dc-complete .dc-overline,#dataChallenge .dc-complete svg {color:var(--good)}
+#dataChallenge .dc-complete button svg {color:#fff}
+#dataChallenge .dc-complete ul {display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none;margin:6px 0 15px;padding:0}
+#dataChallenge .dc-complete li {display:flex;align-items:center;gap:8px}
+@media(max-height:760px){
+  #dataChallenge .dc-bar,#dataChallenge .dc-actions {padding:7px 17px}
+  #dataChallenge .dc-wrap {padding:12px 18px;gap:12px}
+  #dataChallenge .dc-banner {padding:12px 180px 12px 20px}
+  #dataChallenge .dc-banner img {right:2%}
+  #dataChallenge .dc-banner::before {right:1.5%}
+  #dataChallenge .dc-banner h2 {font-size:25px;margin:1px 0 3px}
+  #dataChallenge .dc-banner p {font-size:14px}
+  #dataChallenge .dc-main {gap:14px}
+  #dataChallenge .dc-main>section {padding:13px 18px;gap:9px}
+  #dataChallenge h3 {font-size:21px}
+  #dataChallenge :is(th,td) {font-size:14px;padding:4px 11px}
+  #dataChallenge .dc-file {padding:6px 10px}
+  #dataChallenge .dc-complete {padding:18px}
+}
+@media(max-width:780px) {
+  #dataChallenge .dc-main,#dataChallenge .dc-complete ul {grid-template-columns:1fr}
+  #dataChallenge .dc-banner {padding:18px}
+  #dataChallenge .dc-banner img,#dataChallenge .dc-banner::before,#dataChallenge .dc-banner::after,
+  #dataChallenge .dc-actions small,#dataChallenge .dc-bar strong {display:none}
+  #dataChallenge .dc-bar,#dataChallenge .dc-actions {gap:5px;padding:8px;flex-wrap:wrap}
+  #dataChallenge .dc-case {margin:0}
+  #dataChallenge .dc-wrap {padding:10px}
+  #dataChallenge .dc-actions button {padding:8px}
+}
+.bigText #dataChallenge,.bigText #dataChallenge :is(p,td,th,label,select,button) {font-size:18px}
+.contrast #dataChallenge {--muted:#15152a;--border:#52527b;--purple:#4328ac}

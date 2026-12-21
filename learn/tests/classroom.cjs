@@ -33,20 +33,13 @@ const assert = require("node:assert/strict");
     assert.match(await p.innerText("#feedback"), pattern);
     assert.equal(await p.evaluate(() => r.helpStep), undefined);
   };
-  const attach = async (button, filename) => {
-    await click(button);
-    await click("#pick-docs");
-    await p
-      .locator("#pickItems")
-      .getByText(filename, { exact: true })
-      .dblclick();
-  };
   try {
     await p.goto(process.env.URL || "http://localhost:3000/");
-    await p.getByRole("button", { name: "Start learning" }).click();
-    await click(".acModule:first-child");
-    await p.waitForFunction(() => activity?.i === 0 && current()?.wifi);
-    await launch(17);
+    await p.waitForSelector(".acFeature");
+    await require("./prerequisites.cjs")(p, 17);
+    await p.evaluate(() => academy.choose(17));
+    await require("./challenges.cjs").core(p, 17);
+    // Earlier saved work can still contain these legacy expressions.
     assert.deepEqual(
       await p.evaluate(() =>
         [
@@ -61,7 +54,7 @@ const assert = require("node:assert/strict");
           "=B2+B 3+B4",
           "=32",
           "=SUM(A2:A4)",
-        ].map((v) => isVoteFormula(v, current().cells)),
+        ].map((v) => isVoteFormula(v, ["B2", "B3", "B4"])),
       ),
       [true, true, true, false, false, true, true, false, false, false, false],
     );
@@ -88,120 +81,6 @@ const assert = require("node:assert/strict");
       ]),
       [true, true, false, false],
     );
-    await field("B2", "13");
-    await field("B3", "8");
-    await field("B4", "11");
-    await action("save");
-    await step(1);
-    assert.deepEqual(
-      await p.evaluate(
-        () =>
-          r.files.find((f) => f.name === current().book && f.p === "docs")
-            ?.content?.values,
-      ),
-      ["13", "8", "11"],
-    );
-    await p.fill("#cellContent", "=SUM(B2:B3)");
-    await press("Enter");
-    await wrong(1, /formula/);
-    await p.fill("#cellContent", "=SUM($B$2:$B$4)");
-    await press("Enter");
-    await step(2);
-    assert.equal(await p.inputValue("#ws-B5"), "32");
-    await click("#ws-B5");
-    assert.equal(await p.inputValue("#ws-B5"), "32");
-    assert.equal(await p.inputValue("#cellContent"), "=SUM($B$2:$B$4)");
-    await press("F2");
-    assert.equal(await p.inputValue("#ws-B5"), "=SUM($B$2:$B$4)");
-    await click('[data-tab="Formulas"]');
-    assert.equal(
-      await p.evaluate(() => nextAction(current()).target),
-      "#insertTab",
-    );
-    await click("#insertTab");
-    await action("chart");
-    await wrong(2, /names and votes/);
-    await click('[data-cell="A2"]');
-    await p.locator("#ws-B4").click({ modifiers: ["Shift"] });
-    await click("#insertTab");
-    await action("chart");
-    await field("B2", "14");
-    await action("keep");
-    await wrong(2, /B2/);
-    await field("B2", "13");
-    await action("keep");
-    await step(3);
-    await field("title", "Club survey");
-    await press("Control+s");
-    assert.equal(
-      await p.evaluate(
-        () =>
-          r.files.find((f) => f.p === "docs" && f.name === current().deck)
-            ?.content.title,
-      ),
-      "Club survey",
-    );
-    await press("Control+m");
-    await step(4);
-    await attach("#insertFromFile", "Challenge Clubs.xlsx");
-    await field("finding", "Art came last with 13 votes. Sport won.");
-    await action("play");
-    await wrong(4, /longest bar/);
-    await p.selectOption("#winner", "Art");
-    await p.fill("#voteCount", "13");
-    assert.equal(await p.inputValue("#ws-finding"), "Art won with 13 votes.");
-    await p.reload();
-    await click(".acFeature .acPrimary");
-    await step(4);
-    assert.equal(await p.inputValue("#voteCount"), "13");
-    await action("play");
-    await step(5);
-    assert.match(await p.innerText(".presentation"), /Club survey/);
-    await press("Escape");
-    await press("Control+s");
-    await wrong(5, /title slide/);
-    await action("play");
-    await press("ArrowLeft");
-    assert.match(await p.innerText(".presentation"), /Club survey/);
-    await press("ArrowRight");
-    await press("Escape");
-    await field("finding", "Art won with thirteen votes.");
-    await press("Control+s");
-    await step(6);
-    await click("#outlookNew");
-    await field("to", "year7@school.example");
-    await field("subject", "Club results");
-    await field("body", "Hello a a a a a");
-    await attach("#mailAttach", "Challenge Clubs.pptx");
-    await action("send");
-    await wrong(6, /six/);
-    await field("body", "Hello purple banana presentation please review.");
-    await action("send");
-    await wrong(6, /review your presentation/);
-    await click("#mailBuild");
-    await p.selectOption("#mailHello", { index: 1 });
-    await p.selectOption("#mailItem", "presentation");
-    await p.selectOption("#mailAsk", { index: 1 });
-    await click("#mailUse");
-    assert.equal(await p.evaluate(() => current().valid(r.work)), true);
-    await field(
-      "body",
-      "Good evening, please review the attached presentation for our class.",
-    );
-    await attach("#mailAttach", "Challenge Clubs.xlsx");
-    await action("send");
-    await wrong(6, /Clubs.xlsx.*Clubs.pptx/);
-    await attach("#mailAttach", "Challenge Clubs.pptx");
-    await p.reload();
-    await click(".acFeature .acPrimary");
-    await step(6);
-    assert.match(await p.innerText("#removeAttach"), /Clubs.pptx/);
-    await field(
-      "body",
-      "Hi team, could you tell me what you think of our presentation?",
-    );
-    await press("Control+Enter");
-    await p.waitForFunction(() => passedSkill(17));
     await launch(13);
     await field("query", "coral");
     await action("search");
@@ -253,7 +132,7 @@ const assert = require("node:assert/strict");
     await step(3);
     assert.deepEqual(errors, []);
     console.log(
-      "Passed alternate formulas, incorrect findings, email content and files, references, direct reconnect and contextual hints.",
+      "Passed connected presentation and delivery, legacy expressions, references, direct reconnect and contextual hints.",
     );
   } catch (e) {
     console.error(

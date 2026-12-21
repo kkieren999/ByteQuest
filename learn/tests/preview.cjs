@@ -12,7 +12,7 @@ const assert = require("node:assert/strict");
     p.setDefaultNavigationTimeout(30000);
     await p.context().setOffline(true);
     await p.goto(pathToFileURL(process.env.PREVIEW || process.argv[2]).href);
-    assert.equal(await p.inputValue("#previewPick"),"12");
+    assert.equal(await p.inputValue("#previewPick"),"17");
     assert.equal(await p.inputValue("#previewSlide"),"0");
     assert.equal(await p.locator("#previewSlide option").count(),15);
     await p.click("#previewFull");
@@ -20,6 +20,7 @@ const assert = require("node:assert/strict");
     const original = await p.evaluate(() => localStorage.byteQuestClassroomPreview);
     assert.ok(original);
     for (const [id, selector, index] of [
+      [17,"#dc-start"], [19,"#dc-old"],
       [12,"#pq-pick",0], [12,"#pq-pick",6], [12,"#pq-pick",8], [12,"#pq-pick",14],
       [11,"#xq-pick",0], [11,"#xq-pick",8], [11,"#xq-pick",14],
       [10,"#wq-pick",0], [10,"#wq-pick",8], [10,"#wq-pick",14],

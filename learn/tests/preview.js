@@ -59,7 +59,7 @@ const previewStorage = {
     add(menu,"Optional extensions", [9,10,11,12,13,14], i => (i-8) + ". " + tasks[i]);
     menu.value = "0";
   }
-  picker.value = "12";
+  picker.value = "17";
   picker.onchange = () => {
     pane.querySelector("#previewSlides").hidden = picker.value !== "12";
     pane.querySelector("#previewExcel").hidden = picker.value !== "11";

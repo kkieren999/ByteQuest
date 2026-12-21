@@ -7,6 +7,15 @@
   function skillStatus(book, id) {
     const run = book.runs[id + "test"] || book.runs[id + "learn"];
     const key = skillProgress.studios[id], studio = book[key], drive = book.driveStudio?.[id];
+    if ([17,19].includes(id)) {
+      const challenge=book.challenges?.[id], result=challenge?.credit?.[0];
+      if (passedSkill(id)) return !result ? "Earlier credit" :
+        result.retries ? "Independent after practice" : "Independent";
+      const main=challenge?.runs?.[0];
+      if (main?.helped) return "Practising with help";
+      if (main?.retries) return "Independent case due";
+      return main ? "In progress" : "Not yet completed";
+    }
     if (passedSkill(id)) {
       if (key && studio?.completed !== 9) return "Earlier credit";
       if ([4, 5].includes(id) && !drive?.done) return "Earlier credit";

@@ -285,7 +285,7 @@ const practice = (() => {
     // Obsolete simulated PCs cannot be resumed inside the replacement studios.
     // Keep old passes, XP, certificates and files. Only retire their checkpoints.
     for (const [key, run] of Object.entries(book.runs || {})) {
-      if (![3, 4, 5, 6].includes(run?.i) && !skillProgress.studios[run?.i]) continue;
+      if (![3, 4, 5, 6, 17, 19].includes(run?.i) && !skillProgress.studios[run?.i]) continue;
       delete book.runs[key];
       if (book.last === key) delete book.last;
     }
@@ -295,6 +295,15 @@ const practice = (() => {
       if (tasks["portal-safety"]) tasks["account-safety"] ??= tasks["portal-safety"];
       for (const id of ["portal-brief", "portal-file", "portal-calendar", "print-pdf", "portal-safety"])
         delete tasks[id];
+    }
+    // Old desktop steps do not map to the two new whole-task briefs.
+    if (book.challenges && (typeof book.challenges !== "object" || Array.isArray(book.challenges)))
+      delete book.challenges;
+    for (const id of [17,19]) {
+      const entry=book.challenges?.[id];
+      if (entry && (typeof entry!=="object" || Array.isArray(entry) ||
+          ["credit","runs","seeds"].some(key=>entry[key] && typeof entry[key]!=="object")))
+        delete book.challenges[id];
     }
     skillProgress.migrate(book);
     if (book.driveStudio && typeof book.driveStudio !== "object") delete book.driveStudio;

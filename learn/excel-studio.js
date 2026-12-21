@@ -9,14 +9,19 @@ window.excelStudio = (() => {
   const sel=(id,label,values)=>`<select id="xq-${id}" aria-label="${label}">${values.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join("")}</select>`;
   const clone=object=>structuredClone(object);
   const done=i=>P.done(studio,i);
-  let panel,studio,w,n,alt,grid,tab,selection,history,notes,ready,retry;
+  let panel,studio,w,n,alt,grid,tab,selection,history,notes,ready,retry,challenge;
   const tabs=["File","Home","Insert","Formulas","Data"];
   const validBook=b=>!!b && typeof b.cells==="object" && !!b.cells && !!b.formats && !!b.widths &&
     typeof b.sheetName==="string" && (!b.validation || Array.isArray(b.validation.options)) &&
     (!b.chart || typeof b.chart.title==="string") && JSON.stringify(b).length<140000;
-  const completedFile=()=>progressBook().shelf?.[11]?.find(f=>f.name===filename && validBook(f.workbook));
-  function persist() {
-    save();
+  const completedFile=()=>challenge ? null : progressBook().shelf?.[11]?.find(f=>f.name===filename && validBook(f.workbook));
+  function persist(saved=false) {
+    if(challenge) {
+      // Drafts stay resumable but only an explicit save changes the workbook
+      // available to PowerPoint. Never borrow from the teaching survey.
+      if(saved) challenge.onSave(clone(w.saved));
+      else challenge.onDraft(clone(w.book));
+    } else save();
     const message=$("#autosave");
     by("storage").textContent=message?.dataset.state==="error"?message.title:"";
   }
@@ -171,7 +176,8 @@ window.excelStudio = (() => {
     } else if(id==="save") {
       w.saved=clone(b);
       if(w.inspecting) storeSurvey();
-      syncTools(); persist(); feedback(""); status("Saved a copy in this simulation.");
+      syncTools(); persist(true); feedback("");
+      status(challenge?"Saved "+challenge.filename:"Saved a copy in this simulation.");
       if(tab==="File") ribbon(tab);
     } else if(id==="survey" && completedFile()) {
       launch(8,false,completedFile().workbook);
@@ -218,7 +224,9 @@ window.excelStudio = (() => {
       change(()=>{b.validation={range,options};},"Dropdown applied.");
     } else if(id==="sort" || id==="filter") {
       const column=by("column").value, desc=by("order").value==="desc";
-      if(range!=="A1:D6") return reject("Select A1:D6, including the headings. Keep the club names, counts and totals together.");
+      const last=challenge && b.cells.E1?"E":"D", area="A1:"+last+"6";
+      if(range!==area) return reject("Select "+area+", including the headings. Keep the names, counts and totals together.");
+      if(challenge && column>last) return reject("Choose a column inside the selected table.");
       if(id==="sort"){
         change(()=>{
           X.sort(b,range,column,desc);
@@ -237,8 +245,11 @@ window.excelStudio = (() => {
       if(b.filter) change(()=>{b.filter=null;e.cleared=true;},"All rows visible.");
     } else if(id==="sum" || id==="mean") {
       const key=refs[0], column=key[0];
-      if(refs.length>1 || ![7,8].includes(Number(key.slice(1)))) return reject("Select a result cell in row 7 or 8 first.");
-      const raw="="+(id==="sum"?"SUM":"AVERAGE")+"("+column+"2:"+column+"6)";
+      const row=Number(key.slice(1)), across=challenge && column==="D" && row>=2 && row<=6;
+      if(refs.length>1 || (!across && ![7,8].includes(row)))
+        return reject(challenge?"Select a single result cell in D2:D6, or a summary cell in row 7 or 8.":"Select a result cell in row 7 or 8 first.");
+      const source=across?"B"+row+":C"+row:column+"2:"+column+"6";
+      const raw="="+(id==="sum"?"SUM":"AVERAGE")+"("+source+")";
       change(()=>{b.cells[key]=raw;},raw);
     } else if(id==="chart") chart(true);
   }
@@ -283,6 +294,36 @@ window.excelStudio = (() => {
     next.hidden=false;
     next.focus();
   }
+  function renderWorkbook(guide) {
+    panel.innerHTML=`
+      <div class="xq-top">
+        <img src="assets/mascots/click.png" alt=""><strong>Byte<span>Quest</span></strong>
+        <span id="xq-count">${challenge?"Challenge workbook":""}</span><div id="xq-progress" aria-hidden="true"></div>
+        ${challenge?btn("exit","Back to brief","ArrowLeft"):btn("exit","Exit Excel","X")}
+      </div>
+      <div class="xq-work">
+        <section class="xq-guide">
+          ${guide}
+          <small id="xq-storage" role="alert"></small>
+          <small>Practice workbook · Use fictional data only.</small>
+        </section>
+        <section id="xq-app" aria-label="Excel simulation">
+          <div class="xq-bar">
+            <img src="assets/excel.png" alt=""><strong>Excel</strong><span class="xq-sim">Simulation</span>
+            <span class="xq-file">${esc(challenge?challenge.filename:n>=9?"Practice.xlsx":filename)}</span><span id="xq-saved"></span>
+            ${btn("save","Save","Save")}${btn("undo","Undo","Undo2")}${challenge?"":btn("reset","Reset task","RotateCcw")}
+          </div>
+          <div id="xq-tabs">${tabs.map(t=>`<button data-x-tab="${t}">${t}</button>`).join("")}</div>
+          <div id="xq-tools"></div>
+          <div class="xq-body"><div id="xq-grid"></div><div id="xq-chart" hidden></div></div>
+          <div class="xq-sheets">
+            ${btn("main","")}<input id="xq-sheetname" aria-label="Worksheet name" maxlength="31" hidden>
+            ${btn("notes","Survey notes")}${btn("rename","Rename","PenLine")}${btn("show","View chart","Table2")}
+          </div>
+          <div class="xq-status"><span id="xq-notice" role="status">Ready</span><b id="xq-markers"></b><span>English (Australia)</span></div>
+        </section>
+      </div>`;
+  }
   function launch(i,reset=false,inspect=null) {
     if(!Number.isInteger(i) || i<0 || i>14 || i<9 && i>studio.completed) return;
     n=i;
@@ -306,14 +347,7 @@ window.excelStudio = (() => {
       goal:"Change a class count and compare the total, mean and chart. Choose Save to update your survey or Reload file to undo unsaved changes. Your completed skills stay recorded."
     }:T.task(n,alt);
     const stage=done(n)?"Replay":studio.retries[n]?"Independent retry":resume?"Resume":"Your turn";
-    panel.innerHTML=`
-      <div class="xq-top">
-        <img src="assets/mascots/click.png" alt=""><strong>Byte<span>Quest</span></strong>
-        <span id="xq-count"></span><div id="xq-progress" aria-hidden="true"></div>
-        ${btn("exit","Exit Excel","X")}
-      </div>
-      <div class="xq-work">
-        <section class="xq-guide">
+    renderWorkbook(`
           <label for="xq-pick">Excel skills</label><select id="xq-pick"></select>
           <div class="xq-meta">${n<9?"Core "+(n+1)+" of 9":"Extension "+(n-8)+" of 6"} · ${stage}</div>
           <h2 id="xq-heading" tabindex="-1">${T.titles[n]}</h2>
@@ -323,26 +357,7 @@ window.excelStudio = (() => {
           <div id="xq-help">${btn("hint","Hint","Lightbulb")}${btn("steps","Show me","MousePointerClick")}</div>
           <div id="xq-advice" aria-live="polite" hidden></div>
           <div id="xq-feedback" role="status" hidden></div>
-          <div class="xq-actions">${btn("check","Check my work","CheckCircle2")}<button id="xq-next" hidden></button></div>
-          <small id="xq-storage" role="alert"></small>
-          <small>Practice workbook · Use fictional data only.</small>
-        </section>
-        <section id="xq-app" aria-label="Excel simulation">
-          <div class="xq-bar">
-            <img src="assets/excel.png" alt=""><strong>Excel</strong><span class="xq-sim">Simulation</span>
-            <span class="xq-file">${n>=9?"Practice.xlsx":filename}</span><span id="xq-saved"></span>
-            ${btn("save","Save","Save")}${btn("undo","Undo","Undo2")}${btn("reset","Reset task","RotateCcw")}
-          </div>
-          <div id="xq-tabs">${tabs.map(t=>`<button data-x-tab="${t}">${t}</button>`).join("")}</div>
-          <div id="xq-tools"></div>
-          <div class="xq-body"><div id="xq-grid"></div><div id="xq-chart" hidden></div></div>
-          <div class="xq-sheets">
-            ${btn("main","")}<input id="xq-sheetname" aria-label="Worksheet name" maxlength="31" hidden>
-            ${btn("notes","Survey notes")}${btn("rename","Rename","PenLine")}${btn("show","View chart","Table2")}
-          </div>
-          <div class="xq-status"><span id="xq-notice" role="status">Ready</span><b id="xq-markers"></b><span>English (Australia)</span></div>
-        </section>
-      </div>`;
+          <div class="xq-actions">${btn("check","Check my work","CheckCircle2")}<button id="xq-next" hidden></button></div>`);
     if(by("answer")) by("answer").value=w.answer;
     if(n===14 && alt) by("notes").hidden=true;
     summary();
@@ -373,12 +388,14 @@ window.excelStudio = (() => {
   }
   function leave(finish=false) {
     if(!ready) grid.commit();
-    const earned=studio.completed===9 && !passedSkill(11);
-    persist();
+    const ctx=challenge;
+    const earned=!ctx && studio.completed===9 && !passedSkill(11);
+    if(!ctx) persist();
     grid.destroy();
     panel.close();
     panel.remove();
-    panel=grid=w=history=studio=null;
+    panel=grid=w=history=studio=challenge=null;
+    if(ctx) return ctx.onClose();
     if(finish || earned) window.completeExcelCore();
     else window.exitExcelStudio();
   }
@@ -423,11 +440,7 @@ window.excelStudio = (() => {
       field.hidden=false;field.value=w.book.sheetName;field.focus();field.select();
     }
   }
-  function open(extension=null) {
-    if(panel?.open || !unlocked(11)) return;
-    studio=P.open(11);
-    if(studio.completed===9 && !passedSkill(11)) return window.completeExcelCore();
-    if(!studio.drafts || typeof studio.drafts!=="object" || Array.isArray(studio.drafts)) studio.drafts={};
+  function createPanel() {
     panel=document.createElement("dialog");
     panel.id="excelStudio";
     panel.setAttribute("aria-labelledby","xq-heading");
@@ -449,6 +462,30 @@ window.excelStudio = (() => {
       }
     });
     document.body.append(panel);
+  }
+  function openChallenge(ctx) {
+    if(panel?.open) return;
+    challenge=ctx;
+    w={book:clone(ctx.draft),saved:ctx.saved?clone(ctx.saved):null,events:{}};
+    n=null; alt=false; selection="A1"; notes=ready=retry=false; history=[];
+    createPanel();
+    renderWorkbook(`
+          <div class="xq-meta">Source record</div>
+          <h2 id="xq-heading" tabindex="-1">${esc(ctx.title)}</h2>
+          <div class="xq-source">${ctx.brief}</div>
+          <div id="xq-feedback" role="status" hidden></div>`);
+    by("notes").hidden=true;
+    ribbon("Home");
+    mount();
+    panel.showModal();
+    by("heading").focus({preventScroll:true});
+  }
+  function open(extension=null) {
+    if(panel?.open || !unlocked(11)) return;
+    studio=P.open(11);
+    if(studio.completed===9 && !passedSkill(11)) return window.completeExcelCore();
+    if(!studio.drafts || typeof studio.drafts!=="object" || Array.isArray(studio.drafts)) studio.drafts={};
+    createPanel();
     const choice=Number.isInteger(extension)&&extension>=0&&extension<6?extension+9:null;
     const resume=Number.isInteger(studio.active) && studio.active>=0 && studio.active<15 &&
       (studio.active>=9 || studio.active<=studio.completed) && !done(studio.active);
@@ -456,5 +493,5 @@ window.excelStudio = (() => {
     panel.showModal();
     by("heading").focus({preventScroll:true});
   }
-  return {open,titles:T.titles.slice()};
+  return {open,openChallenge,titles:T.titles.slice()};
 })();

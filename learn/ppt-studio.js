@@ -6,8 +6,15 @@ window.pptStudio = (() => {
   const tabs=["File","Home","Insert","Design","Arrange","Review","Slide Show"];
   const gallery={lunch:"Lunch",sport:"Basketball",music:"Music",coding:"Coding",drama:"Drama"};
   let panel,studio,w,n,alt,ready,retry,tab,showing,slideNo,shapeNo,pair,undo,selectedSource;
+  // Challenges own their files and progress. Only the editor is shared.
+  let challenge=null;
+  const noSource="Save a workbook with a valid chart in Excel first. Then return to this presentation.";
   const get=id=>panel.querySelector("#pq-"+id);
   const current=()=>w.deck.slides[slideNo];
+  function renderSlide(slide) {
+    const d=w.deck;
+    return A.render(slide,challenge&&!d.brand?{...d,brand:challenge.title.toUpperCase()}:d);
+  }
   const done=i=>P.done(studio,i);
   const source=()=>pair[0];
   const button=(id,text,ic)=>`<button type="button" id="pq-${id}">${ic?icon(ic,16):""}${text}</button>`;
@@ -18,9 +25,16 @@ window.pptStudio = (() => {
   const isDeck=d=>d && Array.isArray(d.slides) && d.slides.length>0 && d.slides.length<=6 &&
     d.slides.every(s=>s && Object.hasOwn(T.layoutNames,s.layout) && typeof s.title==="string" &&
       typeof s.text==="string" && Array.isArray(s.shapes) && Array.isArray(s.order));
-  const savedFile=()=>progressBook().shelf?.[12]?.find(f=>f.name===fileName && isDeck(f.deck));
+  const savedFile=()=>!challenge && progressBook().shelf?.[12]?.find(f=>f.name===fileName && isDeck(f.deck));
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   function persist() {
+    if(challenge) {
+      if(!same(w.deck,challenge.draft)) {
+        challenge.draft=clone(w.deck);
+        challenge.onDraft(clone(w.deck));
+      }
+      return;
+    }
     if(w?.inspect && !same(w.saved,w.deck)) studio.edit=w;
     else if(w?.inspect) delete studio.edit;
     save();
@@ -45,24 +59,28 @@ window.pptStudio = (() => {
         }).join("")}</optgroup>`).join("");
   }
   function status(){
-    const deck=w.deck, chart=deck.slides.find(s=>s.layout==="evidence")?.chart;
-    const old=chart && !S.same(chart,source());
-    const message=old?"Excel changed · Refresh slide 2":chart?
+    const deck=w.deck;
+    const stale=deck.slides.findIndex(s=>s.layout==="evidence" && s.chart && !S.same(s.chart,source()));
+    const chart=(current().layout==="evidence"?current():deck.slides.find(s=>s.layout==="evidence"))?.chart;
+    const old=stale!==-1;
+    const message=old?"Excel changed · Refresh slide "+(stale+1):chart?
       (chart.sample?"Sample survey":"Excel chart")+" · v"+chart.version:"";
     get("stale").textContent=message;
     get("stale").classList.toggle("pq-alert",!!old);
     get("saved").textContent=same(w.saved,deck)?"Saved":"Draft";
     get("position").textContent="Slide "+(slideNo+1)+" of "+deck.slides.length;
     get("undo").disabled=!undo.length;
-    get("version").textContent=old?"This chart is out of date. On slide 2, choose Insert → Refresh. Then check the recommendation.":"";
+    const warning=challenge?"The chart on slide "+(stale+1)+" differs from your saved workbook.":
+      "This chart is out of date. On slide "+(stale+1)+", choose Insert → Refresh. Then check your conclusion.";
+    get("version").textContent=old?(source()?warning:noSource):"";
     get("version").hidden=!old;
   }
   function paint() {
     const d=w.deck,s=current(),list=get("slides");
     // Leave the active text input and its selection alone while typing.
-    get("canvas").innerHTML=A.render(s,d);
+    get("canvas").innerHTML=renderSlide(s);
     list.innerHTML=d.slides.map((slide,i)=>`<button type="button" data-slide="${i}" aria-label="Slide ${i+1}, ${esc(slide.title || T.layoutNames[slide.layout])}" aria-pressed="${i===slideNo}">
-      <span>${i+1}</span><span class="pq-thumb" aria-hidden="true">${A.render(slide,d)}</span></button>`).join("");
+      <span>${i+1}</span><span class="pq-thumb" aria-hidden="true">${renderSlide(slide)}</span></button>`).join("");
     status();
   }
   function editFields() {
@@ -114,7 +132,7 @@ window.pptStudio = (() => {
           command("deleteShape","Delete","Trash2"):'<span>Add the steps from left to right.</span>');
       } else {
         tools.innerHTML=(s.layout==="evidence"?chart:picture)+split+
-          (s.layout==="evidence"?'<span>Take a snapshot of your saved survey.</span>':'<span>Add an illustration and describe it for listeners.</span>');
+          (s.layout==="evidence"?'<span>Take a snapshot of your saved workbook.</span>':'<span>Add an illustration and describe it for listeners.</span>');
       }
     } else if(name==="Design") {
       tools.innerHTML='<label>Theme '+select("theme","Theme",[["ocean","Ocean"],["plum","Plum"],["mist","Mist"]],d.theme)+'</label>'+
@@ -212,16 +230,17 @@ window.pptStudio = (() => {
     pop.querySelector("button:not([data-p=cancel])")?.focus({preventScroll:true});
   }
   function pickSource(index=-1) {
+    if(!source()) return feedback(noSource);
     selectedSource=index;
     const item=pair[index];
     const choices=pair.map((f,i)=>`<button data-source="${i}" aria-pressed="${index===i}">
-      <img src="assets/excel.png" alt=""><span><strong>${esc(f.name)}</strong><small>${esc(f.label)} · Version ${f.version}</small></span>
+      <img src="assets/excel.png" alt=""><span><strong>${esc(f.name)}</strong><small>${esc(f.label)} · Version ${esc(f.version)}</small></span>
       <span>${index===i?icon("CheckCircle2",19):""}</span></button>`).join("");
     const preview=!item?"Select a workbook to review its chart data.":item.error?esc(item.error):
       `<strong>${esc(item.title)}</strong><div class="pq-data">${item.labels.map((label,i)=>
-        `<div><span>${esc(label)}</span><b>${item.values[i]}</b></div>`).join("")}</div>
+        `<div><span>${esc(label)}</span><b>${esc(item.values[i])}</b></div>`).join("")}</div>
         <small>${esc(item.type)} chart · ${esc(item.ranges.join(" and "))}</small>`;
-    picker("Insert chart from Excel",`<p class="pq-path">Documents &nbsp; › &nbsp; Workbook versions</p>
+    picker("Insert chart from Excel",`<p class="pq-path">${challenge?"Challenge files":"Documents"} &nbsp; › &nbsp; Workbook versions</p>
       <div class="pq-files">${choices}</div><div class="pq-preview" aria-live="polite">${preview}</div>
       <div class="pq-end">${command("import","Insert chart","Table2",!item||!!item.error)}</div>`);
     if(item) get("dialog").querySelector('[data-source="'+index+'"]').focus();
@@ -236,7 +255,7 @@ window.pptStudio = (() => {
     get("app").inert=get("guide").inert=true;
     get("exit").disabled=true;
     stage.hidden=false;
-    stage.innerHTML=`<div class="pq-present">${A.render(slide,w.deck)}</div>
+    stage.innerHTML=`<div class="pq-present">${renderSlide(slide)}</div>
       <div class="pq-show-bar">${command("previous","Back","ArrowLeft",i===0)}
       <span aria-live="polite">${i+1} / ${w.deck.slides.length}</span>
       ${command("forward","Next","ArrowRight",i===w.deck.slides.length-1)}
@@ -269,6 +288,7 @@ window.pptStudio = (() => {
       if(issue) return feedback(issue);
     }
     w.saved=clone(w.deck);
+    if(challenge) challenge.onSave(clone(w.saved));
     if(w.inspect) {
       fileDeck(w.saved);
       delete studio.edit;
@@ -276,7 +296,7 @@ window.pptStudio = (() => {
     status();
     persist();
     if(tab==="File") ribbon();
-    feedback(w.inspect||n===8?"Presentation saved in the simulation.":"Draft saved for this task.",true);
+    feedback(challenge||w.inspect||n===8?"Presentation saved in the simulation.":"Draft saved for this task.",true);
   }
   function check(){
     if(w.inspect || ready) return;
@@ -338,14 +358,7 @@ window.pptStudio = (() => {
     slideNo=Number.isInteger(w.index)&&w.deck.slides[w.index]?w.index:0;
     const task=T.task(n,alt,source());
     const stage=done(n)?"Replay":studio.retries[n]?"Independent retry":resume?"Resume":"Your turn";
-    panel.innerHTML=`
-      <div class="pq-top">
-        <img src="assets/mascots/click.png" alt=""><strong>Byte<span>Quest</span></strong>
-        <span id="pq-count"></span><div id="pq-progress" aria-hidden="true"></div>
-        ${button("exit","Exit PowerPoint","X")}
-      </div>
-      <div class="pq-work">
-        <section id="pq-guide">
+    renderEditor(`
           <label for="pq-pick">PowerPoint skills</label><select id="pq-pick"></select>
           <div class="pq-meta">${inspect?"Saved presentation":(n<9?"Core "+(n+1)+" of 9":"Extension "+(n-8)+" of 6")+" · "+stage}</div>
           <h2 id="pq-heading" tabindex="-1">${inspect?"Check your evidence":T.titles[n]}</h2>
@@ -357,13 +370,24 @@ window.pptStudio = (() => {
           <div class="pq-actions" ${inspect?"hidden":""}>${button("check","Check my work","CheckCircle2")}<button id="pq-next" hidden></button></div>
           <small id="pq-storage" role="alert"></small>
           ${invalid?`<small class="pq-warning">${esc(invalid)} ${inspect?"Return to Excel to repair the file.":"A sample is available for practice."}</small>`:""}
-          <small>${source().sample && n>=6?"Sample workbook · Fictional survey":"Practice slides · Use fictional data only."}</small>
+          <small>${source().sample && n>=6?"Sample workbook · Fictional survey":"Practice slides · Use fictional data only."}</small>`);
+  }
+  function renderEditor(guide) {
+    panel.innerHTML=`
+      <div class="pq-top">
+        <img src="assets/mascots/click.png" alt=""><strong>Byte<span>Quest</span></strong>
+        <span id="pq-count">${challenge?esc(challenge.title):""}</span><div id="pq-progress" aria-hidden="true"></div>
+        ${challenge?button("exit","Back to brief","ArrowLeft"):button("exit","Exit PowerPoint","X")}
+      </div>
+      <div class="pq-work">
+        <section id="pq-guide">
+          ${guide}
         </section>
         <section id="pq-app" aria-label="PowerPoint simulation">
           <div class="pq-bar">
             <img src="assets/powerpoint.png" alt=""><strong>PowerPoint</strong><span class="pq-sim">Simulation</span>
-            <span class="pq-filename">${n>=9?"Practice.pptx":fileName}</span><span id="pq-saved"></span>
-            ${button("save","Save","Save")}${button("undo","Undo","Undo2")}${button("reset",inspect?"Reload file":"Reset task","RotateCcw")}
+            <span class="pq-filename">${challenge?esc(challenge.filename):n>=9?"Practice.pptx":fileName}</span><span id="pq-saved"></span>
+            ${button("save","Save","Save")}${button("undo","Undo","Undo2")}${challenge?"":button("reset",w.inspect?"Reload file":"Reset task","RotateCcw")}
           </div>
           <div id="pq-tabs">${tabs.map(key=>`<button data-p-tab="${key}">${key}</button>`).join("")}</div>
           <div id="pq-tools"></div>
@@ -384,7 +408,7 @@ window.pptStudio = (() => {
       </div>
       <div id="pq-dialog" role="dialog" aria-label="Insert an object" hidden></div>
       <div id="pq-show" tabindex="-1" aria-label="Slide show" hidden></div>`;
-    menu();
+    if(!challenge) menu();
     draw();
     persist();
     get("heading").focus({preventScroll:true});
@@ -395,6 +419,7 @@ window.pptStudio = (() => {
     switch(id){
       case "save":return saveDeck();
       case "reopen":
+        if(challenge && !w.saved) return;
         if(w.inspect || !w.saved) {
           delete studio.edit;
           launch("saved",true);
@@ -429,6 +454,7 @@ window.pptStudio = (() => {
         return modify(()=>{s.chart=clone(item);});
       }
       case "refresh":
+        if(!source()) return feedback(noSource);
         if(source().error) return feedback(source().error);
         modify(()=>{s.chart=clone(source());});
         return feedback("Chart refreshed. Check your conclusion against the current totals.",true);
@@ -555,17 +581,15 @@ window.pptStudio = (() => {
     }
   }
   function leave(finish=false) {
-    const earned=studio.completed===9&&!passedSkill(12);
+    const earned=!challenge && studio.completed===9&&!passedSkill(12);
+    const workspace=challenge;
     persist();
-    panel.close();panel.remove();panel=w=studio=pair=undo=null;
+    panel.close();panel.remove();panel=w=studio=pair=undo=challenge=null;
+    if(workspace) return workspace.onClose();
     if(finish||earned) window.completePptCore();
     else window.exitPptStudio();
   }
-  function open(extension=null) {
-    if(panel?.open || !unlocked(12)) return;
-    studio=P.open(12);
-    if(studio.completed===9&&!passedSkill(12)) return window.completePptCore();
-    if(!studio.drafts || typeof studio.drafts!=="object") studio.drafts={};
+  function createPanel() {
     panel=document.createElement("dialog");
     panel.id="pptStudio";panel.setAttribute("aria-labelledby","pq-heading");
     panel.addEventListener("cancel",e=>{e.preventDefault();if(showing!==null) stop();else if(!get("dialog").hidden) hidePicker();else leave();});
@@ -579,11 +603,40 @@ window.pptStudio = (() => {
       else if(field===get("width")) field.value=current().image.size;
     });
     document.body.append(panel);
+  }
+  function openChallenge(ctx) {
+    if(panel?.open || !isDeck(ctx.draft)) return;
+    challenge={...ctx,draft:clone(ctx.draft)};
+    w={deck:clone(ctx.draft),saved:isDeck(ctx.saved)?clone(ctx.saved):null,index:0,seen:[],followed:false};
+    pair=clone(ctx.sources||[]);
+    n=null;
+    showing=null;
+    ready=retry=false;
+    slideNo=shapeNo=0;
+    undo=[];
+    tab="Home";
+    createPanel();
+    renderEditor(`
+      <div class="pq-meta">Challenge files</div>
+      <h2 id="pq-heading" tabindex="-1">Your presentation</h2>
+      <div id="pq-version" hidden></div>
+      <div id="pq-feedback" role="status" hidden></div>
+      <div class="pq-brief">${ctx.brief}</div>
+      <small>Save changes before returning to your brief.</small>`);
+    panel.showModal();
+    get("heading").focus({preventScroll:true});
+  }
+  function open(extension=null) {
+    if(panel?.open || !unlocked(12)) return;
+    studio=P.open(12);
+    if(studio.completed===9&&!passedSkill(12)) return window.completePptCore();
+    if(!studio.drafts || typeof studio.drafts!=="object") studio.drafts={};
+    createPanel();
     const chosen=Number.isInteger(extension)&&extension>=0&&extension<6?9+extension:null;
     const resume=Number.isInteger(studio.active)&&studio.active>=0&&studio.active<15&&!done(studio.active)&&
       (studio.active===studio.completed || studio.active>=9);
     launch(chosen??(resume?studio.active:studio.completed===9?(savedFile()?"saved":0):studio.completed));
     panel.showModal();get("heading").focus({preventScroll:true});
   }
-  return {open,titles:T.titles.slice()};
+  return {open,openChallenge,titles:T.titles.slice()};
 })();
