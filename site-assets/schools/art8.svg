@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 172" width="400" height="172">
+ <path fill="#c8f5ea" d="M0 0h400v172H0z"/>
+ <circle cx="276" cy="46" r="29" fill="#ffe58b"/>
+ <path d="M82 61c-1-8 5-14 15-13 2-16 23-19 29-4 13-6 23 3 23 11q9 0 10 6ZM286 55q0-11 13-11c0-17 27-22 32-5q15-3 17 11 10-1 12 5ZM8 74q1-8 9-8 7-18 21-3 9-2 13 11Z" fill="#fafffc"/>
+ <path d="M0 113Q69 61 145 92T282 87Q346 61 400 86v55H0Z" fill="#94dfc9"/>
+ <path d="M0 105Q64 82 172 117T400 94v54H0Z" fill="#6fceb6"/>
+ <path d="M0 120q68 9 143 1t133-7q73 1 124 2v56H0Z" fill="#98dcc2"/>
+ <path d="M0 133q65-9 185-6 146 2 215-3v48H0Z" fill="#d3eeeb"/>
+ <path d="M0 151q98-16 190-10 118 6 210-5v36H0Z" fill="#b0dad8"/>
+ <path d="M3 159l50-4m40-2 48-1m61 3 53 1m65-1 51-3" opacity=".9" fill="none" stroke="#f4fffe" stroke-width="3.5" stroke-linecap="round"/>
+ <ellipse cx="209" cy="144" rx="115" ry="6" fill="#75b9ba"/>
+ <g stroke="#24254e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+  <g stroke="#265863" stroke-width="2">
+   <path d="M48 118q-16-2-11-21-1-11 11-16 8-27 20-2 12 6 10 17 8 19-13 22Z" fill="#44c39c"/>
+   <path d="M56 131V89m0 17 11-11m-11 18-10-10M335 124V91" fill="none"/>
+   <path d="M318 110 330 91h-7l12-23 12 23h-6l11 19Z" fill="#47b49d"/>
+   <path d="M337 115 349 94h-6l11-20 12 20h-7l12 21Z" fill="#69d8a9"/>
+   <path d="M354 124v-16" fill="none"/>
+  </g>
+  <g transform="translate(1 -1)">
+   <rect x="152" y="32" width="81" height="12" rx="5" fill="#fff1bd"/>
+   <path d="M169 37h29m5 0h12" fill="none" stroke-width="1.8"/>
+   <path d="M102 119V55q0-14 14-14h131q27 0 33 19l15 42q4 12 3 24 0 7-7 7H114q-12 0-12-14Z" fill="#ffd14c" stroke-width="2.9"/>
+   <path d="M104 104h190l3 17H104Z" fill="#faa337" stroke="none"/>
+   <path d="M106 55q0-10 12-10h124m5 0q16 0 24 8" fill="none" stroke="#fff3ba" stroke-width="3.5"/>
+   <path d="M102 100h139m-139 5h139" stroke="#3f3765" stroke-width="2.7"/>
+   <path d="M103 63h-6q-4 0-4 4v8" fill="none"/>
+   <rect x="90" y="69" width="8" height="14" rx="3" fill="#fcae46"/>
+   <rect x="111" y="56" width="121" height="35" rx="5" fill="#526299"/>
+   <g fill="#a5e4f1" stroke-width="1.9">
+    <rect x="113" y="57" width="27" height="31" rx="3"/>
+    <rect x="144" y="57" width="26" height="31" rx="3"/>
+    <rect x="174" y="57" width="26" height="31" rx="3"/>
+    <rect x="204" y="57" width="26" height="31" rx="3"/>
+   </g>
+   <g stroke="none" fill="#e2faff">
+    <path d="M115 77v-9l9-9h9ZM146 77v-9l9-9h9ZM176 77v-9l9-9h9ZM206 77v-9l9-9h9Z"/>
+    <path d="M116 83l22-22v4l-18 18ZM147 83l21-21v4l-17 17ZM177 83l21-21v4l-17 17ZM207 83l21-21v4l-17 17Z"/>
+   </g>
+   <path d="M238 61q0-5 6-5h13v70h-19Z" fill="#655aa1"/>
+   <path d="M242 61h11v50h-11Z" fill="#a0d9ed" stroke-width="1.8"/>
+   <path d="M263 56h11q3 2 5 7l13 37h-29Z" fill="#8dcfe5"/>
+   <path d="M265 74l11-11 3 9-14 14Zm0 18 15-15 1 4-16 15Z" fill="#dbfafa" stroke="none"/>
+   <path d="M268 97h12l-13-11m13-30q9 0 10 7l2 8" fill="none"/>
+   <rect x="288" y="67" width="9" height="16" rx="4" fill="#55497a"/>
+   <path d="M105 110h6q4 0 4 4v5h-10Z" fill="#ff7869"/>
+   <rect x="281" y="111" width="16" height="8" rx="3" fill="#fffdf5"/>
+   <rect x="99" y="124" width="202" height="10" rx="4" fill="#4c436f"/>
+   <path d="M171 128h63m-63-18v11m22-11v11m22-11v11" fill="none" stroke-width="1.65"/>
+   <g fill="#353250" stroke-width="3">
+    <circle cx="140" cy="130" r="16"/>
+    <circle cx="264" cy="130" r="16"/>
+   </g>
+   <g fill="#f0eefb">
+    <circle cx="140" cy="130" r="9"/><circle cx="264" cy="130" r="9"/>
+   </g>
+   <g fill="#635b96" stroke="none">
+    <circle cx="140" cy="130" r="4"/><circle cx="264" cy="130" r="4"/>
+   </g>
+   <path d="M114 50h8m13 0h8m105 0h8" fill="none" stroke="#af541b" stroke-width="3"/>
+  </g>
+  <path d="M82 97h12M67 105h23m-12 8h10m211-59 9-6m-7 15 13-1" stroke="#277f82" fill="none"/>
+  <path fill="#ffe16a" stroke-width="1.7" d="M121 14q1 10 10 11-9 1-10 11-2-10-10-11 8-1 10-11Z"/>
+  <path fill="#fff" stroke-width="1.6" d="M378 59q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Z"/>
+ </g>
+</svg>

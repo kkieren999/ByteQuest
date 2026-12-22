@@ -41,3 +41,9 @@
   .policy.wrap{width:100%}.policy .subhero h1{font-size:30pt}.policy .body-copy h2{font-size:17pt;break-after:avoid}
   .policy p,.policy li{color:#111;orphans:3;widows:3}.policy .contact-stub{break-inside:avoid}
 }
+
+/* Pathway navigation shared by the public pages. */
+.nav nav a[aria-current=page]{color:var(--purple-deep);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+@media(max-width:900px){.nav nav{gap:8px 26px}.nav nav a{padding-block:4px}}
+@media(max-width:650px){.nav nav{justify-content:space-between;gap:5px 12px;font-size:13px}.nav{padding-block:10px 4px}.nav .button.compact{gap:6px;font-size:12px;min-height:39px;padding:8px 11px}}
+@media(max-width:380px){.nav .brand{font-size:20px;gap:5px}.nav .brand img{width:28px;height:28px}.nav nav{gap:5px 8px;font-size:12px}}
