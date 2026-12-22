@@ -41,6 +41,9 @@
 #hub .bqDash .dashFoot {gap:9px;font-size:.82rem;color:var(--muted);margin-top:20px}
 #hub .bqDash .dashFoot .link {margin-left:auto;font-size:inherit}
 #hub .bqDash .dashFoot .icon {width:17px}
+#hub .bqDash .siteInfo {display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin-top:16px;padding:12px 0;border-top:1px solid var(--border)}
+#hub .bqDash .siteInfo a {color:var(--shade);font-size:.9rem;font-weight:600;line-height:2;text-decoration:underline;text-underline-offset:3px}
+#hub .bqDash .siteInfo a:focus-visible {outline:3px solid currentColor;outline-offset:2px}
 #hub .bqDash .stat strong small {display:inline}
 #hub .bqDash .primary {padding-block:8px}
 #hub .bqDash .metric {justify-content:flex-start}

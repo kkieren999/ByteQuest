@@ -12969,6 +12969,9 @@ body.bigText #projectDesk .md-wrap :is(.owLetter p,.owTopic,.owCompose textarea,
 #hub .bqDash .dashFoot {gap:9px;font-size:.82rem;color:var(--muted);margin-top:20px}
 #hub .bqDash .dashFoot .link {margin-left:auto;font-size:inherit}
 #hub .bqDash .dashFoot .icon {width:17px}
+#hub .bqDash .siteInfo {display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin-top:16px;padding:12px 0;border-top:1px solid var(--border)}
+#hub .bqDash .siteInfo a {color:var(--shade);font-size:.9rem;font-weight:600;line-height:2;text-decoration:underline;text-underline-offset:3px}
+#hub .bqDash .siteInfo a:focus-visible {outline:3px solid currentColor;outline-offset:2px}
 #hub .bqDash .stat strong small {display:inline}
 #hub .bqDash .primary {padding-block:8px}
 #hub .bqDash .metric {justify-content:flex-start}
@@ -30941,8 +30944,8 @@ const academy = (() => {
           <div class="bqCertTalk"><img src="${mascotSources.click}" alt="Byte"><p><b>Quest complete!</b><br>I'm proud of your progress. Add your name to make this certificate yours.</p></div>
           <form id="award" autocomplete="off">
             <label for="certName">Your name</label>
-            <input id="certName" name="certificate-name" required maxlength="64" autocomplete="off" spellcheck="false" placeholder="Enter your full name" aria-describedby="certPrivacy">
-            <p id="certPrivacy">Your name is only used for this certificate. It isn't saved or sent anywhere.</p>
+            <input id="certName" name="certificate-name" required maxlength="64" autocomplete="off" spellcheck="false" placeholder="Nickname or school-approved name" aria-describedby="certPrivacy">
+            <p id="certPrivacy">The name appears on this preview and any copy you print or download. It stays out of your practice save.</p>
             <button type="submit" id="certDownload" class="primary" disabled>${icon("FileDown", 20)} Download PDF</button>
             <button type="button" id="certPrint" disabled>${icon("Printer", 18)} Print certificate</button>
             <span id="certStatus" role="status" class="bqCertStatus">Enter your name to download.</span>
@@ -39834,7 +39837,12 @@ const dashboard = (() => {
   }
   function show(isPublic,feature) {
     const hub=$("#hub");
-    hub.innerHTML = nav(isPublic)+`<div class="dashWrap acBody bqDash${isPublic?' isPublic':''}">${isPublic?communityInsights.render(ui):student(feature)}</div>`;
+    hub.innerHTML = nav(isPublic)+`<div class="dashWrap acBody bqDash${isPublic?' isPublic':''}">${isPublic?communityInsights.render(ui):student(feature)}
+      <div class="siteInfo" role="navigation" aria-label="ByteQuest information">
+        <a href="https://kkieren999.github.io/ByteQuest/privacy/" target="_blank" rel="noopener noreferrer">Privacy &amp; safety</a>
+        <a href="https://kkieren999.github.io/ByteQuest/terms/" target="_blank" rel="noopener noreferrer">Terms of use</a>
+        <a href="https://kkieren999.github.io/ByteQuest/accessibility/" target="_blank" rel="noopener noreferrer">Accessibility &amp; help</a>
+      </div></div>`;
     if(isPublic)communityInsights.mount(ui);
   }
   function popup(title,html,over) {
@@ -40035,7 +40043,7 @@ const practice = (() => {
       <div class="savePanel">
         <b>${icon("Monitor", 19)} Progress in this browser</b>
         <p id="progressNote">${statusText()}</p>
-        <p>Anyone using this browser profile shares the same progress.</p>
+        <p>Anyone using this browser profile shares the same progress. Use made-up details. <a href="https://kkieren999.github.io/ByteQuest/privacy/" target="_blank" rel="noopener noreferrer">Privacy &amp; safety</a></p>
         <div class="saveRow"><span>${courseCount()} skills · ${experience(state)} XP</span>
         <button id="resetProgress">${icon("RotateCcw", 16)} Reset progress</button></div>
       </div>

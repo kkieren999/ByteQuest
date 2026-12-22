@@ -105,7 +105,12 @@ const dashboard = (() => {
   }
   function show(isPublic,feature) {
     const hub=$("#hub");
-    hub.innerHTML = nav(isPublic)+`<div class="dashWrap acBody bqDash${isPublic?' isPublic':''}">${isPublic?communityInsights.render(ui):student(feature)}</div>`;
+    hub.innerHTML = nav(isPublic)+`<div class="dashWrap acBody bqDash${isPublic?' isPublic':''}">${isPublic?communityInsights.render(ui):student(feature)}
+      <div class="siteInfo" role="navigation" aria-label="ByteQuest information">
+        <a href="https://kkieren999.github.io/ByteQuest/privacy/" target="_blank" rel="noopener noreferrer">Privacy &amp; safety</a>
+        <a href="https://kkieren999.github.io/ByteQuest/terms/" target="_blank" rel="noopener noreferrer">Terms of use</a>
+        <a href="https://kkieren999.github.io/ByteQuest/accessibility/" target="_blank" rel="noopener noreferrer">Accessibility &amp; help</a>
+      </div></div>`;
     if(isPublic)communityInsights.mount(ui);
   }
   function popup(title,html,over) {

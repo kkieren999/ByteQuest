@@ -143,7 +143,7 @@ const practice = (() => {
       <div class="savePanel">
         <b>${icon("Monitor", 19)} Progress in this browser</b>
         <p id="progressNote">${statusText()}</p>
-        <p>Anyone using this browser profile shares the same progress.</p>
+        <p>Anyone using this browser profile shares the same progress. Use made-up details. <a href="https://kkieren999.github.io/ByteQuest/privacy/" target="_blank" rel="noopener noreferrer">Privacy &amp; safety</a></p>
         <div class="saveRow"><span>${courseCount()} skills · ${experience(state)} XP</span>
         <button id="resetProgress">${icon("RotateCcw", 16)} Reset progress</button></div>
       </div>

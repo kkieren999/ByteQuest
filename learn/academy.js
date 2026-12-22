@@ -542,8 +542,8 @@ const academy = (() => {
           <div class="bqCertTalk"><img src="${mascotSources.click}" alt="Byte"><p><b>Quest complete!</b><br>I'm proud of your progress. Add your name to make this certificate yours.</p></div>
           <form id="award" autocomplete="off">
             <label for="certName">Your name</label>
-            <input id="certName" name="certificate-name" required maxlength="64" autocomplete="off" spellcheck="false" placeholder="Enter your full name" aria-describedby="certPrivacy">
-            <p id="certPrivacy">Your name is only used for this certificate. It isn't saved or sent anywhere.</p>
+            <input id="certName" name="certificate-name" required maxlength="64" autocomplete="off" spellcheck="false" placeholder="Nickname or school-approved name" aria-describedby="certPrivacy">
+            <p id="certPrivacy">The name appears on this preview and any copy you print or download. It stays out of your practice save.</p>
             <button type="submit" id="certDownload" class="primary" disabled>${icon("FileDown", 20)} Download PDF</button>
             <button type="button" id="certPrint" disabled>${icon("Printer", 18)} Print certificate</button>
             <span id="certStatus" role="status" class="bqCertStatus">Enter your name to download.</span>
