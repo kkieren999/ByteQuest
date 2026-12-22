@@ -25,6 +25,8 @@ Students organise downloads in OneDrive by school year, subject and term. They p
 - [Game documentation](learn/README.md) — gameplay, local saves and tests.
 - [Educators](educators/index.html) — teaching sequence and printable class tally.
 - [Privacy and safety](privacy/index.html) — local storage, sharing and school review.
+- [Terms of use](terms/index.html) — safe use, school access, content and consumer rights.
+- [Accessibility and help](accessibility/index.html) — adjustments, incident reporting and contact options.
 - [Partnerships](partnerships/index.html) — potential collaboration.
 
 ## Run locally
@@ -46,3 +48,9 @@ The game builds on Ctrl-Academy commit `d212c70eb5d1fb64330807becaed1b03a9e1117d
 ## Responsible use
 
 ByteQuest has no central student database. Individual reports remain under the control of the person who prints or saves them. Use school-approved processes for student records. Check school approvals, accessibility and third-party artwork permissions before wider distribution. This independent project has no official school, departmental or Microsoft endorsement. See the [game asset notes](learn/README.md#assets).
+
+## Keeping the site information current
+
+The privacy, terms and accessibility pages carry the review date. The operator details and direct private contact are pending. Replace both placeholders in the terms and help pages when confirmed. Keep those details consistent in the separate Schools pilot and its offline package. Never use public issues for personal or sensitive reports.
+
+Review the notices when storage, reporting, sign-in, hosting, payments, third-party integrations or school access change. Check the Learn dashboard links online and in the standalone file. Run `python3 docs/check_site_info.py` from the repository root to check the public links and policy content.

@@ -6,6 +6,8 @@ The pilot asks whether students can complete familiar schoolwork independently o
 
 ## Prepare
 
+Review the [classroom checklist](https://kkieren999.github.io/ByteQuest/educators/#school-review), [privacy notice](https://kkieren999.github.io/ByteQuest/privacy/), [terms of use](https://kkieren999.github.io/ByteQuest/terms/) and [accessibility options](https://kkieren999.github.io/ByteQuest/accessibility/). This guide covers ByteQuest Learn. Check the separate arrangements for any Schools pilot.
+
 - Confirm the school's online service, privacy, accessibility and consent requirements. Preview the program on a managed laptop, including keyboard shortcuts, printing and browser storage. Provide accessible alternatives where needed.
 - Use separate browser profiles on shared devices. Keep each learner on the same device and profile between lessons. Use supplied fictional information and never enter real credentials.
 - Choose the **files and Word** or **Excel and PowerPoint** assessment below. For Word, supply two comparable documents with different filenames and headings. For Excel, give students a blank workbook and slide for each check. Use a private, school-approved practice area. For the delayed check, supply a fresh file and the subject and term folders.
